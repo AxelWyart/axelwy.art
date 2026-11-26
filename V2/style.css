@@ -66,8 +66,48 @@ section { display: flex; flex-direction: column; gap: 20px; }
 .entry-heading { display: flex; align-items: baseline; white-space: nowrap; }
 .entry-heading .entry-name { white-space: nowrap; }
 .entry-dates { flex: 0 0 auto; margin-left: auto; padding-left: 12px; color: var(--secondary); font: inherit; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.entry-note { font: inherit; color: var(--secondary); white-space: pre; opacity: 0; transition: opacity 120ms ease; }
-.entry:focus-visible .entry-note { opacity: 1; transition: none; }
+.entry-badge {
+  --badge-edge: color-mix(in srgb, var(--text) 10%, transparent);
+  flex: none;
+  align-self: center;
+  margin-inline-start: 8px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--badge-edge);
+  color: var(--secondary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) and (mask-composite: exclude) {
+    .entry-badge--soon {
+      position: relative;
+      box-shadow: none;
+      background-image: linear-gradient(90deg, var(--secondary) 40%, var(--text) 50%, var(--secondary) 60%);
+      background-clip: text;
+      color: transparent;
+    }
+    .entry-badge--soon::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      padding: 1px;
+      border-radius: inherit;
+      background-image: linear-gradient(90deg, var(--badge-edge) 40%, color-mix(in srgb, var(--text) 40%, transparent) 50%, var(--badge-edge) 60%);
+      mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+      pointer-events: none;
+    }
+    .entry-badge--soon, .entry-badge--soon::before {
+      background-size: 300% 100%;
+      animation: entry-badge-shimmer 2.4s ease-in-out infinite;
+    }
+  }
+}
+@keyframes entry-badge-shimmer {
+  from { background-position: 100% 0; }
+  60%, to { background-position: 0% 0; }
+}
 .about { font-size: 15px; line-height: 24px; }
 .about p { color: var(--secondary); font-size: 20px; font-weight: 400; line-height: 28px; }
 .about-more { align-self: flex-start; margin-top: 8px; }
@@ -91,7 +131,8 @@ footer { display: flex; flex-direction: column; align-items: flex-start; gap: 9p
 @media (hover: hover) and (pointer: fine) {
   .contact-button:hover { transform: scale(1.04); }
   .entry:hover .entry-name { color: var(--hover-text); }
-  .entry:hover .entry-note { opacity: 1; }
+  .entry-note { opacity: 0; }
+  .entry:is(:hover, :focus-visible) .entry-note { opacity: 1; }
   .quiet-link:hover { text-decoration-color: currentColor; }
   .client-logo:hover { color: var(--text); }
   span.client-logo:hover { opacity: .45; }
@@ -106,6 +147,11 @@ footer { display: flex; flex-direction: column; align-items: flex-start; gap: 9p
   .company-icon { width: 48px; height: 48px; }
   .entry { min-height: 48px; }
 
+}
+@media (max-width: 400px) {
+  .entry-heading { flex-wrap: wrap; }
+  .entry-badge { margin-inline-start: 6px; padding-inline: 5px; }
+  .entry-dates { padding-left: 8px; font-size: 13px; }
 }
 @media (max-width: 360px) {
   .page { padding-inline: 12px; }
@@ -527,12 +573,8 @@ html.visual-open { overflow: hidden; }
 
 .about-orbit.is-orbiting .orbit-landscape { width: clamp(125px, 24%, 330px); }
 
-.entry-name-with-badge { display: inline-flex; align-items: center; gap: 8px; }
-.entry-soon { display: inline-flex; padding: 1px 6px; border-radius: 5px; background: var(--fill-hover); color: var(--secondary); font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0; opacity: 0; transition: opacity 150ms ease; }
 .entry-coming-soon { cursor: default; }
 .entry-coming-soon:hover .entry-name { color: var(--text); }
-
-@media (hover: hover) and (pointer: fine) { .entry-coming-soon:hover .entry-soon { opacity: 1; } }
 
 .has-site-menu > .page.home-page { padding-top: 112px; }
 @media (max-width: 767px) { .has-site-menu > .page.home-page { padding-top: 104px; } }
