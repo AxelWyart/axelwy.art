@@ -1,0 +1,11 @@
+/* Services page. Reuses the home and about type set: 20/26 headings, 20/28 body, 15/20 labels. */
+.has-site-menu > .page.services-page { padding-top: 112px; gap: 32px; }
+.services-page .about p { color: var(--text); }
+.services-page .about { gap: 16px; }
+.services-offers { display: flex; flex-direction: column; gap: 20px; margin: 0; padding: 0; list-style: none; }
+.services-offer { gap: 4px; font-size: 15px; line-height: 20px; }
+.services-offer h2 { font-size: inherit; line-height: inherit; }
+.services-offer .entry-name { white-space: normal; }
+.services-offer p { margin: 0; color: var(--secondary); }
+.services-closing .contact { margin: 4px 0 0 -4px; }
+@media (max-width: 767px) { .has-site-menu > .page.services-page { padding-top: 104px; } }
