@@ -13,7 +13,7 @@
   <link rel="icon" href="/images/avatar.png" type="image/png">
   <link rel="stylesheet" href="/V2/style.css?v=20261126-work-badges">
   <link rel="stylesheet" href="/V2/menu.css?v=20261107-menu-v5">
-  <link rel="stylesheet" href="/V2/services.css?v=20261206-services-structure">
+  <link rel="stylesheet" href="/V2/services.css?v=20261206-services-hierarchy">
   <script src="/V2/menu.js?v=20261107-menu-v5" defer></script>
   <script src="/V2/footer.js?v=20261114" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
@@ -24,7 +24,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[
     {"@type":"Person","@id":"https://www.axelwy.art/#axel","name":"Axel Wyart","jobTitle":"Design Director","url":"https://www.axelwy.art/","email":"mailto:hey@axelwy.art","worksFor":{"@type":"Organization","name":"Foundever"},"address":{"@type":"PostalAddress","addressLocality":"Biarritz","addressCountry":"FR"},"knowsAbout":["Product design","UX/UI design","AI product design","Conversational interfaces","Design leadership"],"sameAs":["https://www.linkedin.com/in/axelwyart/","https://twitter.com/AxelWyart","https://www.instagram.com/axelwyart/"]},
-    {"@type":"ProfessionalService","@id":"https://www.axelwy.art/services#service","name":"Axel Wyart — Freelance AI Product Design","url":"https://www.axelwy.art/services","founder":{"@id":"https://www.axelwy.art/#axel"},"email":"hey@axelwy.art","address":{"@type":"PostalAddress","addressLocality":"Biarritz","addressCountry":"FR"},"areaServed":"Worldwide","serviceType":["AI products","Product design","Prototypes","Branding","Design systems"],"description":"Remote freelance product design for AI and SaaS startups, alongside a full-time role."}
+    {"@type":"ProfessionalService","@id":"https://www.axelwy.art/services#service","name":"Axel Wyart — Freelance AI Product Design","url":"https://www.axelwy.art/services","founder":{"@id":"https://www.axelwy.art/#axel"},"email":"hey@axelwy.art","address":{"@type":"PostalAddress","addressLocality":"Biarritz","addressCountry":"FR"},"areaServed":"Worldwide","serviceType":["Product design","Prototypes","Branding","Design systems","Advisory"],"description":"Remote freelance product design for AI and SaaS startups, alongside a full-time role."}
   ]}
   </script>
 </head>
@@ -40,20 +40,11 @@
     </section>
 
     <div class="services-offers">
-      <section class="services-offer" aria-labelledby="offer-ai">
-        <h2 class="entry-name" id="offer-ai">AI products</h2>
-        <p>Design for assistants, chat interfaces and AI features.</p>
-        <ul class="services-points">
-          <li>Conversation flows and prompts</li>
-          <li>AI features in an existing product</li>
-          <li>Trust, errors and edge cases</li>
-        </ul>
-      </section>
       <section class="services-offer" aria-labelledby="offer-product">
         <h2 class="entry-name" id="offer-product">Product design</h2>
-        <p>Web and mobile, from the problem to build-ready screens.</p>
+        <p>Web, mobile and AI products, from the problem to build-ready screens.</p>
         <ul class="services-points">
-          <li>User flows and wireframes</li>
+          <li>Assistants and AI features</li>
           <li>High-fidelity UI in Figma</li>
           <li>Handoff to your developers</li>
         </ul>
@@ -85,16 +76,16 @@
           <li>Guidelines your team can reuse</li>
         </ul>
       </section>
+      <section class="services-offer" aria-labelledby="offer-advisory">
+        <h2 class="entry-name" id="offer-advisory">Advisory</h2>
+        <p>Design leadership for founders and product teams, without a full-time hire.</p>
+        <ul class="services-points">
+          <li>Product and design reviews</li>
+          <li>AI product strategy</li>
+          <li>Hiring and growing a design team</li>
+        </ul>
+      </section>
     </div>
-
-    <section class="services-offer services-how" aria-labelledby="how-title">
-      <h2 class="entry-name" id="how-title">How it works</h2>
-      <ol class="services-steps">
-        <li>A short intro call about what you’re building.</li>
-        <li>A written scope and price.</li>
-        <li>Remote work, files delivered in Figma.</li>
-      </ol>
-    </section>
 
     <section class="about services-closing" aria-label="Get in touch">
       <p>Tell me what you’re building.</p>

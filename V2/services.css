@@ -1,19 +1,14 @@
-/* Services page. Intro is 20/28. Offer titles are 15/20 500. Definitions, bullets and steps are 15/20 400 grey. */
+/* Services page. Offer names match the intro and outro: 20/28 400 dark. Definitions are 15/20 500 dark. Bullets stay 15/20 grey. */
 .has-site-menu > .page.services-page { padding-top: 112px; gap: 32px; }
 .services-page .about p { color: var(--text); }
 .services-page .about { gap: 16px; }
-.services-offers { display: flex; flex-direction: column; gap: 28px; }
-.services-offer { gap: 4px; font-size: 15px; line-height: 20px; font-weight: 400; }
-.services-offer h2 { font-size: inherit; line-height: inherit; }
+.services-offers { display: flex; flex-direction: column; gap: 40px; }
+.services-offer { gap: 8px; font-size: 15px; line-height: 20px; font-weight: 400; }
+.services-offer h2 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 400; color: var(--text); }
 .services-offer .entry-name { white-space: normal; }
-.services-offer p,
-.services-points,
-.services-steps { width: 100%; margin: 0; color: var(--secondary); text-wrap: wrap; }
-.services-points { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; padding: 0; list-style: none; }
+.services-offer p { width: 100%; margin: 0; font-size: 15px; line-height: 20px; font-weight: 500; color: var(--text); text-wrap: wrap; }
+.services-points { display: flex; flex-direction: column; gap: 4px; width: 100%; margin: 0; padding: 0; list-style: none; color: var(--secondary); text-wrap: wrap; }
 .services-points li { position: relative; padding-left: 14px; }
 .services-points li::before { content: ""; position: absolute; left: 1px; top: 8px; width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
-.services-how { gap: 8px; }
-.services-steps { display: flex; flex-direction: column; gap: 4px; padding-left: 1.25em; }
-.services-steps li::marker { color: var(--secondary); }
 .services-closing .contact { margin: 4px 0 0 -4px; }
 @media (max-width: 767px) { .has-site-menu > .page.services-page { padding-top: 104px; } }
