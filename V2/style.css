@@ -53,9 +53,10 @@ section { display: flex; flex-direction: column; gap: 20px; }
 .company-icon.company-tile { position: relative; filter: none; border-radius: 25%; box-shadow: var(--company-icon-shadow); }
 .company-icon.supplied-logo { filter: none; border-radius: 25%; }
 .company-tile > .supplied-logo { width: 100%; height: 100%; }
-.company-icon.company-tile-plus { align-items: center; justify-content: center; background: transparent; box-shadow: none; color: var(--secondary); border: 1px dashed var(--secondary); transition: color 200ms var(--ease), border-color 200ms var(--ease); }
-.company-tile-plus > svg { width: 18px; height: 18px; }
-[aria-labelledby="work-heading"] .entry-available:is(:hover, :focus-visible) .company-tile-plus { color: var(--hover-text); border-color: var(--hover-text); }
+.company-icon.company-tile-plus { align-items: center; justify-content: center; background: transparent; box-shadow: none; color: color-mix(in srgb, var(--secondary) 42%, transparent); border: 0; transition: color 200ms var(--ease); }
+.company-tile-plus > .company-tile-dash { position: absolute; inset: 0; width: 100%; height: 100%; }
+.company-tile-plus > svg:not(.company-tile-dash) { width: 16px; height: 16px; }
+[aria-labelledby="work-heading"] .entry-available:is(:hover, :focus-visible) .company-tile-plus { color: var(--hover-text); }
 [aria-labelledby="work-heading"] .entry-available .entry-dates { transition: color 200ms var(--ease); }
 @media (hover: hover) and (pointer: fine) {
   [aria-labelledby="work-heading"] .entry-available:is(:hover, :focus-visible) .entry-dates { color: var(--hover-text); }
