@@ -6,6 +6,6 @@
 .services-offer { gap: 4px; font-size: 15px; line-height: 20px; }
 .services-offer h2 { font-size: inherit; line-height: inherit; }
 .services-offer .entry-name { white-space: normal; }
-.services-offer p { margin: 0; color: var(--secondary); }
+.services-offer p { width: 100%; margin: 0; color: var(--secondary); text-wrap: wrap; }
 .services-closing .contact { margin: 4px 0 0 -4px; }
 @media (max-width: 767px) { .has-site-menu > .page.services-page { padding-top: 104px; } }
