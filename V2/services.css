@@ -1,0 +1,14 @@
+/* Services page. Offer names match the intro: 20/28 400 dark. Definitions match the home About paragraph: 20/28 400 grey. Bullets stay 15/20 grey. */
+.has-site-menu > .page.services-page { padding-top: 112px; gap: 32px; }
+.services-page .about p { color: var(--text); }
+.services-page .about { gap: 16px; }
+.services-offers { display: flex; flex-direction: column; gap: 48px; }
+.services-offer { gap: 8px; font-size: 15px; line-height: 20px; font-weight: 400; }
+.services-offer h2 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 400; color: var(--text); }
+.services-offer .entry-name { white-space: normal; }
+.services-offer p { width: 100%; margin: 0; font-size: 20px; line-height: 28px; font-weight: 400; color: var(--secondary); }
+.services-points { display: flex; flex-direction: column; gap: 4px; width: 100%; margin: 0; padding: 0; list-style: none; color: var(--secondary); text-wrap: wrap; }
+.services-points li { position: relative; padding-left: 14px; }
+.services-points li::before { content: ""; position: absolute; left: 1px; top: 8px; width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+.services-closing .contact { margin: 4px 0 0 -4px; }
+@media (max-width: 767px) { .has-site-menu > .page.services-page { padding-top: 104px; } }
