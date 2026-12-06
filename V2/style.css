@@ -53,10 +53,32 @@ section { display: flex; flex-direction: column; gap: 20px; }
 .company-icon.company-tile { position: relative; filter: none; border-radius: 25%; box-shadow: var(--company-icon-shadow); }
 .company-icon.supplied-logo { filter: none; border-radius: 25%; }
 .company-tile > .supplied-logo { width: 100%; height: 100%; }
-.company-icon.company-tile-plus { align-items: center; justify-content: center; background: transparent; box-shadow: none; color: color-mix(in srgb, var(--secondary) 42%, transparent); border: 0; transition: color 200ms var(--ease); }
-.company-tile-plus > .company-tile-dash { position: absolute; inset: 0; width: 100%; height: 100%; }
-.company-tile-plus > svg:not(.company-tile-dash) { width: 16px; height: 16px; }
-[aria-labelledby="work-heading"] .entry-available:is(:hover, :focus-visible) .company-tile-plus { color: var(--hover-text); }
+/* Inverse of the raised logo tiles: a shallow recess, light from above. */
+.company-icon.company-tile-plus {
+  --slot-fill: #f3f4f6;
+  --slot-sheen: linear-gradient(155deg, #ffffffb8 0%, #fff0 46%, #0000000a 100%);
+  --slot-shadow: inset 1.25px 1.5px 2.25px #0000001f, inset -0.75px -0.75px 1.5px #ffffffd9, inset 0 0 0 .5px #00000012;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--slot-sheen), var(--slot-fill);
+  box-shadow: var(--slot-shadow);
+  color: color-mix(in srgb, var(--secondary) 50%, transparent);
+  border: 0;
+  transition: color 200ms var(--ease), box-shadow 200ms var(--ease), background 200ms var(--ease);
+}
+.company-tile-plus > svg {
+  width: 16px;
+  height: 16px;
+  filter: drop-shadow(.35px .4px .2px #0000002e) drop-shadow(-.3px -.3px .15px #ffffffd1);
+}
+[aria-labelledby="work-heading"] .entry-available:is(:hover, :focus-visible) .company-tile-plus {
+  --slot-fill: #eef0f3;
+  --slot-sheen: linear-gradient(155deg, #ffffffa6 0%, #fff0 42%, #00000014 100%);
+  --slot-shadow: inset 1.75px 2px 3px #0000002b, inset -0.75px -0.75px 1.5px #ffffffcc, inset 0 0 0 .5px #0000001a;
+  color: var(--hover-text);
+}
+[aria-labelledby="work-heading"] .entry-available:is(:hover, :focus-visible) .company-tile-plus > svg { filter: none; }
 [aria-labelledby="work-heading"] .entry-available .entry-dates { transition: color 200ms var(--ease); }
 @media (hover: hover) and (pointer: fine) {
   [aria-labelledby="work-heading"] .entry-available:is(:hover, :focus-visible) .entry-dates { color: var(--hover-text); }
@@ -176,6 +198,18 @@ footer { display: flex; flex-direction: column; align-items: flex-start; gap: 9p
   :root { --work-hover-bg: #ffffff0c; --company-icon-shadow: 0 4px 8px -2px #0006; --background: #000; --text: #fff; --secondary: #ffffffb3; --hover-text: #ffffffd6; --fill-hover: #ffffff14; --control-bg: linear-gradient(180deg, #1c1c1cb3, #2b2b2bb3); --control-edge: linear-gradient(180deg, #ffffff29, #fff0 25%, #fff0 75%, #ffffff1a); --control-shadow: inset 0 .5px 4px #ffffff1a, 0 0 0 .6px #0003, .6px 0 0 #0003, -.6px 0 0 #0003; --control-drop: 0 4px 12px #0000001f; }
   .company-tile-adaptive::before { display: block; }
   .company-tile-background { fill: #242424; }
+  .company-icon.company-tile-plus {
+    --slot-fill: #121214;
+    --slot-sheen: linear-gradient(155deg, #ffffff14 0%, #fff0 48%, #00000073 100%);
+    --slot-shadow: inset 1.25px 1.5px 2.5px #000000d6, inset -0.75px -0.75px 1.5px #ffffff1a, inset 0 0 0 .5px #ffffff14;
+    color: color-mix(in srgb, var(--secondary) 58%, transparent);
+  }
+  .company-tile-plus > svg { filter: drop-shadow(.35px .4px .25px #000000cc) drop-shadow(-.3px -.3px .15px #ffffff24); }
+  [aria-labelledby="work-heading"] .entry-available:is(:hover, :focus-visible) .company-tile-plus {
+    --slot-fill: #0c0c0e;
+    --slot-sheen: linear-gradient(155deg, #ffffff1c 0%, #fff0 42%, #0000008c 100%);
+    --slot-shadow: inset 2px 2.25px 3.25px #000, inset -0.75px -0.75px 1.5px #ffffff22, inset 0 0 0 .5px #ffffff1f;
+  }
   .company-tile-mark { fill: #fff; }
   .avatar { box-shadow: 0 8px 24px #0006; }
   .company-icon[src$="ellie.png"] { filter: drop-shadow(0 4px 20px #0003); }
