@@ -6,6 +6,7 @@ const root = new URL('../', import.meta.url);
 const home = await readFile(new URL('old/index.html', root), 'utf8');
 const filenames = (await readdir(new URL('case-studies/', root))).filter((name) => name.endsWith('.html'));
 const sitemap = await readFile(new URL('sitemap.xml', root), 'utf8');
+const { redirects } = JSON.parse(await readFile(new URL('vercel.json', root), 'utf8'));
 const attribute = (tag, name) => tag.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
 const tags = (html, name) => [...html.matchAll(new RegExp(`<(?:${name})\\b[^>]*>`, 'g'))].map(([tag]) => tag);
 const previews = tags(home, 'a').filter((tag) => /\bdata-case-study\b/.test(tag));
@@ -24,7 +25,7 @@ for (const filename of filenames) {
   const pageURL = new URL(path, root);
   const canonical = `https://www.axelwy.art/${path}`;
 
-  test(`${filename}: indexable content and page-specific metadata exist without JavaScript`, () => {
+  test(`${filename}: legacy content, metadata and redirect are preserved`, () => {
     const title = html.match(/<title>(.*?)<\/title>/s)?.[1];
     assert.ok(title && !titles.has(title), 'Page titles must be present and unique');
     titles.add(title);
@@ -41,7 +42,9 @@ for (const filename of filenames) {
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
     assert.equal(schema.url, canonical);
     assert.equal(schema.creator.name, 'Axel Wyart');
-    assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), 'Crawlable page missing from sitemap');
+    const redirect = redirects.find((rule) => rule.source === '/' + path);
+    assert.ok(redirect?.permanent, 'Legacy URL must redirect permanently');
+    assert.ok(!sitemap.includes(`<loc>${canonical}</loc>`), 'Redirecting URLs must stay out of the sitemap');
   });
 
   test(`${filename}: internal links, images, fonts and styles resolve on a direct visit`, async () => {
@@ -70,3 +73,26 @@ for (const filename of filenames) {
     assert.ok(attribute(image, 'width') && attribute(image, 'height'));
   });
 }
+
+test('sitemap lists public canonical pages with social previews', async () => {
+  const site = 'https://www.axelwy.art';
+  const publicPaths = ['/', '/about', '/services', '/work/blank', '/work/independent',
+    '/work/laiye', '/work/mindsay', '/work/nudge'];
+  const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => url);
+  assert.deepEqual(locations.sort(), publicPaths.map((path) => site + path).sort());
+  for (const path of publicPaths) {
+    const file = path === '/' ? 'index.html' : path.slice(1) + '.html';
+    const html = await readFile(new URL(file, root), 'utf8');
+    const canonical = tags(html, 'link').find((tag) => attribute(tag, 'rel') === 'canonical');
+    assert.equal(attribute(canonical, 'href'), site + path);
+    const meta = tags(html, 'meta');
+    const robots = meta.find((tag) => attribute(tag, 'name') === 'robots');
+    assert.doesNotMatch(robots ? attribute(robots, 'content') : '', /noindex/i);
+    const og = meta.find((tag) => attribute(tag, 'property') === 'og:image');
+    const image = new URL(attribute(og, 'content'));
+    assert.equal(image.origin, site);
+    await access(new URL(image.pathname.slice(1), root));
+  }
+  const comingSoon = await readFile(new URL('work/foundever.html', root), 'utf8');
+  assert.match(comingSoon, /<meta name="robots" content="noindex, follow">/);
+});
