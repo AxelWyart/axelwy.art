@@ -169,34 +169,6 @@
   box-shadow: 0 0 0 1px #0e0e10;
 }
 
-.work-object--laiye {
-  --screen-color: linear-gradient(#102350 18%, #fff 18%);
-}
-
-.work-object--laiye .work-object-art::before {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  top: 2.45%;
-  left: 34.5%;
-  width: 31%;
-  height: 3.65%;
-  border-radius: 999px;
-  background: radial-gradient(circle at 85% 50%, #181d36 0 5%, transparent 7%), #08090d;
-}
-
-.work-object--laiye .work-object-scene::after {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  bottom: 3.3%;
-  left: 32%;
-  width: 36%;
-  height: 1.6px;
-  border-radius: 999px;
-  background: #181a20b3;
-}
-
 .work-object-phone-buttons,
 .work-object-phone-buttons::after {
   position: absolute;
@@ -215,13 +187,6 @@
   top: 130%;
   left: 0;
   height: 55%;
-}
-
-.work-object--laiye .work-object-art > img {
-  top: 5.9%;
-  transform: scale(var(--chat-scale, 1));
-  transform-origin: 50% 44%;
-  transition: transform 260ms var(--device-ease);
 }
 
 .work-object--widget {
@@ -311,7 +276,6 @@
   --peek: 1;
   --screen-offset: 0%;
   --screen-zoom: 1;
-  --chat-scale: 1.022;
   --source-x: 12%;
   --source-y: 145%;
   --source-roll: 3deg;
