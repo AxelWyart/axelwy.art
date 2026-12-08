@@ -46,6 +46,9 @@
   }, { passive: true });
 
   track.addEventListener('pointerleave', clearTilt);
+  track.addEventListener('scroll', () => {
+    if (hovered) clearTilt();
+  }, { passive: true });
   track.addEventListener('focusin', event => {
     if (event.target.matches('.work-object:focus-visible')) event.target.setAttribute('data-preview', '');
   });

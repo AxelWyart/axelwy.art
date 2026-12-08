@@ -223,15 +223,29 @@
   box-shadow: 0 0 0 1px #8690a325, 0 2px 3px #0001, 0 16px 27px -10px #0004, 0 34px 32px -27px #0005;
 }
 
+.work-object--widget .work-object-art::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 5.3%;
+  bottom: 4.7%;
+  width: 85%;
+  height: 7.3%;
+  border-radius: 3px;
+  background: #f5f6f7;
+  opacity: var(--peek, 0);
+  transition: opacity 210ms ease-out;
+}
+
 .work-object-source {
   position: absolute;
   z-index: 3;
   left: 5.8%;
   bottom: 4.6%;
-  width: 63.6%;
-  aspect-ratio: 248 / 29;
+  width: 83.3%;
+  aspect-ratio: 330 / 29;
   border-radius: 5px;
-  background: #f6f6f8 url("/V2/assets/visuals/nudge-carousel-widget.png") 40.9% 82% / 335.5% auto;
+  background: #f6f6f8 url("/V2/assets/visuals/nudge-carousel-widget.png") 48% 82% / 252.1% auto;
   box-shadow: 0 1px 2px #0001, 0 7px 17px #34304432;
   opacity: var(--peek, 0);
   transform: translate(var(--source-x, 0), var(--source-y, 0)) rotate(var(--source-roll, 0deg));
@@ -297,8 +311,8 @@
   --screen-zoom: 1;
   --screen-blur: 0px;
   --chat-scale: 1.06;
-  --source-x: 28%;
-  --source-y: 88%;
+  --source-x: 12%;
+  --source-y: 145%;
   --source-roll: 3deg;
   --display-luminance: 1.15;
   --paper-x: 27%;
@@ -354,6 +368,7 @@
 @media (prefers-reduced-motion: reduce) {
   .work-object-scene,
   .work-object-art::after,
+  .work-object--widget .work-object-art::before,
   .work-object-art img,
   .work-object-source,
   .work-object-back-print,
