@@ -5,6 +5,37 @@
   const track = carousel.querySelector('.work-carousel-track');
   const page = document.documentElement;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const mindsay = track.querySelector('.mindsay-flow-demo');
+  if (mindsay && !reduceMotion.matches) {
+    const card = mindsay.closest('.work-object');
+    const builderArtwork = mindsay.previousElementSibling;
+    const visibility = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting) return;
+      visibility.disconnect();
+      if (reduceMotion.matches) return;
+
+      const styles = document.createElement('link');
+      styles.rel = 'stylesheet';
+      styles.href = '/V2/mindsay-flow/scene.css';
+      const stylesheetReady = new Promise((resolve, reject) => {
+        styles.addEventListener('load', resolve, { once: true });
+        styles.addEventListener('error', reject, { once: true });
+      });
+      document.head.append(styles);
+      try {
+        const [scene] = await Promise.all([
+          import('/V2/mindsay-flow/scene.js'),
+          stylesheetReady,
+          builderArtwork.decode(),
+        ]);
+        if (!reduceMotion.matches) scene.mountMindsayFlow(mindsay);
+      } catch {
+        styles.remove();
+      }
+    }, { threshold: .6 });
+    visibility.observe(card);
+  }
+
   let gesture;
   let suppressClick = false;
   let hovered;
