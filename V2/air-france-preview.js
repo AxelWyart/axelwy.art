@@ -18,11 +18,13 @@
   let avatarTarget = steps.greeting;
   let scrollFrame;
 
-  function positionAvatar() {
+  function positionAvatar(from, progress = 1) {
     const inset = thread.clientWidth * .04;
     const max = thread.clientHeight - avatar.offsetHeight - inset;
     const y = avatarTarget.offsetTop + avatarTarget.offsetHeight - avatar.offsetHeight - thread.scrollTop;
-    avatar.style.setProperty('--air-avatar-y', Math.max(inset, Math.min(max, y)) + 'px');
+    const aligned = Math.max(inset, Math.min(max, y));
+    const top = from === undefined ? aligned : from + (aligned - from) * progress;
+    avatar.style.setProperty('--air-avatar-y', top + 'px');
   }
 
   function scrollToReply(target, { instant = false } = {}) {
@@ -43,12 +45,14 @@
       return;
     }
 
+    const avatarStart = avatar.getBoundingClientRect().top - thread.getBoundingClientRect().top;
     panel.setAttribute('data-thread-scrolling', '');
     const started = performance.now();
     const update = now => {
       const elapsed = Math.min(1, (now - started) / 410);
-      thread.scrollTop = start + (end - start) * (1 - (1 - elapsed) ** 3);
-      positionAvatar();
+      const progress = 1 - (1 - elapsed) ** 3;
+      thread.scrollTop = start + (end - start) * progress;
+      positionAvatar(avatarStart, progress);
       if (elapsed < 1) scrollFrame = requestAnimationFrame(update);
       else panel.removeAttribute('data-thread-scrolling');
     };
@@ -71,16 +75,24 @@
     if (controller) {
       if (entry.intersectionRatio < .2) controller.abort();
     } else if (entry.intersectionRatio >= .68 && !document.hidden && !reducedMotion.matches) {
+      document.removeEventListener('visibilitychange', refreshVisibility);
       controller = new AbortController();
       play(controller.signal);
     }
   }, { threshold: [.2, .68] });
 
+  function refreshVisibility() {
+    if (document.hidden) return;
+    visibility.unobserve(panel);
+    visibility.observe(panel);
+  }
+
+  document.addEventListener('visibilitychange', refreshVisibility);
   visibility.observe(panel);
 
   const layout = new ResizeObserver(() => {
     if (panel.dataset.chatPhase === 'complete') showReportPoster();
-    else positionAvatar();
+    else if (!panel.hasAttribute('data-thread-scrolling')) positionAvatar();
   });
   layout.observe(thread);
 
@@ -130,7 +142,7 @@
       avatarTarget = thinking;
       scrollToReply(thinking);
       animate(thinking, [{ opacity: 0, translate: '0 .6cqw' }, { opacity: 1, translate: '0' }], { duration: 210 });
-      await pause(760);
+      await pause(1020);
 
       // Expand the reply from the typing bubble's footprint so they read as one surface.
       const copy = message.querySelector('.air-france-message-copy');
