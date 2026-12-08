@@ -27,7 +27,8 @@
   <link rel="icon" href="/images/avatar.png">
   <link rel="stylesheet" href="/V2/style.css?v=20261206-subtle-tile">
   <link rel="stylesheet" href="/V2/work-carousel.css?v=air-france">
-  <link rel="stylesheet" href="/V2/air-france-preview.css?v=reference-detail">
+  <link rel="stylesheet" href="/V2/air-france-preview.css?v=chat-motion">
+  <script src="/V2/air-france-preview.js?v=chat-motion" defer></script>
   <script src="/V2/work-carousel.js?v=mindsay-flow" defer></script>
   <script src="/V2/main.js?v=20261105-fixed-wave-width" defer></script>
   <script src="/V2/experience.js?v=20261208-work-carousel" defer></script>
@@ -73,37 +74,39 @@
                   <span class="air-france-header-actions"><svg viewBox="642 113 40 38" aria-hidden="true" focusable="false"><path fill="currentColor" d="M662.05 114C672.516 114 681 121.848 681 131.529C681 141.21 673 149 662 149C658 149 654.47 147.709 654.47 147.709C654.441 147.713 654.358 147.777 654.224 147.881C653.557 148.396 651.615 149.896 648.664 149.982C647.09 150.028 643.356 150.098 643 148.621C643.168 148.416 643.441 148.266 643.778 148.08C644.343 147.769 645.091 147.358 645.837 146.417C646.205 145.953 647.3 144.48 647.3 142.601C644.537 139.555 643.101 135.817 643.101 131.529C643.101 121.848 651.584 114 662.05 114ZM662 134C654 134 652 134 652 138.444C652 142.889 657.582 144 662 144C666.418 144 672 142.889 672 138.444C672 134 670 134 662 134ZM662 120C658.3 120 656 122.182 656 125.691C656 128.831 658.692 132 662 132C665.31 132 668 128.831 668 125.691C668 122.182 665.702 120 662 120Z"/></svg> <svg class="air-france-minimize" viewBox="718 130 32 4" aria-hidden="true" focusable="false"><path fill="currentColor" d="M718 132C718 130.895 718.895 130 720 130H748C749.105 130 750 130.895 750 132C750 133.105 749.105 134 748 134H720C718.895 134 718 133.105 718 132Z"/></svg></span>
                 </div>
                 <div class="air-france-conversation">
-                  <div class="air-france-message air-france-greeting">How can I help you today with your<br>journey with us?</div>
-                  <div class="air-france-message air-france-sent air-france-bag">I landed in Paris, but my<br>suitcase hasn’t arrived.</div>
-                  <div class="air-france-message air-france-question">I’m sorry to hear that your bag didn’t<br>arrive. Which flight were you on?</div>
+                  <span class="air-france-dots air-france-thinking" hidden><i></i><i></i><i></i></span>
+                  <div class="air-france-message air-france-greeting" data-chat-step="greeting">How can I help you today with your<br>journey with us?</div>
+                  <div class="air-france-message air-france-sent air-france-bag" data-chat-step="sent">I landed in Paris, but my<br>suitcase hasn’t arrived.</div>
+                  <div class="air-france-message air-france-question" data-chat-step="question">I’m sorry to hear that your bag didn’t<br>arrive. Which flight were you on?</div>
 
-                  <div class="air-france-flight">
-                    <div class="air-france-flight-meta">
+                  <div class="air-france-flight" data-chat-step="flight">
+                    <div class="air-france-flight-meta" data-flight-detail>
                       <span><svg viewBox="122 115 48 34" aria-hidden="true" focusable="false"><path fill="currentColor" d="M149.466 115.859L132.586 140.655C130.366 143.915 126.76 147.059 122.406 147.393V148.155H141.18C146.164 148.155 149.8 144.861 152.26 141.233L169.594 115.859H149.468H149.466Z"/></svg> AF 3452</span>
                       <time datetime="2026-06-12">Jun, 12 2026</time>
                     </div>
-                    <div class="air-france-flight-route">
+                    <div class="air-france-flight-route" data-flight-detail>
                       <strong>LHR</strong>
                       <span class="air-france-flight-path"><svg viewBox="439 750 30 27" aria-hidden="true" focusable="false"><path fill="currentColor" d="M462.995 761.168C464.578 761.168 467.333 762.452 467.333 764.001C467.333 765.595 464.578 766.835 462.995 766.835H457.597L452.944 774.622C452.68 775.06 452.189 775.335 451.657 775.335H449.055C448.564 775.335 448.208 774.883 448.342 774.432L450.615 766.835H445.851L443.851 769.385C443.711 769.562 443.492 769.668 443.259 769.668H441.316C440.957 769.668 440.666 769.389 440.666 769.008C440.666 768.991 440.674 768.933 440.691 768.876L442.147 764.001L440.691 759.127C440.674 759.07 440.666 759.012 440.666 758.954C440.666 758.614 440.957 758.335 441.316 758.335H443.259C443.492 758.335 443.711 758.441 443.851 758.618L445.851 761.168H450.615L448.342 753.571C448.208 753.118 448.564 752.668 449.055 752.668H451.657C452.189 752.668 452.68 752.94 452.944 753.382L457.597 761.168H462.995Z"/></svg></span>
                       <strong>CDG</strong>
                     </div>
-                    <div class="air-france-flight-cities">
+                    <div class="air-france-flight-cities" data-flight-detail>
                       <span>London</span><span class="air-france-status">Arrived</span><span>Paris</span>
                     </div>
-                    <span class="air-france-flight-action">Yes, this flight</span>
-                    <span class="air-france-flight-action air-france-flight-secondary">No, another one</span>
+                    <span class="air-france-flight-action" data-flight-detail>Yes, this flight</span>
+                    <span class="air-france-flight-action air-france-flight-secondary" data-flight-detail>No, another one</span>
                   </div>
 
-                  <div class="air-france-message air-france-sent air-france-confirm">Yes, that’s my flight</div>
-                  <div class="air-france-typing">
+                  <div class="air-france-message air-france-sent air-france-confirm" data-chat-step="confirmation">Yes, that’s my flight</div>
+                  <div class="air-france-typing" data-chat-step="typing">
                     <span class="air-france-avatar"><svg viewBox="122 115 48 34" aria-hidden="true" focusable="false"><path fill="currentColor" d="M149.466 115.859L132.586 140.655C130.366 143.915 126.76 147.059 122.406 147.393V148.155H141.18C146.164 148.155 149.8 144.861 152.26 141.233L169.594 115.859H149.468H149.466Z"/></svg></span>
                     <span class="air-france-dots"><i></i><i></i><i></i></span>
                   </div>
                 </div>
                 <span class="air-france-mindsay"><svg viewBox="414 1412 32 32" aria-hidden="true" focusable="false"><path fill="currentColor" d="M430 1412C442.801 1412 446 1415.2 446 1428C446 1440.8 442.801 1444 430 1444C417.199 1444 414 1440.8 414 1428C414 1415.2 417.199 1412 430 1412ZM425.294 1428.94C423.215 1428.94 421.528 1430.62 421.528 1432.7C421.528 1434.78 423.216 1436.47 425.293 1436.47L428.107 1436.47C430.187 1436.47 431.872 1434.78 431.872 1432.7L431.873 1429.42V1429.41C431.873 1429.28 431.819 1429.16 431.732 1429.08C431.646 1428.99 431.526 1428.94 431.395 1428.94H425.294ZM436.097 1428.93C434.8 1428.93 433.748 1429.99 433.748 1431.28V1431.29C433.748 1432.59 434.8 1433.64 436.097 1433.64C437.394 1433.64 438.445 1432.59 438.445 1431.29V1431.28C438.445 1430.63 438.183 1430.05 437.758 1429.62C437.333 1429.2 436.745 1428.93 436.097 1428.93ZM423.9 1422.36C422.604 1422.36 421.552 1423.41 421.552 1424.71V1424.72C421.552 1426.01 422.603 1427.07 423.9 1427.07C425.198 1427.07 426.249 1426.01 426.249 1424.72V1424.71C426.249 1424.06 425.987 1423.47 425.562 1423.05C425.136 1422.62 424.549 1422.36 423.9 1422.36ZM431.896 1419.53C429.814 1419.53 428.125 1421.22 428.125 1423.3V1426.58C428.125 1426.72 428.179 1426.84 428.266 1426.92C428.352 1427.01 428.471 1427.06 428.603 1427.06H428.607L434.698 1427.06C436.781 1427.06 438.47 1425.38 438.47 1423.3C438.47 1421.22 436.779 1419.53 434.699 1419.53L431.896 1419.53Z"/></svg></span>
                 <div class="air-france-composer">
-                  <span>Type your message...</span>
-                  <svg viewBox="680 1533 24 30" aria-hidden="true" focusable="false"><path fill="currentColor" d="M699.5 1545.5C700.328 1545.5 701 1546.17 701 1547C701 1548.18 700.767 1549.35 700.314 1550.44C699.862 1551.54 699.2 1552.53 698.364 1553.36C697.529 1554.2 696.536 1554.86 695.444 1555.31C694.818 1555.57 694.165 1555.76 693.5 1555.87V1560.5C693.5 1561.33 692.828 1562 692 1562C691.172 1562 690.5 1561.33 690.5 1560.5V1555.87C689.835 1555.76 689.182 1555.57 688.556 1555.31C687.464 1554.86 686.471 1554.2 685.636 1553.36C684.8 1552.53 684.138 1551.54 683.686 1550.44C683.233 1549.35 683 1548.18 683 1547C683 1546.17 683.672 1545.5 684.5 1545.5C685.328 1545.5 686 1546.17 686 1547C686 1547.79 686.156 1548.57 686.457 1549.3C686.759 1550.02 687.201 1550.69 687.758 1551.24C688.315 1551.8 688.976 1552.24 689.704 1552.54C690.432 1552.84 691.212 1553 692 1553C692.788 1553 693.568 1552.84 694.296 1552.54C695.024 1552.24 695.685 1551.8 696.242 1551.24C696.799 1550.69 697.241 1550.02 697.543 1549.3C697.844 1548.57 698 1547.79 698 1547C698 1546.17 698.672 1545.5 699.5 1545.5ZM692 1534C694.209 1534 696 1535.79 696 1538V1547C696 1549.21 694.209 1551 692 1551C689.791 1551 688 1549.21 688 1547V1538C688 1535.79 689.791 1534 692 1534Z"/></svg> <svg viewBox="736 1538 24 20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M758 1554C759.105 1554 760 1554.9 760 1556C760 1557.1 759.105 1558 758 1558H738C736.895 1558 736 1557.1 736 1556C736 1554.9 736.895 1554 738 1554H758ZM758 1546C759.105 1546 760 1546.9 760 1548C760 1549.1 759.105 1550 758 1550H738C736.895 1550 736 1549.1 736 1548C736 1546.9 736.895 1546 738 1546H758ZM758 1538C759.105 1538 760 1538.9 760 1540C760 1541.1 759.105 1542 758 1542H738C736.895 1542 736 1541.1 736 1540C736 1538.9 736.895 1538 738 1538H758Z"/></svg>
+                  <span class="air-france-draft">Type your message...</span>
+                  <span class="air-france-send"></span>
+                  <svg class="air-france-microphone" viewBox="680 1533 24 30" aria-hidden="true" focusable="false"><path fill="currentColor" d="M699.5 1545.5C700.328 1545.5 701 1546.17 701 1547C701 1548.18 700.767 1549.35 700.314 1550.44C699.862 1551.54 699.2 1552.53 698.364 1553.36C697.529 1554.2 696.536 1554.86 695.444 1555.31C694.818 1555.57 694.165 1555.76 693.5 1555.87V1560.5C693.5 1561.33 692.828 1562 692 1562C691.172 1562 690.5 1561.33 690.5 1560.5V1555.87C689.835 1555.76 689.182 1555.57 688.556 1555.31C687.464 1554.86 686.471 1554.2 685.636 1553.36C684.8 1552.53 684.138 1551.54 683.686 1550.44C683.233 1549.35 683 1548.18 683 1547C683 1546.17 683.672 1545.5 684.5 1545.5C685.328 1545.5 686 1546.17 686 1547C686 1547.79 686.156 1548.57 686.457 1549.3C686.759 1550.02 687.201 1550.69 687.758 1551.24C688.315 1551.8 688.976 1552.24 689.704 1552.54C690.432 1552.84 691.212 1553 692 1553C692.788 1553 693.568 1552.84 694.296 1552.54C695.024 1552.24 695.685 1551.8 696.242 1551.24C696.799 1550.69 697.241 1550.02 697.543 1549.3C697.844 1548.57 698 1547.79 698 1547C698 1546.17 698.672 1545.5 699.5 1545.5ZM692 1534C694.209 1534 696 1535.79 696 1538V1547C696 1549.21 694.209 1551 692 1551C689.791 1551 688 1549.21 688 1547V1538C688 1535.79 689.791 1534 692 1534Z"/></svg> <svg viewBox="736 1538 24 20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M758 1554C759.105 1554 760 1554.9 760 1556C760 1557.1 759.105 1558 758 1558H738C736.895 1558 736 1557.1 736 1556C736 1554.9 736.895 1554 738 1554H758ZM758 1546C759.105 1546 760 1546.9 760 1548C760 1549.1 759.105 1550 758 1550H738C736.895 1550 736 1549.1 736 1548C736 1546.9 736.895 1546 738 1546H758ZM758 1538C759.105 1538 760 1538.9 760 1540C760 1541.1 759.105 1542 758 1542H738C736.895 1542 736 1541.1 736 1540C736 1538.9 736.895 1538 738 1538H758Z"/></svg>
                 </div>
               </div>
             </div>
