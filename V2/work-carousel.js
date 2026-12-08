@@ -7,6 +7,51 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let gesture;
   let suppressClick = false;
+  let hovered;
+  let tiltFrame;
+
+  function clearTilt() {
+    cancelAnimationFrame(tiltFrame);
+    if (!hovered) return;
+    hovered.style.removeProperty('--pointer-pitch');
+    hovered.style.removeProperty('--pointer-yaw');
+    hovered.style.removeProperty('--glint-x');
+    if (!hovered.matches(':focus-visible')) hovered.removeAttribute('data-preview');
+    hovered = undefined;
+  }
+
+  track.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || gesture?.dragging) return;
+
+    const object = event.target.closest('.work-object');
+    if (!object) {
+      clearTilt();
+      return;
+    }
+    if (object !== hovered) {
+      clearTilt();
+      hovered = object;
+      hovered.setAttribute('data-preview', '');
+    }
+    if (reduceMotion.matches) return;
+    cancelAnimationFrame(tiltFrame);
+    tiltFrame = requestAnimationFrame(() => {
+      const bounds = object.getBoundingClientRect();
+      const x = Math.max(-1, Math.min(1, 2 * (event.clientX - bounds.left) / bounds.width - 1));
+      const y = Math.max(-1, Math.min(1, 2 * (event.clientY - bounds.top) / bounds.height - 1));
+      object.style.setProperty('--pointer-pitch', (-8 * y) + 'deg');
+      object.style.setProperty('--pointer-yaw', (12 * x) + 'deg');
+      object.style.setProperty('--glint-x', (32 * x) + '%');
+    });
+  }, { passive: true });
+
+  track.addEventListener('pointerleave', clearTilt);
+  track.addEventListener('focusin', event => {
+    if (event.target.matches('.work-object:focus-visible')) event.target.setAttribute('data-preview', '');
+  });
+  track.addEventListener('focusout', event => {
+    if (event.target !== hovered) event.target.removeAttribute('data-preview');
+  });
 
   function fitViewport() {
     carousel.style.setProperty('--work-viewport', page.clientWidth + 'px');
@@ -54,6 +99,7 @@
     const delta = event.clientX - gesture.startX;
     if (!gesture.dragging) {
       if (Math.abs(delta) < 6) return;
+      clearTilt();
       gesture.dragging = true;
       suppressClick = true;
       track.setPointerCapture(event.pointerId);
@@ -68,6 +114,10 @@
     gesture.lastTime = event.timeStamp;
     gesture.lastX = event.clientX;
     track.scrollLeft = gesture.left - delta;
+    if (!reduceMotion.matches) {
+      const bank = Math.max(-7, Math.min(7, gesture.velocity * -2.6));
+      track.style.setProperty('--rail-bank', bank + 'deg');
+    }
     event.preventDefault();
   });
 
@@ -77,6 +127,7 @@
     const { dragging, lastTime, velocity } = gesture;
     gesture = undefined;
     track.classList.remove('is-dragging');
+    track.style.removeProperty('--rail-bank');
     if (!dragging || event.type !== 'pointerup' || reduceMotion.matches || event.timeStamp - lastTime > 85) return;
 
     // Project the release velocity into a short coast and let native scrolling clamp to the ends.
