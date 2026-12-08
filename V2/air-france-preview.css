@@ -103,11 +103,22 @@
     #fff 5.8824cqw
   );
   border-radius: 6.4171cqw 6.4171cqw 0 0;
+  overflow: clip;
+}
+
+.air-france-thread {
+  position: absolute;
+  inset: 0 0 12.8342cqw;
+  box-sizing: border-box;
+  overflow: hidden;
+  overflow-anchor: none;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 2.4064cqw, #000 calc(100% - 2.5401cqw), transparent);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 3.2086cqw;
-  padding: 6.4171cqw 6.4171cqw 0 14.9733cqw;
+  padding: 6.4171cqw 6.4171cqw 4.8128cqw 14.9733cqw;
 }
 
 .air-france-message,
@@ -240,15 +251,67 @@
   color: #222323;
 }
 
-.air-france-typing { position: relative; }
-
-.air-france-typing .air-france-avatar {
+.air-france-bot-avatar {
   position: absolute;
-  left: -10.9626cqw;
-  bottom: -0.2674cqw;
+  z-index: 2;
+  left: 4.0107cqw;
+  top: 0;
   width: 8.0214cqw;
   height: 8.0214cqw;
   box-shadow: inset 0 0 0 0.2674cqw #cacfd3;
+  transform: translateY(var(--air-avatar-y, 13.6364cqw));
+  transition: transform 320ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.air-france-preview[data-thread-scrolling] .air-france-bot-avatar { transition: none; }
+.air-france-preview:not([data-thread-ready]) [data-later-step] { display: none; }
+.air-france-thread > [data-chat-step] { flex: none; }
+.air-france-tracking { width: 64.7059cqw; }
+.air-france-report { height: 36.8984cqw; }
+
+.air-france-report-meta,
+.air-france-report-reference {
+  position: absolute;
+  inset-inline: 4.2781cqw;
+}
+
+.air-france-report-meta {
+  top: 3.6096cqw;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.air-france-status.air-france-tracing {
+  position: static;
+  width: 12.2995cqw;
+  margin-left: auto;
+  transform: none;
+  background: #e4edff;
+  color: #174eae;
+}
+
+.air-france-report-reference {
+  top: 10.2941cqw;
+  display: grid;
+  gap: 1.0695cqw;
+}
+
+.air-france-report-reference strong {
+  color: var(--air-ink);
+  font-size: 4.5455cqw;
+  line-height: 5.2139cqw;
+}
+
+.air-france-report-reference span {
+  font-size: 3.2086cqw;
+  line-height: 4.2781cqw;
+}
+
+.air-france-report-action {
+  top: auto;
+  bottom: 3.2086cqw;
+  height: 8.8235cqw;
 }
 
 .air-france-dots {
@@ -299,7 +362,7 @@
 .air-france-composer svg { width: 3.2086cqw; height: 4.0107cqw; }
 
 .air-france-preview[data-chat-playing] [data-chat-step]:not([data-chat-visible]),
-.air-france-preview[data-chat-playing] [data-flight-detail]:not([data-chat-visible]) {
+.air-france-preview[data-chat-playing] :is([data-flight-detail], [data-report-detail]):not([data-chat-visible]) {
   visibility: hidden;
 }
 
@@ -313,15 +376,15 @@
 .air-france-thinking[hidden] { display: none; }
 
 .air-france-preview[data-chat-playing] .air-france-dots i {
-  animation: air-france-dot 1030ms cubic-bezier(.45, 0, .35, 1) infinite;
+  animation: air-france-dot 910ms cubic-bezier(.4, 0, .3, 1) infinite;
 }
 
 .air-france-preview[data-chat-playing] .air-france-dots i:nth-child(2) { animation-delay: 130ms; }
 .air-france-preview[data-chat-playing] .air-france-dots i:nth-child(3) { animation-delay: 260ms; }
 
 @keyframes air-france-dot {
-  0%, 64%, 100% { translate: 0 0; }
-  31% { translate: 0 -.46cqw; }
+  0%, 66%, 100% { translate: 0 0; scale: .94; }
+  31% { translate: 0 -1.32cqw; scale: 1.18; opacity: 1; }
 }
 
 .air-france-draft {
@@ -381,5 +444,6 @@
   }
 
   .air-france-send,
+  .air-france-bot-avatar,
   .air-france-composer .air-france-microphone { transition: none; }
 }
