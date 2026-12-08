@@ -11,8 +11,8 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  padding: 18px var(--edge) 34px;
-  margin: -18px 0 -20px;
+  padding: 28px var(--edge) 46px;
+  margin: -28px 0 -24px;
   list-style: none;
 }
 
@@ -30,6 +30,9 @@
   position: relative;
   isolation: isolate;
   width: var(--object-width);
+  --object-tilt: perspective(900px) rotateX(var(--pitch, 0deg)) rotateY(var(--yaw, 0deg)) rotateZ(var(--roll, 0deg));
+  transform: var(--object-tilt);
+  transform-origin: center 78%;
 }
 
 .work-object:focus-visible {
@@ -57,7 +60,9 @@
 }
 
 .work-object--laptop {
-  --object-width: clamp(274px, 47vw, 492px);
+  --object-width: clamp(268px, 43vw, 476px);
+  --pitch: -3deg;
+  --yaw: 8deg;
   --art-width: 100%;
   --art-ratio: 512 / 342;
   --art-radius: 3px;
@@ -80,28 +85,34 @@
   content: "";
   display: block;
   position: relative;
-  height: 10px;
+  height: 11px;
   margin-inline: -5.55%;
-  background: linear-gradient(#bbbfc4, #edeef0 25%, #7c7f85 78%, #393b42);
+  background:
+    radial-gradient(ellipse at 50% 0, #717984 0%, #aab0b9 48%, transparent 52%) center top / 18% 5px no-repeat,
+    linear-gradient(#c2c8ce, #eef0f3 27%, #898f96 44%, #4c515a 90%, #a3a8b1);
   border-radius: 1px 1px 45% 45% / 1px 1px 9px 9px;
   box-shadow: 0 7px 12px -5px #0007;
 }
 
 .work-object--phone {
-  --object-width: clamp(100px, 11vw, 132px);
+  --object-width: clamp(104px, 11vw, 134px);
+  --yaw: -19deg;
+  --roll: 5deg;
   --art-ratio: 320 / 610;
   --art-radius: 15px;
   margin-bottom: 4px;
   padding: 4px;
   box-sizing: border-box;
-  background: #242a33;
-  border: 1px solid #6b737e;
+  background: #14171c;
+  border: 1px solid #8a909a;
   border-radius: 21px;
-  box-shadow: 0 9px 19px -9px #0009;
+  box-shadow: inset 0 0 0 1px #ffffff42, 4px 1px 0 #343a44, 5px 1px 0 #6a727e, 6px 12px 19px -9px #0009;
 }
 
 .work-object--widget {
   --object-width: clamp(154px, 18vw, 218px);
+  --yaw: 8deg;
+  --roll: -3deg;
   --art-ratio: 396 / 427;
   --art-radius: 12px;
   --art-width: 210.101%; --art-left: -55.051%; --art-top: -13.583%;
@@ -110,7 +121,9 @@
 }
 
 .work-object--ellie {
-  --object-width: clamp(96px, 10vw, 126px);
+  --object-width: clamp(100px, 10vw, 129px);
+  --yaw: -14deg;
+  --roll: 4deg;
   --art-ratio: 169 / 354;
   --art-radius: 16% / 8%;
   --art-width: 492.308%; --art-left: -196.450%; --art-top: -28.249%;
@@ -120,10 +133,11 @@
 
 .work-object--print {
   --object-width: clamp(136px, 16vw, 190px);
+  --pitch: 9deg;
+  --roll: -8deg;
   --art-ratio: 1.35;
   --art-radius: 2px;
   margin: 0 8px 26px;
-  transform: rotate(-8deg);
   filter: drop-shadow(0 7px 8px #0003);
 }
 
@@ -136,6 +150,28 @@
   transform: rotate(14deg);
 }
 
+.work-object--laptop::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #424a56;
+  box-shadow: inset 0 0 0 1px #272c35;
+  pointer-events: none;
+}
+
+.work-object-art img.work-object-screen-preview {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  opacity: 0;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .work-carousel-track.is-dragging,
   .work-carousel-track.is-dragging a { cursor: grabbing; }
@@ -143,7 +179,50 @@
   .work-carousel-track.is-dragging { user-select: none; }
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .work-object-art { transition: filter 180ms ease-out; }
-  .work-object:hover .work-object-art { filter: brightness(1.055); }
+@media (prefers-reduced-motion: no-preference) {
+  .work-object {
+    transition: transform 280ms cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .work-object:focus-visible {
+    transform: translateY(-7px) scale(1.025);
+  }
+
+  .work-object-art img.work-object-screen-preview {
+    transition: opacity 240ms ease-out, transform 340ms cubic-bezier(.22, 1, .36, 1);
+    transform: scale(1.04);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .work-carousel-track:not(.is-dragging) .work-object:hover {
+      transform: perspective(900px) translateY(-9px) rotateY(0deg) scale(1.04);
+    }
+
+    .work-carousel-track:not(.is-dragging) .work-object:hover .work-object-screen-preview {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .work-carousel-track:not(.is-dragging) .work-object:active {
+      transform: perspective(900px) translateY(-2px) scale(.99);
+      transition-duration: 140ms;
+    }
+  }
+
+  @supports (animation-timeline: view(inline)) {
+    .work-carousel-track > li {
+      animation: work-object-pass linear both;
+      animation-timeline: view(inline);
+    }
+
+    @keyframes work-object-pass {
+      0%, 100% { opacity: .73; scale: .88; translate: 0 12px; }
+      23%, 77% { opacity: 1; scale: 1; translate: 0; }
+    }
+  }
+}
+
+.work-object:focus-visible .work-object-screen-preview {
+  opacity: 1;
+  transform: none;
 }

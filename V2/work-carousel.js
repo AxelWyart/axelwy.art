@@ -4,6 +4,7 @@
 
   const track = carousel.querySelector('.work-carousel-track');
   const page = document.documentElement;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let gesture;
   let suppressClick = false;
 
@@ -14,38 +15,79 @@
   new ResizeObserver(fitViewport).observe(page);
   fitViewport();
 
+  track.addEventListener('keydown', event => {
+    if (event.target !== track || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+    const step = track.clientWidth * .6;
+    const offsets = {
+      ArrowLeft: track.scrollLeft - step,
+      ArrowRight: track.scrollLeft + step,
+      Home: 0,
+      End: track.scrollWidth,
+    };
+    if (!Object.hasOwn(offsets, event.key)) return;
+
+    event.preventDefault();
+    track.scrollTo({ left: offsets[event.key], behavior: 'instant' });
+  });
+
   track.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary) return;
-    gesture = { id: event.pointerId, x: event.clientX, left: track.scrollLeft };
     suppressClick = false;
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary) return;
+    track.scrollTo({ left: track.scrollLeft, behavior: 'instant' });
+    gesture = {
+      id: event.pointerId,
+      startX: event.clientX,
+      left: track.scrollLeft,
+      lastX: event.clientX,
+      lastTime: event.timeStamp,
+      velocity: 0,
+      dragging: false,
+    };
   });
 
   window.addEventListener('pointermove', event => {
     if (gesture?.id !== event.pointerId) return;
 
-    const delta = event.clientX - gesture.x;
-    if (!suppressClick) {
+    const delta = event.clientX - gesture.startX;
+    if (!gesture.dragging) {
       if (Math.abs(delta) < 6) return;
+      gesture.dragging = true;
       suppressClick = true;
       track.setPointerCapture(event.pointerId);
       track.classList.add('is-dragging');
     }
 
-    event.preventDefault();
+    const elapsed = event.timeStamp - gesture.lastTime;
+    if (elapsed > 0) {
+      const currentVelocity = (gesture.lastX - event.clientX) / elapsed;
+      gesture.velocity = .4 * gesture.velocity + .6 * currentVelocity;
+    }
+    gesture.lastTime = event.timeStamp;
+    gesture.lastX = event.clientX;
     track.scrollLeft = gesture.left - delta;
+    event.preventDefault();
   });
 
   function endDrag(event) {
     if (gesture?.id !== event.pointerId) return;
+
+    const { dragging, lastTime, velocity } = gesture;
     gesture = undefined;
     track.classList.remove('is-dragging');
+    if (!dragging || event.type !== 'pointerup' || reduceMotion.matches || event.timeStamp - lastTime > 85) return;
+
+    // Project the release velocity into a short coast and let native scrolling clamp to the ends.
+    const maxCoast = track.clientWidth * .42;
+    const coast = Math.max(-maxCoast, Math.min(velocity * 156, maxCoast));
+    if (Math.abs(coast) > 14) track.scrollBy({ left: coast, behavior: 'smooth' });
   }
 
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', endDrag);
   track.addEventListener('lostpointercapture', endDrag);
   track.addEventListener('click', event => {
-    if (!suppressClick || !event.detail || event.pointerType !== 'mouse') return;
+    if (!suppressClick || !event.detail) return;
     suppressClick = false;
     event.preventDefault();
     event.stopPropagation();
