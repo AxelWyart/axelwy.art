@@ -39,9 +39,9 @@
       const bounds = object.getBoundingClientRect();
       const x = Math.max(-1, Math.min(1, 2 * (event.clientX - bounds.left) / bounds.width - 1));
       const y = Math.max(-1, Math.min(1, 2 * (event.clientY - bounds.top) / bounds.height - 1));
-      object.style.setProperty('--pointer-pitch', (-8 * y) + 'deg');
-      object.style.setProperty('--pointer-yaw', (12 * x) + 'deg');
-      object.style.setProperty('--glint-x', (32 * x) + '%');
+      object.style.setProperty('--pointer-pitch', (-1.6 * y) + 'deg');
+      object.style.setProperty('--pointer-yaw', (2.4 * x) + 'deg');
+      object.style.setProperty('--glint-x', (15 * x) + '%');
     });
   }, { passive: true });
 
@@ -118,7 +118,7 @@
     gesture.lastX = event.clientX;
     track.scrollLeft = gesture.left - delta;
     if (!reduceMotion.matches) {
-      const bank = Math.max(-7, Math.min(7, gesture.velocity * -2.6));
+      const bank = Math.max(-2, Math.min(2, gesture.velocity * -.85));
       track.style.setProperty('--rail-bank', bank + 'deg');
     }
     event.preventDefault();
