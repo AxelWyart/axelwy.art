@@ -26,8 +26,8 @@
   </script>
   <link rel="icon" href="/images/avatar.png">
   <link rel="stylesheet" href="/V2/style.css?v=20261206-subtle-tile">
-  <link rel="stylesheet" href="/V2/work-carousel.css">
-  <script src="/V2/work-carousel.js" defer></script>
+  <link rel="stylesheet" href="/V2/work-carousel.css?v=objects">
+  <script src="/V2/work-carousel.js?v=objects" defer></script>
   <script src="/V2/main.js?v=20261105-fixed-wave-width" defer></script>
   <script src="/V2/experience.js?v=20261208-work-carousel" defer></script>
   <script src="/V2/people.js?v=20261101-collaborators" defer></script>
@@ -50,35 +50,31 @@
       </div>
     </header>
 
-    <section class="work-carousel" aria-labelledby="featured-work-heading">
-      <div class="work-carousel-header">
-        <h2 id="featured-work-heading">Featured projects</h2>
-        <div class="work-carousel-controls" hidden>
-          <button type="button" data-carousel-prev aria-label="Previous project" aria-controls="featured-work-track">
-            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true"><path d="M13 5l-5 5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <button type="button" data-carousel-next aria-label="Next project" aria-controls="featured-work-track">
-            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true"><path d="M7 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
-      </div>
-      <ul class="work-carousel-track" id="featured-work-track" role="list">
+    <section class="work-carousel" aria-label="Featured projects">
+      <ul class="work-carousel-track" role="list" aria-label="Scrollable projects" tabindex="0">
         <li>
-          <a class="work-carousel-card" data-experience="nudge" href="work/nudge">
-            <span class="work-carousel-image"><img src="/V2/assets/visuals/nudge-landing-1664.png" width="4096" height="2918" alt="" loading="lazy" decoding="async" draggable="false"></span>
-            <span class="work-carousel-caption"><strong>Nudge</strong><span>In-app AI assistant</span></span>
+          <a class="work-object work-object--laptop" data-experience="mindsay" href="work/mindsay" aria-label="Mindsay conversation builder">
+            <span class="work-object-art work-object-display"><img src="/V2/assets/visuals/mindsay-platform-builder.webp" width="1664" height="1185" alt="" loading="lazy" decoding="async" draggable="false"></span>
           </a>
         </li>
         <li>
-          <a class="work-carousel-card" data-experience="laiye" href="work/laiye">
-            <span class="work-carousel-image"><img src="/V2/assets/visuals/laiye-website-support-teams.webp" width="1664" height="1185" alt="" loading="lazy" decoding="async" draggable="false"></span>
-            <span class="work-carousel-caption"><strong>Laiye</strong><span>Support automation</span></span>
+          <a class="work-object work-object--phone" data-experience="laiye" href="work/laiye" aria-label="Laiye support widget">
+            <span class="work-object-art work-object-display"><img src="/images/responsive/widget-320.jpg" width="320" height="610" alt="" loading="lazy" decoding="async" draggable="false"></span>
           </a>
         </li>
         <li>
-          <a class="work-carousel-card" data-experience="mindsay" href="work/mindsay">
-            <span class="work-carousel-image"><img src="/V2/assets/visuals/mindsay-intro-builder-chat-v5-832.webp" width="832" height="593" alt="" loading="lazy" decoding="async" draggable="false"></span>
-            <span class="work-carousel-caption"><strong>Mindsay</strong><span>Conversation builder</span></span>
+          <a class="work-object work-object--widget" data-experience="nudge" href="work/nudge" aria-label="Nudge in-app AI assistant">
+            <span class="work-object-art work-object-display"><img src="/V2/assets/visuals/nudge-carousel-widget.png" width="832" height="560" alt="" loading="lazy" decoding="async" draggable="false"></span>
+          </a>
+        </li>
+        <li>
+          <a class="work-object work-object--ellie" data-experience="independent" href="work/independent" aria-label="Ellie health app">
+            <span class="work-object-art work-object-display"><img src="/V2/assets/ellie/ellie-app-832.webp" width="832" height="555" alt="" loading="lazy" decoding="async" draggable="false"></span>
+          </a>
+        </li>
+        <li>
+          <a class="work-object work-object--print" data-experience="independent" href="work/independent" aria-label="Sneci brand identity">
+            <span class="work-object-art work-object-display"><img src="/V2/assets/visuals/sneci-logo-gradient-416.webp" width="416" height="312" alt="" loading="lazy" decoding="async" draggable="false"></span>
           </a>
         </li>
       </ul>

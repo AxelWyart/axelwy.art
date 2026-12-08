@@ -3,47 +3,51 @@
   if (!carousel) return;
 
   const track = carousel.querySelector('.work-carousel-track');
-  const controls = carousel.querySelector('.work-carousel-controls');
-  const previous = carousel.querySelector('[data-carousel-prev]');
-  const next = carousel.querySelector('[data-carousel-next]');
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  let pendingStop;
+  const page = document.documentElement;
+  let gesture;
+  let suppressClick = false;
 
-  function stops() {
-    const start = track.firstElementChild.offsetLeft;
-    const end = track.scrollWidth - track.clientWidth;
-    return [...new Set([...track.children].map(card => Math.min(card.offsetLeft - start, end)))];
+  function fitViewport() {
+    carousel.style.setProperty('--work-viewport', page.clientWidth + 'px');
   }
 
-  function updateControls() {
-    const end = track.scrollWidth - track.clientWidth;
-    previous.setAttribute('aria-disabled', track.scrollLeft <= 1);
-    next.setAttribute('aria-disabled', track.scrollLeft >= end - 1);
+  new ResizeObserver(fitViewport).observe(page);
+  fitViewport();
+
+  track.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary) return;
+    gesture = { id: event.pointerId, x: event.clientX, left: track.scrollLeft };
+    suppressClick = false;
+  });
+
+  window.addEventListener('pointermove', event => {
+    if (gesture?.id !== event.pointerId) return;
+
+    const delta = event.clientX - gesture.x;
+    if (!suppressClick) {
+      if (Math.abs(delta) < 6) return;
+      suppressClick = true;
+      track.setPointerCapture(event.pointerId);
+      track.classList.add('is-dragging');
+    }
+
+    event.preventDefault();
+    track.scrollLeft = gesture.left - delta;
+  });
+
+  function endDrag(event) {
+    if (gesture?.id !== event.pointerId) return;
+    gesture = undefined;
+    track.classList.remove('is-dragging');
   }
 
-  function move(direction, event) {
-    const positions = stops();
-    const current = pendingStop ?? track.scrollLeft;
-    const destination = direction > 0
-      ? positions.find(stop => stop > current + 1)
-      : positions.findLast(stop => stop < current - 1);
-    if (destination === undefined) return;
-
-    const behavior = reduceMotion.matches || event.detail === 0 ? 'instant' : 'smooth';
-    pendingStop = behavior === 'smooth' ? destination : undefined;
-    track.scrollTo({ left: destination, behavior });
-  }
-
-  previous.addEventListener('click', event => move(-1, event));
-  next.addEventListener('click', event => move(1, event));
-  track.addEventListener('scroll', updateControls, { passive: true });
-  track.addEventListener('scrollend', () => { pendingStop = undefined; });
-  track.addEventListener('pointerdown', () => { pendingStop = undefined; }, { passive: true });
-  track.addEventListener('wheel', () => { pendingStop = undefined; }, { passive: true });
-  new ResizeObserver(() => {
-    pendingStop = undefined;
-    updateControls();
-  }).observe(track);
-  updateControls();
-  controls.hidden = false;
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  track.addEventListener('lostpointercapture', endDrag);
+  track.addEventListener('click', event => {
+    if (!suppressClick || !event.detail || event.pointerType !== 'mouse') return;
+    suppressClick = false;
+    event.preventDefault();
+    event.stopPropagation();
+  }, true);
 })();
