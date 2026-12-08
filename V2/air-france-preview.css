@@ -1,5 +1,13 @@
+@font-face {
+  font-family: "Inter Air France";
+  src: url("/fonts/inter-air-france-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+
 .work-object--air-france {
-  --object-width: clamp(107px, 11vw, 141px);
+  --object-width: clamp(110px, 12.2vw, 155px);
   container-type: inline-size;
   margin-bottom: 4px;
 }
@@ -14,10 +22,12 @@
   aspect-ratio: 748 / 1560;
   overflow: clip;
   border-radius: 8.5561cqw;
-  background: var(--air-navy);
-  box-shadow: 0 1.6043cqw 8.5561cqw #00000014, 0 0 0 .5px #0000000c;
+  background: linear-gradient(var(--air-navy) 13.3333%, #fff 13.3333%);
+  box-shadow: 0 1.6043cqw 8.5561cqw rgb(0 0 0 / 8%);
+  font-family: "Inter Air France", Inter, system-ui, sans-serif;
   font-size: 3.7433cqw;
   line-height: 5.3476cqw;
+  font-optical-sizing: none;
   color: var(--air-ink);
 }
 
@@ -61,11 +71,11 @@
 .air-france-brand strong {
   font-size: 4.2781cqw;
   line-height: 4.9465cqw;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 .air-france-brand span {
-  color: #c1c6d6;
+  color: #c0c3cd;
   font-size: 3.2086cqw;
   line-height: 4.1444cqw;
 }
@@ -84,7 +94,14 @@
 .air-france-conversation {
   position: absolute;
   inset: 21.3904cqw 0 17.3797cqw;
-  background: #fff;
+  background: linear-gradient(
+    #e7e8e9 0,
+    #ebecec 1.0695cqw,
+    #f1f2f3 2.139cqw,
+    #f8f8f9 3.2086cqw,
+    #fbfcfc 4.2781cqw,
+    #fff 5.8824cqw
+  );
   border-radius: 6.4171cqw 6.4171cqw 0 0;
   display: flex;
   flex-direction: column;
@@ -138,7 +155,7 @@
   justify-content: space-between;
 }
 
-.air-france-flight-meta { top: 4.5455cqw; font-weight: 550; }
+.air-france-flight-meta { top: 4.5455cqw; font-weight: 500; }
 
 .air-france-flight-meta > span {
   display: flex;
@@ -152,7 +169,7 @@
   height: 2.2727cqw;
 }
 
-.air-france-flight-meta time { color: #9da0a6; }
+.air-france-flight-meta time { color: #9e9fa3; }
 
 .air-france-flight-route {
   top: 11.2299cqw;
@@ -161,7 +178,7 @@
   line-height: 7.4866cqw;
 }
 
-.air-france-flight-route strong { font-weight: 700; }
+.air-france-flight-route strong { font-weight: 600; }
 
 .air-france-flight-path {
   position: absolute;
@@ -191,11 +208,14 @@
   left: 50%;
   transform: translateX(-50%);
   border-radius: 1.0695cqw;
-  padding: 0.2674cqw 1.0695cqw;
+  width: 11.4973cqw;
+  height: 4.8128cqw;
+  display: grid;
+  place-items: center;
   background: #c7fcca;
   color: #047c31;
   font-size: 2.6738cqw;
-  font-weight: 550;
+  font-weight: 500;
 }
 
 .air-france-flight-action {
@@ -209,7 +229,7 @@
   background: var(--air-navy);
   color: #fff;
   font-size: 3.7433cqw;
-  font-weight: 550;
+  font-weight: 500;
 }
 
 .air-france-flight-secondary {
@@ -266,7 +286,7 @@
   height: 17.3797cqw;
   display: flex;
   align-items: center;
-  gap: 4.0107cqw;
+  gap: 4.2781cqw;
   padding-inline: 6.4171cqw 6.9519cqw;
   border-top: 0.2674cqw solid #e6e8ea;
   background: #fff;
