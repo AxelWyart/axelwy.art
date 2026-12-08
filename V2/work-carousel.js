@@ -31,6 +31,8 @@
     track.scrollTo({ left: offsets[event.key], behavior: 'instant' });
   });
 
+  track.addEventListener('dragstart', event => event.preventDefault());
+
   track.addEventListener('pointerdown', event => {
     suppressClick = false;
     if (event.pointerType !== 'mouse' || event.button !== 0 || !event.isPrimary) return;
