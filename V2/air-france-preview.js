@@ -75,7 +75,8 @@
     }
 
     async function composeMessage(message) {
-      const text = message.innerText.replace(/\s+/g, ' ').trim();
+      const text = Array.from(message.childNodes, node =>
+        node.nodeName === 'BR' ? ' ' : node.textContent).join('').trim();
       draft.textContent = '';
       panel.setAttribute('data-composing', '');
       for (const [index, character] of Array.from(text).entries()) {
