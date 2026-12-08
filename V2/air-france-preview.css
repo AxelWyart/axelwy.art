@@ -119,6 +119,8 @@
   white-space: nowrap;
 }
 
+.air-france-message-copy { display: block; }
+
 .air-france-greeting { width: 69.6524cqw; }
 .air-france-question { width: 74.3316cqw; }
 
@@ -311,15 +313,15 @@
 .air-france-thinking[hidden] { display: none; }
 
 .air-france-preview[data-chat-playing] .air-france-dots i {
-  animation: air-france-dot 780ms ease-in-out infinite;
+  animation: air-france-dot 1030ms cubic-bezier(.45, 0, .35, 1) infinite;
 }
 
-.air-france-preview[data-chat-playing] .air-france-dots i:nth-child(2) { animation-delay: 105ms; }
-.air-france-preview[data-chat-playing] .air-france-dots i:nth-child(3) { animation-delay: 210ms; }
+.air-france-preview[data-chat-playing] .air-france-dots i:nth-child(2) { animation-delay: 130ms; }
+.air-france-preview[data-chat-playing] .air-france-dots i:nth-child(3) { animation-delay: 260ms; }
 
 @keyframes air-france-dot {
-  0%, 62%, 100% { translate: 0 0; }
-  30% { translate: 0 -.65cqw; opacity: 1; }
+  0%, 64%, 100% { translate: 0 0; }
+  31% { translate: 0 -.46cqw; }
 }
 
 .air-france-draft {
@@ -357,7 +359,7 @@
   background: #0046bd;
   opacity: 0;
   scale: .8;
-  transition: opacity 150ms ease, scale 180ms ease-out;
+  transition: opacity 200ms ease, scale 240ms cubic-bezier(.22, 1, .36, 1);
 }
 
 .air-france-send::before {
@@ -368,7 +370,7 @@
   clip-path: polygon(50% 2%, 99% 54%, 85% 67%, 60% 41%, 60% 98%, 40% 98%, 40% 41%, 15% 67%, 1% 54%);
 }
 
-.air-france-composer .air-france-microphone { transition: opacity 140ms ease; }
+.air-france-composer .air-france-microphone { transition: opacity 190ms ease; }
 .air-france-preview[data-composing] .air-france-microphone { opacity: 0; }
 .air-france-preview[data-composing] .air-france-send { opacity: 1; scale: 1; }
 

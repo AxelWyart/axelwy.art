@@ -55,78 +55,121 @@
       return animation;
     }
 
-    function reveal(element, { from = 'translateY(.95cqw) scale(.975)', duration = 280 } = {}) {
+    function makeVisible(element) {
       element.setAttribute('data-chat-visible', '');
-      animate(element, [{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], { duration });
     }
 
-    async function simulateTyping(nextMessage, duration) {
-      const y = 100 * nextMessage.offsetTop / conversation.clientWidth;
+    function reveal(element, { from = 'translateY(.72cqw)', duration = 300, delay = 0 } = {}) {
+      makeVisible(element);
+      animate(element, [{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], {
+        duration, delay, fill: 'backwards',
+      });
+    }
+
+    async function receiveMessage(message) {
+      const y = 100 * message.offsetTop / conversation.clientWidth;
       conversation.style.setProperty('--air-thinking-top', y + 'cqw');
       thinking.hidden = false;
-      animate(thinking, [{ opacity: 0, transform: 'translateY(.75cqw)' }, { opacity: 1, transform: 'none' }], { duration: 170 });
-      await pause(duration);
-      animate(thinking, [{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' });
-      await pause(120);
+      animate(thinking, [{ opacity: 0, translate: '0 .6cqw' }, { opacity: 1, translate: '0' }], { duration: 210 });
+      await pause(760);
+
+      // Expand the reply from the typing bubble's footprint so they read as one surface.
+      const copy = message.querySelector('.air-france-message-copy');
+      const right = Math.max(0, message.offsetWidth - thinking.offsetWidth);
+      const bottom = Math.max(0, message.offsetHeight - thinking.offsetHeight);
+      const radius = getComputedStyle(message).borderTopLeftRadius;
+      makeVisible(message);
+      animate(message, [
+        { clipPath: `inset(0 ${right}px ${bottom}px 0 round ${radius})` },
+        { clipPath: `inset(0 round ${radius})` },
+      ], { duration: 365 });
+      animate(copy, [
+        { opacity: 0, translate: '0 .45cqw' }, { opacity: 1, translate: '0' },
+      ], { duration: 230, delay: 82, fill: 'backwards' });
+      const dissolve = animate(thinking, [{ opacity: 1 }, { opacity: 0 }], { duration: 190, fill: 'forwards' });
+      await pause(190);
       thinking.hidden = true;
-      // The next typing bubble uses the same element and starts fully visible.
-      thinking.getAnimations().filter(animation => animation.playState === 'finished')
-        .forEach(animation => animation.cancel());
+      dissolve.cancel();
+      await pause(195);
     }
 
     async function composeMessage(message) {
-      const text = Array.from(message.childNodes, node =>
+      const copy = message.querySelector('.air-france-message-copy');
+      const text = Array.from(copy.childNodes, node =>
         node.nodeName === 'BR' ? ' ' : node.textContent).join('').trim();
+      const cadence = [28, 24, 35, 29, 21, 33, 25];
       draft.textContent = '';
       panel.setAttribute('data-composing', '');
       for (const [index, character] of Array.from(text).entries()) {
-        await pause(character === ' ' ? 35 : 18 + index % 4 * 3);
+        await pause(character === ' ' ? 42 : character === ',' ? 72 : cadence[index % cadence.length]);
         draft.textContent += character;
         draft.scrollLeft = draft.scrollWidth;
       }
-      await pause(160);
-      animate(send, [{ transform: 'scale(1)' }, { transform: 'scale(.82)', offset: .44 }, { transform: 'scale(1)' }], { duration: 150 });
-      await pause(85);
+
+      await pause(190);
+      animate(send, [
+        { transform: 'scale(1)' },
+        { transform: 'scale(.9)', offset: .36 },
+        { transform: 'scale(1)' },
+      ], { duration: 195 });
+      const clearDraft = animate(draft, [
+        { opacity: 1 }, { opacity: 0, translate: '0 -.35cqw' },
+      ], { duration: 138, fill: 'forwards' });
+      await pause(62);
+      reveal(message, { from: 'translate(1.05cqw, 3.8cqw) scale(.978)', duration: 385 });
+      await pause(76);
       panel.removeAttribute('data-composing');
       draft.textContent = placeholder;
-      reveal(message, { from: 'translate(1.3cqw, 1.8cqw) scale(.96)' });
+      clearDraft.cancel();
+      animate(draft, [{ opacity: 0 }, { opacity: 1 }], { duration: 185 });
+    }
+
+    function presentFlight() {
+      const flight = steps.flight;
+      const radius = getComputedStyle(flight).borderTopLeftRadius;
+      makeVisible(flight);
+      animate(flight, [
+        { opacity: 0, clipPath: `inset(0 0 24% round ${radius})`, translate: '0 1.15cqw' },
+        { opacity: 1, clipPath: `inset(0 round ${radius})`, translate: '0' },
+      ], { duration: 420 });
+      const delays = [50, 105, 105, 168, 205];
+      flightDetails.forEach((detail, index) => reveal(detail, { duration: 260, delay: delays[index] }));
     }
 
     try {
       panel.dataset.chatPhase = 'intro';
-      const clearing = Object.values(steps).map(step =>
-        animate(step, [{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }));
-      await pause(180);
+      const clearing = Object.values(steps).filter(step => step !== steps.greeting).map(step =>
+        animate(step, [{ opacity: 1 }, { opacity: 0 }], { duration: 210, fill: 'forwards' }));
+      await pause(210);
+      makeVisible(steps.greeting);
       panel.setAttribute('data-chat-playing', '');
       clearing.forEach(animation => animation.cancel());
-
-      await simulateTyping(steps.greeting, 450);
-      reveal(steps.greeting);
-      await pause(410);
+      await pause(350);
 
       panel.dataset.chatPhase = 'composing';
       await composeMessage(steps.sent);
-      await pause(360);
-      await simulateTyping(steps.question, 680);
-      reveal(steps.question);
-      await pause(230);
+      await pause(465);
+
+      panel.dataset.chatPhase = 'reply';
+      await receiveMessage(steps.question);
+      await pause(105);
 
       panel.dataset.chatPhase = 'flight';
-      reveal(steps.flight, { from: 'translateY(1.5cqw) scale(.976)', duration: 340 });
-      for (const row of flightDetails) {
-        reveal(row, { from: 'translateY(.8cqw)', duration: 210 });
-        await pause(68);
-      }
-      await pause(850);
+      presentFlight();
+      await pause(1250);
 
       panel.dataset.chatPhase = 'confirmation';
-      const accept = flightDetails[3];
-      animate(accept, [{ transform: 'scale(1)' }, { transform: 'scale(.969)', offset: .44 }, { transform: 'scale(1)' }], { duration: 180 });
-      await pause(180);
-      reveal(steps.confirmation, { from: 'translate(1.3cqw, 1.3cqw) scale(.96)' });
-      await pause(350);
-      reveal(steps.typing);
-      await pause(1070);
+      const accept = steps.flight.querySelector('.air-france-flight-action');
+      animate(accept, [
+        { transform: 'scale(1)' },
+        { transform: 'scale(.984)', offset: .42, filter: 'brightness(.91)' },
+        { transform: 'scale(1)' },
+      ], { duration: 230 });
+      await pause(128);
+      reveal(steps.confirmation, { from: 'translate(.9cqw, 1.55cqw) scale(.985)', duration: 365 });
+      await pause(420);
+      reveal(steps.typing, { duration: 315 });
+      await pause(1560);
     } catch (error) {
       if (!signal.aborted) throw error;
     } finally {
