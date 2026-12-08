@@ -26,8 +26,10 @@
   </script>
   <link rel="icon" href="/images/avatar.png">
   <link rel="stylesheet" href="/V2/style.css?v=20261206-subtle-tile">
+  <link rel="stylesheet" href="/V2/work-carousel.css">
+  <script src="/V2/work-carousel.js" defer></script>
   <script src="/V2/main.js?v=20261105-fixed-wave-width" defer></script>
-  <script src="/V2/experience.js?v=20261118-overscroll" defer></script>
+  <script src="/V2/experience.js?v=20261208-work-carousel" defer></script>
   <script src="/V2/people.js?v=20261101-collaborators" defer></script>
   <script src="/V2/visuals.js?v=20261103-hd" defer></script>
   <link rel="stylesheet" href="/V2/menu.css?v=20261107-menu-v6">
@@ -41,12 +43,46 @@
       <a class="avatar-frame avatar-link" href="about" aria-label="About me"><img class="avatar" src="/images/avatar.png" width="64" height="64" alt=""><span class="avatar-tooltip" aria-hidden="true">About me</span></a>
       <h1>Axel Wyart</h1>
       <p class="subtitle">Design Director, Foundever</p>
-      <h2 class="intro">Designing products alongside founders &amp; the teams I lead.</h2>
+      <h2 class="intro">Making complex products feel simple and building the teams behind them.</h2>
       <div class="contact">
         <a class="contact-button contact-email" href="mailto:hey@axelwy.art">hey@axelwy.art</a>
         <a class="contact-button contact-call" href="https://calendar.notion.so/meet/axel-2f1t285t/design" target="_blank" rel="noopener noreferrer">Book a call <span aria-hidden="true">↗</span></a>
       </div>
     </header>
+
+    <section class="work-carousel" aria-labelledby="featured-work-heading">
+      <div class="work-carousel-header">
+        <h2 id="featured-work-heading">Featured projects</h2>
+        <div class="work-carousel-controls" hidden>
+          <button type="button" data-carousel-prev aria-label="Previous project" aria-controls="featured-work-track">
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true"><path d="M13 5l-5 5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" data-carousel-next aria-label="Next project" aria-controls="featured-work-track">
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true"><path d="M7 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="work-carousel-track" id="featured-work-track" role="list">
+        <li>
+          <a class="work-carousel-card" data-experience="nudge" href="work/nudge">
+            <span class="work-carousel-image"><img src="/V2/assets/visuals/nudge-landing-1664.png" width="4096" height="2918" alt="" loading="lazy" decoding="async" draggable="false"></span>
+            <span class="work-carousel-caption"><strong>Nudge</strong><span>In-app AI assistant</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="work-carousel-card" data-experience="laiye" href="work/laiye">
+            <span class="work-carousel-image"><img src="/V2/assets/visuals/laiye-website-support-teams.webp" width="1664" height="1185" alt="" loading="lazy" decoding="async" draggable="false"></span>
+            <span class="work-carousel-caption"><strong>Laiye</strong><span>Support automation</span></span>
+          </a>
+        </li>
+        <li>
+          <a class="work-carousel-card" data-experience="mindsay" href="work/mindsay">
+            <span class="work-carousel-image"><img src="/V2/assets/visuals/mindsay-intro-builder-chat-v5-832.webp" width="832" height="593" alt="" loading="lazy" decoding="async" draggable="false"></span>
+            <span class="work-carousel-caption"><strong>Mindsay</strong><span>Conversation builder</span></span>
+          </a>
+        </li>
+      </ul>
+    </section>
 
     <section aria-labelledby="work-heading">
       <h2 id="work-heading">Work</h2>

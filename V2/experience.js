@@ -5,7 +5,7 @@
       typeof HTMLDialogElement.prototype.showModal !== 'function' ||
       !window.fetch || !window.AbortController || !history.pushState) return;
 
-  const links = [...document.querySelectorAll('[aria-labelledby="work-heading"] a[data-experience]')];
+  const links = [...document.querySelectorAll('[aria-labelledby="work-heading"] a[data-experience], .work-carousel a[data-experience]')];
   if (!links.length) return;
 
   const homeURL = location.href;
