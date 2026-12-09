@@ -54,7 +54,7 @@
   color: #1f2124;
   text-align: left;
   white-space: nowrap;
-  transition: width 340ms cubic-bezier(.22, 1, .36, 1), height 340ms cubic-bezier(.22, 1, .36, 1), box-shadow 340ms ease-out;
+  transition: width 340ms cubic-bezier(.22, 1, .36, 1), height 340ms cubic-bezier(.22, 1, .36, 1), box-shadow 340ms ease-out, opacity 200ms ease-out;
 }
 
 .mindsay-flow-step[data-dragging] { animation: mfb-step-lift 180ms ease-out both; }
@@ -64,6 +64,8 @@
   height: 88px;
   box-shadow: 0 4px 5px #0000000d, 0 8px 15px #00000008;
 }
+
+.mindsay-flow-step[data-resetting] { opacity: 0; }
 
 .mindsay-flow-step::before,
 .mindsay-flow-step::after {

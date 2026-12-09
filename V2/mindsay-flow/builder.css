@@ -221,6 +221,38 @@
   stroke-width: 4;
 }
 
+/* Move the downstream branch by the new 88px step plus the existing 124px gap. */
+.mfb-flow-tail {
+  position: absolute;
+  inset: 0;
+  transform: translateY(0);
+}
+
+.mfb-flow-tail,
+.mfb-insert-wire {
+  transition: transform 380ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.mfb-insert-wire {
+  transform: scaleY(0);
+  transform-origin: 0 376px;
+}
+
+.mfb-insert-pin { opacity: 0; }
+
+.work-object-display:has(.mindsay-flow-slot[data-open]) .mfb-flow-tail {
+  transform: translateY(calc(212 * var(--u)));
+}
+
+.work-object-display:has(.mindsay-flow-slot[data-open]) .mfb-insert-wire {
+  transform: scaleY(1);
+}
+
+.work-object-display:has(.mindsay-flow-step[data-placed]) .mfb-insert-pin {
+  opacity: 1;
+  transition: opacity 160ms ease-out 160ms;
+}
+
 .mfb-palette {
   position: absolute;
   z-index: 1;
