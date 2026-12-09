@@ -8,10 +8,11 @@ type Step = { phase: 'idle' | 'ready' | 'dragging' | 'placed' | 'resetting'; pos
 
 // Match the builder's 1440px coordinate system. The inset is the center of the step icon.
 const pickup = { left: 145, top: 339, width: 32, height: 32 }
-const slot = { left: 896, top: 473, width: 288, height: 88 }
+const insertion = { x: 1040, y: 411 }
+const placedStep = { left: 896, top: 473 }
 const gripInset = 32
-const destination = { x: slot.left + gripInset, y: slot.top + gripInset }
-const resting: Step = { phase: 'idle', position: destination }
+const landed = { x: placedStep.left + gripInset, y: placedStep.top + gripInset }
+const resting: Step = { phase: 'idle', position: landed }
 
 const entry = { x: -40, y: 465 }
 const cursor: StageProps<Step>['cursor'] = {
@@ -24,11 +25,11 @@ async function walkthrough(a: Act<Step>) {
   await a.set({ phase: 'ready' })
   await a.wait(260)
 
-  await a.drag(destination, (position) => {
+  await a.drag(insertion, (position) => {
     a.put({ phase: 'dragging', position })
   }, { duration: 1280 })
 
-  await a.set({ phase: 'placed', position: destination })
+  await a.set({ phase: 'placed', position: landed })
   await a.wait(750)
   await a.move({ x: 1480, y: 618 }, { duration: 650 })
   await a.wait(1550)
@@ -49,15 +50,11 @@ export function mountMindsayFlow(element: HTMLElement) {
         const dragging = phase === 'dragging'
         const resetting = phase === 'resetting'
         const placed = phase === 'placed' || resetting
-        const hovering = dragging && Math.abs(position.x - destination.x) < 155
 
         return (
           <>
             <span className="mindsay-flow-pickup" data-target="verification" data-cursor="open"
               data-ready={phase === 'ready' || dragging || undefined} style={pickup} />
-            <span className="mindsay-flow-slot" data-visible={dragging || undefined}
-              data-hovering={hovering || undefined} data-open={hovering || placed || undefined}
-              style={slot} />
             {placed && (
               <svg className="mindsay-flow-connection" viewBox="0 0 1440 960" aria-hidden="true">
                 <path d="M1040 349V473 M1040 561V685" />
@@ -76,6 +73,11 @@ export function mountMindsayFlow(element: HTMLElement) {
                 <p>Verify the order details</p>
               </div>
             )}
+            <svg className="mindsay-flow-insert" data-active={dragging || undefined}
+              viewBox="0 0 34 34" style={{ left: insertion.x, top: insertion.y }} aria-hidden="true">
+              <circle cx="17" cy="17" r="6" />
+              <path d="M17 11V23M11 17H23" />
+            </svg>
           </>
         )
       }}

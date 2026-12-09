@@ -240,15 +240,15 @@
 
 .mfb-insert-pin { opacity: 0; }
 
-.work-object-display:has(.mindsay-flow-slot[data-open]) .mfb-flow-tail {
+.work-object-display:has(.mindsay-flow-step[data-placed]) .mfb-flow-tail {
   transform: translateY(calc(212 * var(--u)));
 }
 
-.work-object-display:has(.mindsay-flow-slot[data-open]) .mfb-insert-wire {
+.work-object-display:has(.mindsay-flow-step[data-placed]) .mfb-insert-wire {
   transform: scaleY(1);
 }
 
-.work-object-display:has(.mindsay-flow-step[data-placed]) .mfb-insert-pin {
+.work-object-display:has(.mindsay-flow-step[data-placed]:not([data-resetting])) .mfb-insert-pin {
   opacity: 1;
   transition: opacity 160ms ease-out 160ms;
 }

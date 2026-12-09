@@ -27,14 +27,14 @@
   <link rel="icon" href="/images/avatar.png">
   <link rel="stylesheet" href="/V2/style.css?v=20261209-cursor-tooltip">
   <link rel="stylesheet" href="/V2/work-carousel.css?v=ellie-preview">
-  <link rel="stylesheet" href="/V2/mindsay-flow/builder.css?v=flow-grid">
-  <link rel="stylesheet" href="/V2/ellie-preview.css?v=1">
-  <script src="/V2/ellie-preview.js?v=1" defer></script>
+  <link rel="stylesheet" href="/V2/mindsay-flow/builder.css?v=step-plus">
+  <link rel="stylesheet" href="/V2/ellie-preview.css?v=gauge-glow">
+  <script src="/V2/ellie-preview.js?v=gauge-glow" defer></script>
   <link rel="stylesheet" href="/V2/nudge-preview.css?v=matched-lines">
   <script src="/V2/nudge-preview.js?v=left-edge-progress" defer></script>
   <link rel="stylesheet" href="/V2/air-france-preview.css?v=thinking-alignment">
   <script src="/V2/air-france-preview.js?v=thinking-alignment" defer></script>
-  <script src="/V2/work-carousel.js?v=looped-drop" defer></script>
+  <script src="/V2/work-carousel.js?v=step-plus" defer></script>
   <script src="/V2/main.js?v=20261105-fixed-wave-width" defer></script>
   <script src="/V2/experience.js?v=20261208-work-carousel" defer></script>
   <script src="/V2/people.js?v=20261101-collaborators" defer></script>
@@ -305,9 +305,30 @@
                         <mask id="ellie-gauge-reveal" x="0" y="0" width="731" height="480" maskUnits="userSpaceOnUse">
                           <path data-ellie-sweep d="M-89 445 A508 508 0 0 1 623 268" pathLength="1" stroke="white" stroke-width="92" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="0" fill="none"/>
                         </mask>
+                        <mask id="ellie-gauge-contour" maskUnits="userSpaceOnUse" x="0" y="0" width="731" height="480" mask-type="alpha">
+                          <use href="/V2/ellie-preview.svg#score-fill"/>
+                        </mask>
+                        <filter id="ellie-gauge-bloom" x="-35%" y="-85%" width="170%" height="270%">
+                          <feGaussianBlur stdDeviation="25"/>
+                        </filter>
+                        <linearGradient id="ellie-gauge-light" x1="0" x2="1" y1=".15" y2=".85">
+                          <stop stop-color="#22eda7" stop-opacity="0"/>
+                          <stop offset=".32" stop-color="#1affba" stop-opacity=".35"/>
+                          <stop offset=".56" stop-color="#b5ffee" stop-opacity=".92"/>
+                          <stop offset=".73" stop-color="#4efbd2" stop-opacity=".4"/>
+                          <stop offset="1" stop-color="#22eda7" stop-opacity="0"/>
+                        </linearGradient>
                       </defs>
+                      <g class="ellie-gauge-bloom" filter="url(#ellie-gauge-bloom)">
+                        <use href="/V2/ellie-preview.svg#score-fill" mask="url(#ellie-gauge-reveal)"/>
+                      </g>
                       <use href="/V2/ellie-preview.svg#score-track"/>
-                      <use class="ellie-gauge-fill" href="/V2/ellie-preview.svg#score-fill" mask="url(#ellie-gauge-reveal)"/>
+                      <g mask="url(#ellie-gauge-reveal)">
+                        <use class="ellie-gauge-fill" href="/V2/ellie-preview.svg#score-fill"/>
+                        <g mask="url(#ellie-gauge-contour)">
+                          <rect class="ellie-gauge-sheen" x="-275" width="275" height="480" fill="url(#ellie-gauge-light)"/>
+                        </g>
+                      </g>
                     </svg>
                     <span class="ellie-score" data-ellie-enter="85" data-ellie-score>75</span>
                     <span class="ellie-score-label ellie-caption" data-ellie-enter="220">Health score</span>

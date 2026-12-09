@@ -70,6 +70,22 @@
   display: block;
 }
 
+.ellie-gauge-bloom {
+  opacity: .8;
+  mix-blend-mode: screen;
+}
+
+.ellie-gauge-fill {
+  stroke: #77f9c8;
+  stroke-width: 1.65;
+  stroke-opacity: .55;
+}
+
+.ellie-gauge-sheen {
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
 .ellie-status {
   z-index: 1;
   inset: 0 0 auto;
@@ -95,7 +111,6 @@
   width: 100%;
   height: calc(480 * var(--eu));
   overflow: visible;
-  filter: drop-shadow(0 0 calc(46 * var(--eu)) #19e7a54a);
 }
 
 .ellie-score,

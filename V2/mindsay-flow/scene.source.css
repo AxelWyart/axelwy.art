@@ -7,7 +7,7 @@
 }
 
 .mindsay-flow-pickup,
-.mindsay-flow-slot,
+.mindsay-flow-insert,
 .mindsay-flow-step,
 .mindsay-flow-connection {
   position: absolute;
@@ -26,24 +26,41 @@
 
 .mindsay-flow-pickup[data-ready]::before { opacity: .09; }
 
-.mindsay-flow-slot {
-  box-sizing: border-box;
-  border: 2px dashed #98abc8;
-  border-radius: 8px;
-  background: #f3f6fb;
-  opacity: 0;
-  transition: opacity 190ms ease-out, border-color 190ms ease-out, background-color 190ms ease-out;
+.mindsay-flow-insert {
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  overflow: visible;
 }
 
-.mindsay-flow-slot[data-visible] { opacity: .85; }
+.mindsay-flow-insert circle {
+  fill: #556171;
+  stroke: #f3f4f5;
+  stroke-width: 2.5;
+  opacity: 0;
+  transition: r 230ms cubic-bezier(.22, 1, .36, 1), opacity 150ms ease-out;
+}
 
-.mindsay-flow-slot[data-hovering] {
-  border-color: #2866d2;
-  background: #e6effc;
+.mindsay-flow-insert path {
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 130ms ease-out;
+}
+
+.mindsay-flow-insert[data-active] circle {
+  r: 14.5px;
   opacity: 1;
 }
 
+.mindsay-flow-insert[data-active] path {
+  opacity: 1;
+  transition-delay: 60ms;
+}
+
 .mindsay-flow-step {
+  --snap: 380ms cubic-bezier(.22, 1, .36, 1);
   box-sizing: border-box;
   width: 194px;
   height: 64px;
@@ -54,12 +71,13 @@
   color: #1f2124;
   text-align: left;
   white-space: nowrap;
-  transition: width 340ms cubic-bezier(.22, 1, .36, 1), height 340ms cubic-bezier(.22, 1, .36, 1), box-shadow 340ms ease-out, opacity 200ms ease-out;
+  transition: opacity 200ms ease-out;
 }
 
 .mindsay-flow-step[data-dragging] { animation: mfb-step-lift 180ms ease-out both; }
 
 .mindsay-flow-step[data-placed] {
+  transition: left var(--snap), top var(--snap), width var(--snap), height var(--snap), box-shadow var(--snap), opacity 200ms ease-out;
   width: 288px;
   height: 88px;
   box-shadow: 0 4px 5px #0000000d, 0 8px 15px #00000008;

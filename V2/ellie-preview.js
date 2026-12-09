@@ -4,6 +4,7 @@ if (elliePreview) {
   const content = elliePreview.querySelector('.ellie-content');
   const score = elliePreview.querySelector('[data-ellie-score]');
   const sweep = elliePreview.querySelector('[data-ellie-sweep]');
+  const sheen = elliePreview.querySelector('.ellie-gauge-sheen');
   const elements = [...content.querySelectorAll('[data-ellie-enter]')];
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const finalScore = Number(score.textContent);
@@ -39,6 +40,13 @@ if (elliePreview) {
         { delay: Number(element.dataset.ellieEnter), duration: isCard ? 540 : 460, easing: revealEase, fill: 'backwards' },
       );
     });
+
+    animations.push(sheen.animate([
+      { opacity: 0, transform: 'translateX(0px)' },
+      { opacity: .82, transform: 'translateX(315px)', offset: .36 },
+      { opacity: .6, transform: 'translateX(650px)', offset: .72 },
+      { opacity: 0, transform: 'translateX(930px)' },
+    ], { delay: 95, duration: 1430, easing: 'ease-out' }));
 
     let startTime;
     function count(timestamp) {
