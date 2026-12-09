@@ -291,15 +291,11 @@
 
 .nudge-preview-divider {
   display: block;
-  height: .272cqw;
-  margin-top: 4.348cqw;
-  background: #e3e5e8;
-}
-
-.nudge-preview-result .nudge-preview-divider {
   height: calc(.272cqw + 1.5px);
+  margin-top: 4.348cqw;
   border-radius: 999px;
   overflow: clip;
+  background: #e3e5e8;
 }
 
 .nudge-preview-divider i {

@@ -132,8 +132,7 @@
   padding: 6.4171cqw 6.4171cqw 4.8128cqw 14.9733cqw;
 }
 
-.air-france-message,
-.air-france-dots {
+.air-france-message {
   box-sizing: border-box;
   background: var(--air-bubble);
   border-radius: 3.2086cqw;
@@ -269,10 +268,11 @@
   top: 0;
   width: 8.0214cqw;
   height: 8.0214cqw;
-  box-shadow: inset 0 0 0 0.2674cqw #cacfd3;
   transform: translateY(var(--air-avatar-y, 13.6364cqw));
   transition: transform 320ms cubic-bezier(.22, 1, .36, 1);
 }
+
+.air-france-bot-avatar svg { width: 100%; height: 100%; }
 
 .air-france-preview[data-thread-scrolling] .air-france-bot-avatar { transition: none; }
 .air-france-preview:not([data-thread-ready]) [data-later-step] { display: none; }
@@ -330,27 +330,6 @@
   height: 8.8235cqw;
 }
 
-.air-france-dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.0695cqw;
-  width: 14.9733cqw;
-  height: 9.6257cqw;
-}
-
-.air-france-dots i {
-  width: 1.6043cqw;
-  height: 1.6043cqw;
-  flex: none;
-  border-radius: 50%;
-  background: #6a6c70;
-}
-
-.air-france-dots i:first-child { opacity: .5; transform: translateY(0.2674cqw); }
-.air-france-dots i:nth-child(2) { opacity: .7; transform: translateY(-0.5348cqw); }
-.air-france-dots i:nth-child(3) { transform: translateY(-0.2674cqw); }
-
 .air-france-mindsay {
   position: absolute;
   bottom: calc(var(--air-composer-height) + 5.0802cqw);
@@ -390,27 +369,32 @@
   top: var(--air-thinking-top);
   left: 14.9733cqw;
   width: max-content;
+  padding: 2.139cqw 3.2086cqw;
   line-height: 4.2781cqw;
 }
 
 .air-france-thinking-label {
-  margin-inline-start: .65cqw;
-  color: #525b68;
-  font-size: 2.9412cqw;
+  display: block;
+  color: #535e6e;
+  font-size: 3.18cqw;
+  font-weight: 500;
 }
 
 .air-france-thinking[hidden] { display: none; }
 
-.air-france-preview[data-chat-playing] .air-france-dots i {
-  animation: air-france-dot 910ms cubic-bezier(.4, 0, .3, 1) infinite;
+@media (prefers-reduced-motion: no-preference) {
+  @supports (background-clip: text) {
+    .air-france-thinking-label {
+      color: transparent;
+      background: linear-gradient(105deg, #535e6e 39%, #8da7c6 50%, #535e6e 61%) 100% 50% / 250% 100% no-repeat;
+      background-clip: text;
+      animation: air-france-thinking-highlight 1250ms linear infinite;
+    }
+  }
 }
 
-.air-france-preview[data-chat-playing] .air-france-dots i:nth-child(2) { animation-delay: 130ms; }
-.air-france-preview[data-chat-playing] .air-france-dots i:nth-child(3) { animation-delay: 260ms; }
-
-@keyframes air-france-dot {
-  0%, 66%, 100% { translate: 0 0; scale: .94; }
-  31% { translate: 0 -1.32cqw; scale: 1.18; opacity: 1; }
+@keyframes air-france-thinking-highlight {
+  to { background-position: 0 50%; }
 }
 
 .air-france-draft {
@@ -471,7 +455,6 @@
 .air-france-preview[data-composing] .air-france-send { opacity: 1; scale: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  .air-france-preview[data-chat-playing] .air-france-dots i,
   .air-france-preview[data-composing] .air-france-draft::after {
     animation: none;
   }

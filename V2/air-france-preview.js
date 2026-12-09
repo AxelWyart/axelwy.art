@@ -134,26 +134,16 @@
       await pause(wait);
       panel.dataset.chatPhase = phase;
 
-      // Expand the reply from the typing bubble's footprint so they read as one surface.
-      const copy = message.querySelector('.air-france-message-copy');
-      const right = Math.max(0, message.offsetWidth - thinking.offsetWidth);
-      const bottom = Math.max(0, message.offsetHeight - thinking.offsetHeight);
-      const radius = getComputedStyle(message).borderTopLeftRadius;
-      makeVisible(message);
+      const dissolve = animate(thinking, [{ opacity: 1 }, { opacity: 0, translate: '0 -.35cqw' }], {
+        duration: 185, fill: 'forwards',
+      });
+      reveal(message, { from: 'translateY(.82cqw)', duration: 365, delay: 85 });
       avatarTarget = message;
       scrollToReply(message);
-      animate(message, [
-        { clipPath: `inset(0 ${right}px ${bottom}px 0 round ${radius})` },
-        { clipPath: `inset(0 round ${radius})` },
-      ], { duration: 435 });
-      animate(copy, [
-        { opacity: 0, translate: '0 .45cqw' }, { opacity: 1, translate: '0' },
-      ], { duration: 270, delay: 96, fill: 'backwards' });
-      const dissolve = animate(thinking, [{ opacity: 1 }, { opacity: 0 }], { duration: 215, fill: 'forwards' });
-      await pause(215);
+      await pause(185);
       thinking.hidden = true;
       dissolve.cancel();
-      await pause(230);
+      await pause(260);
     }
 
     async function composeMessage(message) {
