@@ -25,7 +25,7 @@ async function walkthrough(a: Act<Step>) {
   await a.set({ phase: 'ready' })
   await a.wait(260)
 
-  await a.drag(insertion, (position) => {
+  await a.drag({ x: landed.x, y: insertion.y }, (position) => {
     a.put({ phase: 'dragging', position })
   }, { duration: 1280 })
 
@@ -60,6 +60,11 @@ export function mountMindsayFlow(element: HTMLElement) {
                 <path d="M1040 349V473 M1040 561V685" />
               </svg>
             )}
+            <svg className="mindsay-flow-insert" data-active={dragging || undefined}
+              viewBox="0 0 34 34" style={{ left: insertion.x, top: insertion.y }} aria-hidden="true">
+              <circle cx="17" cy="17" r="6" />
+              <path d="M17 11V23M11 17H23" />
+            </svg>
             {(dragging || placed) && (
               <div className="mindsay-flow-step" data-dragging={dragging || undefined}
                 data-placed={placed || undefined} data-resetting={resetting || undefined}
@@ -73,11 +78,6 @@ export function mountMindsayFlow(element: HTMLElement) {
                 <p>Verify the order details</p>
               </div>
             )}
-            <svg className="mindsay-flow-insert" data-active={dragging || undefined}
-              viewBox="0 0 34 34" style={{ left: insertion.x, top: insertion.y }} aria-hidden="true">
-              <circle cx="17" cy="17" r="6" />
-              <path d="M17 11V23M11 17H23" />
-            </svg>
           </>
         )
       }}

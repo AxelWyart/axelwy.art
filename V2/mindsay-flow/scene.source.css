@@ -77,7 +77,7 @@
 .mindsay-flow-step[data-dragging] { animation: mfb-step-lift 180ms ease-out both; }
 
 .mindsay-flow-step[data-placed] {
-  transition: left var(--snap), top var(--snap), width var(--snap), height var(--snap), box-shadow var(--snap), opacity 200ms ease-out;
+  transition: top var(--snap), width var(--snap), height var(--snap), box-shadow var(--snap), opacity 200ms ease-out;
   width: 288px;
   height: 88px;
   box-shadow: 0 4px 5px #0000000d, 0 8px 15px #00000008;
