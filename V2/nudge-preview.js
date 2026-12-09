@@ -4,7 +4,7 @@
 
   const card = panel.closest('.work-object');
   const input = panel.querySelector('[data-nudge-input]');
-  const question = panel.querySelector('.nudge-preview-question');
+  const question = panel.querySelector('.nudge-preview-result .nudge-preview-question');
   const thinking = panel.querySelector('.nudge-preview-thinking');
   const answer = panel.querySelector('.nudge-preview-answer');
   const prompt = panel.querySelector('.nudge-preview-prompt');
