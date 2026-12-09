@@ -9,6 +9,7 @@
   const answer = panel.querySelector('.nudge-preview-answer');
   const prompt = panel.querySelector('.nudge-preview-prompt');
   const votes = [...panel.querySelectorAll('.nudge-preview-vote')];
+  const sources = [...panel.querySelectorAll('.nudge-preview-sources [data-nudge-beat]')];
   const placeholder = input.textContent;
   const query = question.textContent.trim();
   const words = [];
@@ -30,7 +31,18 @@
     play(controller.signal);
   });
 
-  card.addEventListener('workpreviewend', () => controller?.abort());
+  function resetPanel() {
+    panel.removeAttribute('data-nudge-expanded');
+    panel.style.removeProperty('--nudge-progress');
+    panel.dataset.nudgePhase = 'idle';
+    input.textContent = placeholder;
+    thinking.hidden = true;
+  }
+
+  card.addEventListener('workpreviewend', () => {
+    controller?.abort();
+    resetPanel();
+  });
 
   async function play(signal) {
     const animations = [];
@@ -66,10 +78,9 @@
     }
 
     try {
-      panel.setAttribute('data-nudge-running', '');
-      input.textContent = 'Ask a question…';
+      panel.querySelectorAll('[data-nudge-show]').forEach(element => element.removeAttribute('data-nudge-show'));
       setPhase('ready');
-      await pause(225);
+      await pause(580);
 
       setPhase('typing');
       input.textContent = '';
@@ -83,7 +94,8 @@
       await pause(100);
 
       setPhase('thinking');
-      input.textContent = placeholder;
+      panel.dataset.nudgeExpanded = 'answer';
+      input.textContent = 'Ask another question…';
       animate(input, [{ opacity: 0 }, { opacity: 1 }], { duration: 220, fill: 'forwards' });
       show(question);
       thinking.hidden = false;
@@ -104,6 +116,15 @@
       }
       await pause(210);
 
+      setPhase('sources');
+      panel.dataset.nudgeExpanded = 'details';
+      await pause(150);
+      for (const source of sources) {
+        show(source);
+        await pause(70);
+      }
+      await pause(145);
+
       setPhase('feedback');
       show(prompt);
       await pause(75);
@@ -117,17 +138,15 @@
         { transform: 'scale(1)' },
       ], { duration: 300, easing: 'cubic-bezier(.22, 1, .36, 1)' });
       await pause(300);
+      setPhase('complete');
     } catch (error) {
-      if (!signal.aborted) throw error;
+      if (!signal.aborted) {
+        resetPanel();
+        throw error;
+      }
     } finally {
       controller = undefined;
       animations.forEach(animation => animation.cancel());
-      panel.removeAttribute('data-nudge-running');
-      panel.style.removeProperty('--nudge-progress');
-      panel.querySelectorAll('[data-nudge-show]').forEach(element => element.removeAttribute('data-nudge-show'));
-      input.textContent = placeholder;
-      thinking.hidden = true;
-      setPhase('complete');
     }
   }
 })();
