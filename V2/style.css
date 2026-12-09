@@ -622,7 +622,7 @@ html.visual-open { overflow: hidden; }
     .experience-dialog.is-visible .experience-article > *
   ):not(:where(:focus-within, :target, :has(:target))) {
     animation: portfolio-appear var(--appear-duration, 720ms) cubic-bezier(.2, .6, .2, 1)
-      calc(var(--appear-step, 115ms) * var(--appear-order, 0) + var(--appear-offset, 0ms)) backwards;
+      calc(var(--appear-step, 135ms) * var(--appear-order, 0) + var(--appear-offset, 0ms)) backwards;
   }
 
   :where(
@@ -655,12 +655,13 @@ html.visual-open { overflow: hidden; }
   .services-page > .services-closing { --appear-order: 6; }
   .services-page > footer { --appear-order: 7; }
 
-  .home-page { --appear-step: 125ms; }
+  .home-page { --appear-step: 150ms; }
   .home-page > .work-carousel {
     --appear-order: 4;
     --appear-duration: 560ms;
     --appear-x: 9px;
     --appear-y: 0px;
+    --appear-blur: 3px;
   }
 
   .work-carousel-track > li:nth-child(2) { --appear-offset: 65ms; }
@@ -680,11 +681,20 @@ html.visual-open { overflow: hidden; }
 
   .experience-dialog {
     --appear-duration: 510ms;
-    --appear-step: 70ms;
+    --appear-step: 85ms;
   }
 }
 
 @keyframes portfolio-appear {
-  from { opacity: .14; translate: var(--appear-x, 0px) var(--appear-y, 5px); }
-  to { opacity: 1; translate: none; }
+  from {
+    opacity: 0;
+    filter: blur(var(--appear-blur, 4px));
+    translate: var(--appear-x, 0px) var(--appear-y, 5px);
+  }
+
+  to {
+    opacity: 1;
+    filter: none;
+    translate: none;
+  }
 }
