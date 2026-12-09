@@ -153,38 +153,6 @@
   box-shadow: 0 0 0 1px #0e0e10;
 }
 
-.work-object-phone-buttons,
-.work-object-phone-buttons::after {
-  position: absolute;
-  width: 2px;
-  border-radius: 1px;
-  background: linear-gradient(#a0a7b3, #464e5d 25% 80%, #a5aab3);
-}
-
-.work-object-phone-buttons {
-  inset: 24% -2px auto auto;
-  height: 15%;
-}
-
-.work-object-phone-buttons::after {
-  content: "";
-  top: 130%;
-  left: 0;
-  height: 55%;
-}
-
-.work-object--ellie {
-  --art-width: 526.582%;
-  --art-left: -213.924%;
-  --art-top: -30.792%;
-  --screen-color: #06120f;
-}
-
-.work-object--ellie .work-object-art > img {
-  filter: brightness(var(--display-luminance, 1));
-  transition: filter 260ms ease-out;
-}
-
 .work-object--print {
   --object-width: clamp(155px, 18.5vw, 220px);
   --art-ratio: 4 / 3;

@@ -26,8 +26,10 @@
   </script>
   <link rel="icon" href="/images/avatar.png">
   <link rel="stylesheet" href="/V2/style.css?v=20261209-cursor-tooltip">
-  <link rel="stylesheet" href="/V2/work-carousel.css?v=html-builder">
+  <link rel="stylesheet" href="/V2/work-carousel.css?v=ellie-preview">
   <link rel="stylesheet" href="/V2/mindsay-flow/builder.css?v=flow-grid">
+  <link rel="stylesheet" href="/V2/ellie-preview.css?v=1">
+  <script src="/V2/ellie-preview.js?v=1" defer></script>
   <link rel="stylesheet" href="/V2/nudge-preview.css?v=matched-lines">
   <script src="/V2/nudge-preview.js?v=left-edge-progress" defer></script>
   <link rel="stylesheet" href="/V2/air-france-preview.css?v=thinking-alignment">
@@ -293,8 +295,64 @@
         <li>
           <a class="work-object work-object--phone work-object--ellie" data-experience="independent" href="work/independent" aria-label="Ellie health app">
             <span class="work-object-scene" aria-hidden="true">
-              <span class="work-object-art work-object-display"><img src="/V2/assets/ellie/ellie-app-832.webp" width="832" height="555" alt="" loading="lazy" decoding="async" draggable="false"></span>
-              <span class="work-object-phone-buttons"></span>
+              <span class="work-object-art work-object-display ellie-screen">
+                <span class="ellie-app">
+                  <svg class="ellie-status" viewBox="0 0 731 100" aria-hidden="true"><use href="/V2/ellie-preview.svg#status"/></svg>
+                  <span class="ellie-island"></span>
+                  <span class="ellie-content">
+                    <svg class="ellie-gauge" viewBox="0 0 731 480" data-ellie-enter="0" aria-hidden="true">
+                      <defs>
+                        <mask id="ellie-gauge-reveal" x="0" y="0" width="731" height="480" maskUnits="userSpaceOnUse">
+                          <path data-ellie-sweep d="M-89 445 A508 508 0 0 1 623 268" pathLength="1" stroke="white" stroke-width="92" stroke-linecap="round" stroke-dasharray="1" stroke-dashoffset="0" fill="none"/>
+                        </mask>
+                      </defs>
+                      <use href="/V2/ellie-preview.svg#score-track"/>
+                      <use class="ellie-gauge-fill" href="/V2/ellie-preview.svg#score-fill" mask="url(#ellie-gauge-reveal)"/>
+                    </svg>
+                    <span class="ellie-score" data-ellie-enter="85" data-ellie-score>75</span>
+                    <span class="ellie-score-label ellie-caption" data-ellie-enter="220">Health score</span>
+                    <span class="ellie-insights">
+                      <span data-ellie-enter="350">↑ Quality sleep</span>
+                      <span data-ellie-enter="425">↑ Nutrition on track</span>
+                    </span>
+                    <span class="ellie-greeting" data-ellie-enter="515">Morning, Guillaume</span>
+                    <span class="ellie-summary" data-ellie-enter="610">4 nights of quality sleep allowed<br>you to get well rested.</span>
+                    <span class="ellie-breakdown" data-ellie-enter="710">See breakdown</span>
+                    <span class="ellie-metrics">
+                  <span class="ellie-metric" data-ellie-enter="825" data-ellie-kind="card">
+                    <svg class="ellie-metric-icon" aria-hidden="true"><use href="/V2/ellie-preview.svg#weight"/></svg>
+                    <span><strong>70,2</strong><span>kg</span></span>
+                    <svg class="ellie-trend" aria-hidden="true"><use href="/V2/ellie-preview.svg#down"/></svg>
+                  </span>
+                  <span class="ellie-metric" data-ellie-enter="905" data-ellie-kind="card">
+                    <svg class="ellie-metric-icon" aria-hidden="true"><use href="/V2/ellie-preview.svg#body-fat"/></svg>
+                    <span><strong>16.9%</strong><span>body fat</span></span>
+                    <svg class="ellie-trend" aria-hidden="true"><use href="/V2/ellie-preview.svg#down"/></svg>
+                  </span>
+                  <span class="ellie-metric" data-ellie-enter="985" data-ellie-kind="card">
+                    <svg class="ellie-metric-icon" aria-hidden="true"><use href="/V2/ellie-preview.svg#steps"/></svg>
+                    <span><strong>21,210</strong><span>steps</span></span>
+                    <svg class="ellie-trend" aria-hidden="true"><use href="/V2/ellie-preview.svg#up"/></svg>
+                  </span>
+                  <span class="ellie-metric" data-ellie-enter="1065" data-ellie-kind="card">
+                    <svg class="ellie-metric-icon" aria-hidden="true"><use href="/V2/ellie-preview.svg#streak"/></svg>
+                    <span><strong>250</strong><span>day streak</span></span>
+                    <svg class="ellie-trend" aria-hidden="true"><use href="/V2/ellie-preview.svg#up"/></svg>
+                  </span>
+                    </span>
+                    <span class="ellie-journal" data-ellie-enter="1190">
+                      <span class="ellie-caption">Health journal</span>
+                      <span class="ellie-journal-range"><span>Day</span><span>Week</span><span>Month</span></span>
+                    </span>
+                    <span class="ellie-tabs" data-ellie-enter="1250">
+                  <span><svg aria-hidden="true"><use href="/V2/ellie-preview.svg#chat"/></svg><span>Chat</span></span>
+                  <span><svg aria-hidden="true"><use href="/V2/ellie-preview.svg#memory"/></svg><span>Memory</span></span>
+                  <span class="ellie-tab-current"><svg aria-hidden="true"><use href="/V2/ellie-preview.svg#profile"/></svg><span>Profile</span></span>
+                    </span>
+                  </span>
+                </span>
+              </span>
+              <span class="ellie-phone-buttons"><span></span><span></span></span>
             </span>
             <span class="work-object-tooltip" aria-hidden="true">Ellie health app</span>
           </a>
