@@ -25,7 +25,7 @@
   {"@context":"https://schema.org","@type":"Person","name":"Axel Wyart","jobTitle":"Design Director","url":"https://www.axelwy.art/","image":"https://www.axelwy.art/images/avatar.png","worksFor":{"@type":"Organization","name":"Foundever"},"address":{"@type":"PostalAddress","addressLocality":"Biarritz","addressCountry":"FR"},"sameAs":["https://twitter.com/AxelWyart","https://www.instagram.com/axelwyart/","https://www.linkedin.com/in/axelwyart/","https://github.com/AxelWyart"]}
   </script>
   <link rel="icon" href="/images/avatar.png">
-  <link rel="stylesheet" href="/V2/style.css?v=entrance-focus">
+  <link rel="stylesheet" href="/V2/style.css?v=carousel-slide">
   <link rel="stylesheet" href="/V2/work-carousel.css?v=shared-baseline">
   <link rel="stylesheet" href="/V2/mindsay-flow/builder.css?v=step-plus">
   <link rel="stylesheet" href="/V2/ellie-preview.css?v=gauge-glow">
@@ -36,13 +36,12 @@
   <script src="/V2/air-france-preview.js?v=thinking-alignment" defer></script>
   <script src="/V2/work-carousel.js?v=aligned-drop" defer></script>
   <script src="/V2/main.js?v=20261105-fixed-wave-width" defer></script>
-  <script src="/V2/experience.js?v=20261208-work-carousel" defer></script>
+  <script src="/V2/experience.js?v=portfolio-events" defer></script>
   <script src="/V2/people.js?v=20261101-collaborators" defer></script>
   <script src="/V2/visuals.js?v=20261103-hd" defer></script>
   <link rel="stylesheet" href="/V2/menu.css?v=20261107-menu-v6">
   <script src="/V2/menu.js?v=20261107-menu-v6" defer></script>
-  <script defer src="/V2/analytics.js"></script>
-  <script defer src="/_vercel/insights/script.js"></script>
+  <script defer src="/V2/analytics.js?v=portfolio-events"></script>
 </head>
 <body>
   <main class="page home-page">
@@ -60,7 +59,7 @@
     <section class="work-carousel" aria-label="Featured projects">
       <ul class="work-carousel-track" role="list" aria-label="Scrollable projects" tabindex="0">
         <li>
-          <a class="work-object work-object--tablet" data-experience="mindsay" href="work/mindsay" aria-label="Mindsay conversation builder">
+          <a class="work-object work-object--tablet" data-analytics-project="mindsay_builder" data-experience="mindsay" href="work/mindsay" aria-label="Mindsay conversation builder">
             <div class="work-object-scene" aria-hidden="true">
               <div class="work-object-art work-object-display">
               <div class="mfb">
@@ -182,7 +181,7 @@
           </a>
         </li>
         <li>
-          <a class="work-object work-object--air-france" data-experience="mindsay" href="work/mindsay" aria-label="Air France conversational UI">
+          <a class="work-object work-object--air-france" data-analytics-project="air_france" data-experience="mindsay" href="work/mindsay" aria-label="Air France conversational UI">
             <div class="work-object-scene" aria-hidden="true">
               <div class="air-france-preview">
                 <div class="air-france-header">
@@ -246,7 +245,7 @@
           </a>
         </li>
         <li>
-          <a class="work-object work-object--widget" data-experience="nudge" href="work/nudge" aria-label="Nudge in-app AI assistant">
+          <a class="work-object work-object--widget" data-analytics-project="nudge_assistant" data-experience="nudge" href="work/nudge" aria-label="Nudge in-app AI assistant">
             <span class="work-object-scene" aria-hidden="true">
               <span class="nudge-preview">
                 <span class="nudge-preview-header">
@@ -293,7 +292,7 @@
           </a>
         </li>
         <li>
-          <a class="work-object work-object--phone work-object--ellie" data-experience="independent" href="work/independent" aria-label="Ellie health app">
+          <a class="work-object work-object--phone work-object--ellie" data-analytics-project="ellie" data-experience="independent" href="work/independent" aria-label="Ellie health app">
             <span class="work-object-scene" aria-hidden="true">
               <span class="work-object-art work-object-display ellie-screen">
                 <span class="ellie-app">
@@ -379,7 +378,7 @@
           </a>
         </li>
         <li>
-          <a class="work-object work-object--print" data-experience="independent" href="work/independent" aria-label="Sneci brand identity">
+          <a class="work-object work-object--print" data-analytics-project="sneci" data-experience="independent" href="work/independent" aria-label="Sneci brand identity">
             <span class="work-object-scene" aria-hidden="true">
               <img class="work-object-back-print" src="/V2/assets/visuals/sneci-logo-construction-v2-416.webp" width="416" height="312" alt="" loading="lazy" decoding="async" draggable="false">
               <span class="work-object-art work-object-display"><img src="/V2/assets/visuals/sneci-logo-gradient-416.webp" width="416" height="312" alt="" loading="lazy" decoding="async" draggable="false"></span>

@@ -125,6 +125,7 @@
     // Forward can reopen the sheet while its exit transition is still running.
     if (presentation !== presentationID) return;
     if (dialog.open) {
+      if (displayedURL) window.portfolioAnalytics?.trackCase('case_study_close', new URL(displayedURL).pathname, 'sheet');
       dialog.close();
       unlockPage();
       originTrigger?.focus({ preventScroll: true });
@@ -228,6 +229,7 @@
         if (mode === 'replace') history.replaceState(state, '', url);
         else history.pushState(state, '', url);
       }
+      window.portfolioAnalytics?.trackCase('case_study_view', new URL(url).pathname, 'sheet');
     } catch (error) {
       if (request !== requestID) return;
       if (mode === 'history') location.replace(url);

@@ -615,7 +615,6 @@ html.visual-open { overflow: hidden; }
   :where(
     .home-page > .identity > *,
     .page > section:not(.work-carousel),
-    .home-page .work-carousel-track > li,
     .page > footer,
     .services-offers > section,
     .experience-page .experience-article > *,
@@ -656,18 +655,31 @@ html.visual-open { overflow: hidden; }
   .services-page > footer { --appear-order: 7; }
 
   .home-page { --appear-step: 150ms; }
-  .home-page > .work-carousel {
-    --appear-order: 4;
-    --appear-duration: 560ms;
-    --appear-x: 9px;
-    --appear-y: 0px;
-    --appear-blur: 3px;
+  .home-page .work-carousel-track:not(:focus-within, .is-dragging) > li {
+    --carousel-travel: clamp(110px, 20vw, 280px);
+    animation: portfolio-carousel-slide 1080ms cubic-bezier(.16, 1, .3, 1)
+      calc(540ms + var(--carousel-offset, 0ms)) backwards;
   }
 
-  .work-carousel-track > li:nth-child(2) { --appear-offset: 65ms; }
-  .work-carousel-track > li:nth-child(3) { --appear-offset: 130ms; }
-  .work-carousel-track > li:nth-child(4) { --appear-offset: 195ms; }
-  .work-carousel-track > li:nth-child(5) { --appear-offset: 260ms; }
+  .work-carousel-track > li:nth-child(2) {
+    --carousel-offset: 55ms;
+    --carousel-extra-travel: 48px;
+  }
+
+  .work-carousel-track > li:nth-child(3) {
+    --carousel-offset: 110ms;
+    --carousel-extra-travel: 96px;
+  }
+
+  .work-carousel-track > li:nth-child(4) {
+    --carousel-offset: 165ms;
+    --carousel-extra-travel: 144px;
+  }
+
+  .work-carousel-track > li:nth-child(5) {
+    --carousel-offset: 220ms;
+    --carousel-extra-travel: 192px;
+  }
 
   .home-page > section[aria-labelledby="work-heading"] {
     --appear-order: 6;
@@ -697,4 +709,13 @@ html.visual-open { overflow: hidden; }
     filter: none;
     translate: none;
   }
+}
+
+@keyframes portfolio-carousel-slide {
+  from {
+    opacity: 0;
+    translate: calc(var(--carousel-travel) + var(--carousel-extra-travel, 0px)) 0;
+  }
+  32% { opacity: 1; }
+  to { opacity: 1; translate: none; }
 }
