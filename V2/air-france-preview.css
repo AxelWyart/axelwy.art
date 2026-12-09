@@ -368,16 +368,16 @@
   z-index: 1;
   top: var(--air-thinking-top);
   left: 14.9733cqw;
+  display: flex;
+  align-items: center;
   width: max-content;
-  padding: 2.139cqw 3.2086cqw;
-  line-height: 4.2781cqw;
+  height: 8.0214cqw;
+  margin-top: .8cqw;
 }
 
 .air-france-thinking-label {
   display: block;
   color: #535e6e;
-  font-size: 3.18cqw;
-  font-weight: 500;
 }
 
 .air-france-thinking[hidden] { display: none; }

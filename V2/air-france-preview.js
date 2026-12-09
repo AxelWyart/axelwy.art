@@ -219,7 +219,7 @@
 
       await receiveMessage(steps.question, {
         label: 'Checking your flights',
-        wait: 1280,
+        wait: 1850,
         phase: 'reply',
       });
       await pause(160);
@@ -242,7 +242,7 @@
 
       await receiveMessage(steps.tracking, {
         label: 'Opening a baggage report',
-        wait: 1460,
+        wait: 2150,
         phase: 'tracking-reply',
       });
       await pause(160);
