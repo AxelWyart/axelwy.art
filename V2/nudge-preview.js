@@ -116,22 +116,22 @@
       }
       await pause(210);
 
-      setPhase('sources');
+      setPhase('feedback');
       panel.dataset.nudgeExpanded = 'details';
       await pause(150);
-      for (const source of sources) {
-        show(source);
-        await pause(70);
-      }
-      await pause(145);
-
-      setPhase('feedback');
       show(prompt);
       await pause(75);
       show(votes[0]);
       await pause(60);
       show(votes[1]);
-      await pause(680);
+      await pause(185);
+
+      setPhase('sources');
+      for (const source of sources) {
+        show(source);
+        await pause(70);
+      }
+      await pause(510);
       animate(votes[0], [
         { transform: 'scale(1)' },
         { transform: 'scale(.94)', offset: .36, backgroundColor: '#b8e4bd' },

@@ -25,13 +25,13 @@
   {"@context":"https://schema.org","@type":"Person","name":"Axel Wyart","jobTitle":"Design Director","url":"https://www.axelwy.art/","image":"https://www.axelwy.art/images/avatar.png","worksFor":{"@type":"Organization","name":"Foundever"},"address":{"@type":"PostalAddress","addressLocality":"Biarritz","addressCountry":"FR"},"sameAs":["https://twitter.com/AxelWyart","https://www.instagram.com/axelwyart/","https://www.linkedin.com/in/axelwyart/","https://github.com/AxelWyart"]}
   </script>
   <link rel="icon" href="/images/avatar.png">
-  <link rel="stylesheet" href="/V2/style.css?v=20261209-project-tooltips">
-  <link rel="stylesheet" href="/V2/work-carousel.css?v=nudge-answer">
-  <link rel="stylesheet" href="/V2/nudge-preview.css?v=sources">
-  <script src="/V2/nudge-preview.js?v=sources-question" defer></script>
+  <link rel="stylesheet" href="/V2/style.css?v=20261209-cursor-tooltip">
+  <link rel="stylesheet" href="/V2/work-carousel.css?v=cursor-tooltip">
+  <link rel="stylesheet" href="/V2/nudge-preview.css?v=feedback-above-sources">
+  <script src="/V2/nudge-preview.js?v=feedback-above-sources" defer></script>
   <link rel="stylesheet" href="/V2/air-france-preview.css?v=baggage-hover">
   <script src="/V2/air-france-preview.js?v=baggage-hover" defer></script>
-  <script src="/V2/work-carousel.js?v=project-hover" defer></script>
+  <script src="/V2/work-carousel.js?v=cursor-tooltip" defer></script>
   <script src="/V2/main.js?v=20261105-fixed-wave-width" defer></script>
   <script src="/V2/experience.js?v=20261208-work-carousel" defer></script>
   <script src="/V2/people.js?v=20261101-collaborators" defer></script>
@@ -149,19 +149,21 @@
                     <strong class="nudge-preview-question" data-nudge-beat>What is the benefit of autocomplete?</strong>
                     <span class="nudge-preview-thinking" hidden><i></i><i></i><i></i><span>Searching your documentation…</span></span>
                     <span class="nudge-preview-answer">The benefit of autocomplete is to provide an accessible, as-you-type search experience, enabling users to discover and navigate information quickly and efficiently.</span>
+                    <span class="nudge-preview-feedback-slot">
+                      <span class="nudge-preview-feedback">
+                        <span class="nudge-preview-prompt" data-nudge-beat>Was this answer helpful?</span>
+                        <span class="nudge-preview-votes">
+                          <span class="nudge-preview-vote nudge-preview-vote--yes" data-nudge-beat><svg viewBox="84 414 25 29" aria-hidden="true"><path fill="currentColor" d="M97.6943 425.722C98.359 425.722 98.8619 426.324 98.7432 426.978L98.7012 427.21C98.5092 428.266 98.4121 429.337 98.4121 430.41V433.334C98.4121 434.407 98.5092 435.479 98.7012 436.535L98.7432 436.767C98.8621 437.421 98.3591 438.023 97.6943 438.023C95.9291 438.023 94.498 436.591 94.498 434.826V428.918C94.4981 427.153 95.9291 425.722 97.6943 425.722ZM105.681 419.012C106.24 419.012 107.884 419.566 107.884 421.248C107.884 422.931 107.58 424.718 107.296 425.521C107.187 425.776 107.195 426.082 107.315 426.329C107.435 426.575 107.651 426.727 107.884 426.727H111.532C112.168 426.727 112.881 427.312 112.95 427.958C113.035 428.751 112.391 429.636 112.391 429.636C112.391 429.636 112.95 429.692 112.95 430.754C112.95 431.812 111.841 432.427 111.832 432.432C111.844 432.432 112.391 432.443 112.391 433.55C112.391 434.668 111.272 435.228 111.272 435.228C111.278 435.234 111.832 435.79 111.832 436.346C111.832 436.905 111.273 438.023 109.596 438.023H104.004C102.368 438.023 100.09 436.381 100.09 434.354C100.09 434.354 100.09 431.828 100.096 429.307C100.096 427.803 101.281 426.49 102.326 425.722C103.521 425.016 104.562 421.808 104.562 420.689C104.562 419.571 105.122 419.012 105.681 419.012Z"/></svg>Yes</span>
+                          <span class="nudge-preview-vote nudge-preview-vote--no" data-nudge-beat><svg viewBox="190 414 28 29" aria-hidden="true"><path fill="currentColor" d="M214.371 420.688C216.048 420.688 216.607 421.806 216.607 422.365C216.607 422.924 216.048 423.483 216.048 423.483C216.048 423.483 217.166 424.043 217.166 425.161C217.166 426.267 216.619 426.279 216.607 426.279C216.626 426.29 217.725 426.903 217.726 427.956C217.726 429.018 217.166 429.075 217.166 429.075C217.172 429.084 217.81 429.962 217.726 430.752C217.656 431.398 216.944 431.984 216.308 431.984H212.659C212.426 431.984 212.21 432.136 212.091 432.382C211.97 432.629 211.963 432.935 212.071 433.19C212.356 433.993 212.659 435.78 212.659 437.462C212.659 439.145 211.015 439.699 210.456 439.699C209.897 439.699 209.338 439.139 209.338 438.021C209.338 436.903 208.297 433.695 207.102 432.989C206.057 432.221 204.871 430.908 204.871 429.404C204.865 426.9 204.865 424.392 204.865 424.356C204.865 422.33 207.143 420.687 208.779 420.688H214.371ZM202.47 420.688C203.134 420.688 203.637 421.289 203.519 421.943L203.477 422.176C203.285 423.232 203.188 424.303 203.188 425.376V428.3C203.188 429.373 203.285 430.445 203.477 431.501L203.519 431.732C203.637 432.386 203.135 432.989 202.47 432.989C200.704 432.989 199.273 431.557 199.273 429.792V423.884C199.274 422.119 200.705 420.688 202.47 420.688Z"/></svg>No</span>
+                        </span>
+                      </span>
+                    </span>
                     <span class="nudge-preview-divider"><i></i></span>
                     <span class="nudge-preview-sources">
                       <span class="nudge-preview-source-label" data-nudge-beat>Answer based on</span>
                       <span class="nudge-preview-source-list">
                         <span class="nudge-preview-source" data-nudge-beat><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7a5 5 0 1 1 0-10h2m6 0h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg>What is Autocomplete?</span>
                         <span class="nudge-preview-source" data-nudge-beat><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7a5 5 0 1 1 0-10h2m6 0h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg>Getting started</span>
-                      </span>
-                    </span>
-                    <span class="nudge-preview-feedback">
-                      <span class="nudge-preview-prompt" data-nudge-beat>Was this answer helpful?</span>
-                      <span class="nudge-preview-votes">
-                        <span class="nudge-preview-vote nudge-preview-vote--yes" data-nudge-beat><svg viewBox="84 414 25 29" aria-hidden="true"><path fill="currentColor" d="M97.6943 425.722C98.359 425.722 98.8619 426.324 98.7432 426.978L98.7012 427.21C98.5092 428.266 98.4121 429.337 98.4121 430.41V433.334C98.4121 434.407 98.5092 435.479 98.7012 436.535L98.7432 436.767C98.8621 437.421 98.3591 438.023 97.6943 438.023C95.9291 438.023 94.498 436.591 94.498 434.826V428.918C94.4981 427.153 95.9291 425.722 97.6943 425.722ZM105.681 419.012C106.24 419.012 107.884 419.566 107.884 421.248C107.884 422.931 107.58 424.718 107.296 425.521C107.187 425.776 107.195 426.082 107.315 426.329C107.435 426.575 107.651 426.727 107.884 426.727H111.532C112.168 426.727 112.881 427.312 112.95 427.958C113.035 428.751 112.391 429.636 112.391 429.636C112.391 429.636 112.95 429.692 112.95 430.754C112.95 431.812 111.841 432.427 111.832 432.432C111.844 432.432 112.391 432.443 112.391 433.55C112.391 434.668 111.272 435.228 111.272 435.228C111.278 435.234 111.832 435.79 111.832 436.346C111.832 436.905 111.273 438.023 109.596 438.023H104.004C102.368 438.023 100.09 436.381 100.09 434.354C100.09 434.354 100.09 431.828 100.096 429.307C100.096 427.803 101.281 426.49 102.326 425.722C103.521 425.016 104.562 421.808 104.562 420.689C104.562 419.571 105.122 419.012 105.681 419.012Z"/></svg>Yes</span>
-                        <span class="nudge-preview-vote nudge-preview-vote--no" data-nudge-beat><svg viewBox="190 414 28 29" aria-hidden="true"><path fill="currentColor" d="M214.371 420.688C216.048 420.688 216.607 421.806 216.607 422.365C216.607 422.924 216.048 423.483 216.048 423.483C216.048 423.483 217.166 424.043 217.166 425.161C217.166 426.267 216.619 426.279 216.607 426.279C216.626 426.29 217.725 426.903 217.726 427.956C217.726 429.018 217.166 429.075 217.166 429.075C217.172 429.084 217.81 429.962 217.726 430.752C217.656 431.398 216.944 431.984 216.308 431.984H212.659C212.426 431.984 212.21 432.136 212.091 432.382C211.97 432.629 211.963 432.935 212.071 433.19C212.356 433.993 212.659 435.78 212.659 437.462C212.659 439.145 211.015 439.699 210.456 439.699C209.897 439.699 209.338 439.139 209.338 438.021C209.338 436.903 208.297 433.695 207.102 432.989C206.057 432.221 204.871 430.908 204.871 429.404C204.865 426.9 204.865 424.392 204.865 424.356C204.865 422.33 207.143 420.687 208.779 420.688H214.371ZM202.47 420.688C203.134 420.688 203.637 421.289 203.519 421.943L203.477 422.176C203.285 423.232 203.188 424.303 203.188 425.376V428.3C203.188 429.373 203.285 430.445 203.477 431.501L203.519 431.732C203.637 432.386 203.135 432.989 202.47 432.989C200.704 432.989 199.273 431.557 199.273 429.792V423.884C199.274 422.119 200.705 420.688 202.47 420.688Z"/></svg>No</span>
                       </span>
                     </span>
                   </span>

@@ -48,15 +48,21 @@
     });
   }
 
+  const tooltip = document.createElement('span');
+  tooltip.className = 'work-object-tooltip work-cursor-tooltip';
+  tooltip.setAttribute('aria-hidden', 'true');
+  document.body.append(tooltip);
+
   let gesture;
   let suppressClick = false;
   let hovered;
-  let tiltFrame;
+  let hoverFrame;
   let previewTimer;
 
   function clearTilt() {
-    cancelAnimationFrame(tiltFrame);
+    cancelAnimationFrame(hoverFrame);
     clearTimeout(previewTimer);
+    tooltip.removeAttribute('data-visible');
     if (!hovered) return;
     hovered.style.removeProperty('--pointer-pitch');
     hovered.style.removeProperty('--pointer-yaw');
@@ -75,6 +81,7 @@
     clearTilt();
     if (!object) return;
     hovered = object;
+    tooltip.textContent = object.querySelector('.work-object-tooltip').textContent;
     object.setAttribute('data-preview', '');
     previewTimer = setTimeout(() => {
       if (!reduceMotion.matches && !document.hidden) {
@@ -84,21 +91,36 @@
     return object;
   }
 
-  track.addEventListener('pointerover', updateHover, { passive: true });
-  track.addEventListener('pointermove', event => {
+  function updatePointer(event) {
     const object = updateHover(event);
     if (!object) return;
-    if (reduceMotion.matches) return;
-    cancelAnimationFrame(tiltFrame);
-    tiltFrame = requestAnimationFrame(() => {
+    cancelAnimationFrame(hoverFrame);
+    hoverFrame = requestAnimationFrame(() => {
+      const { clientX, clientY } = event;
+      if (!object.hasAttribute('data-tooltip-dismissed')) {
+        const gutter = 8;
+        const offset = 18;
+        const limitX = page.clientWidth - tooltip.offsetWidth - gutter;
+        const right = clientX + offset;
+        const x = right <= limitX ? right : Math.max(gutter, clientX - tooltip.offsetWidth - offset);
+        const y = Math.max(gutter, Math.min(clientY - 5, page.clientHeight - tooltip.offsetHeight - gutter));
+        tooltip.style.setProperty('--work-tip-x', x + 'px');
+        tooltip.style.setProperty('--work-tip-y', y + 'px');
+        tooltip.setAttribute('data-visible', '');
+      }
+
+      if (reduceMotion.matches) return;
       const bounds = object.getBoundingClientRect();
-      const x = Math.max(-1, Math.min(1, 2 * (event.clientX - bounds.left) / bounds.width - 1));
-      const y = Math.max(-1, Math.min(1, 2 * (event.clientY - bounds.top) / bounds.height - 1));
+      const x = Math.max(-1, Math.min(1, 2 * (clientX - bounds.left) / bounds.width - 1));
+      const y = Math.max(-1, Math.min(1, 2 * (clientY - bounds.top) / bounds.height - 1));
       object.style.setProperty('--pointer-pitch', (-1.6 * y) + 'deg');
       object.style.setProperty('--pointer-yaw', (2.4 * x) + 'deg');
       object.style.setProperty('--glint-x', (15 * x) + '%');
     });
-  }, { passive: true });
+  }
+
+  track.addEventListener('pointerover', updatePointer, { passive: true });
+  track.addEventListener('pointermove', updatePointer, { passive: true });
 
   track.addEventListener('pointerleave', clearTilt);
   track.addEventListener('scroll', clearTilt, { passive: true });
@@ -109,11 +131,11 @@
   track.addEventListener('focusout', event => {
     if (event.target !== hovered) event.target.removeAttribute('data-tooltip-dismissed');
   });
-  track.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      hovered?.setAttribute('data-tooltip-dismissed', '');
-      event.target.closest('.work-object')?.setAttribute('data-tooltip-dismissed', '');
-    }
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    tooltip.removeAttribute('data-visible');
+    hovered?.setAttribute('data-tooltip-dismissed', '');
+    track.querySelector('.work-object:focus-visible')?.setAttribute('data-tooltip-dismissed', '');
   });
 
   function fitViewport() {

@@ -215,11 +215,24 @@
   color: #838d9d;
 }
 
+.nudge-preview-feedback-slot {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 470ms var(--nudge-ease);
+}
+
+.nudge-preview[data-nudge-expanded="details"] .nudge-preview-feedback-slot {
+  grid-template-rows: 1fr;
+}
+
 .nudge-preview-feedback {
   display: grid;
+  min-height: 0;
   gap: 2.174cqw;
-  margin-top: 3.1cqw;
+  overflow: clip;
 }
+
+.nudge-preview-feedback > .nudge-preview-prompt { margin-top: 3.1cqw; }
 
 .nudge-preview-prompt {
   font-size: 3.26cqw;
@@ -304,7 +317,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .nudge-preview,
-  .nudge-preview :is([data-nudge-word], [data-nudge-beat], .nudge-preview-divider i, .nudge-preview-welcome, .nudge-preview-result, .nudge-preview-header-action svg) {
+  .nudge-preview :is([data-nudge-word], [data-nudge-beat], .nudge-preview-divider i, .nudge-preview-welcome, .nudge-preview-result, .nudge-preview-header-action svg, .nudge-preview-feedback-slot) {
     transition: none;
   }
 }
