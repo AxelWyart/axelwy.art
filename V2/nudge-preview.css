@@ -75,7 +75,21 @@
 }
 
 .nudge-preview-close,
+.nudge-preview-send,
+.nudge-preview[data-nudge-phase="typing"] .nudge-preview-mic,
 .nudge-preview[data-nudge-expanded] .nudge-preview-mic { opacity: 0; }
+
+.nudge-preview-header-action .nudge-preview-send {
+  padding: 0;
+  color: #6554c0;
+  scale: .88;
+  transition: opacity 180ms ease-out, scale 215ms var(--nudge-ease);
+}
+
+.nudge-preview[data-nudge-phase="typing"] .nudge-preview-send {
+  opacity: 1;
+  scale: 1;
+}
 
 .nudge-preview[data-nudge-expanded] .nudge-preview-close { opacity: 1; }
 
@@ -280,6 +294,12 @@
   height: .272cqw;
   margin-top: 4.348cqw;
   background: #e3e5e8;
+}
+
+.nudge-preview-result .nudge-preview-divider {
+  height: calc(.272cqw + 1.5px);
+  border-radius: 999px;
+  overflow: clip;
 }
 
 .nudge-preview-divider i {
