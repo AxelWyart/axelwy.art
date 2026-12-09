@@ -578,8 +578,8 @@ html.visual-open { overflow: hidden; }
   left: var(--funding-x);
   transform: none;
 }
-.funding-company, .funding-count { font-weight: 500; }
-.funding-company { margin-inline-end: .35em; }
+.funding-count, .work-object-tooltip > strong { font-weight: 700; }
+.work-object-tooltip { column-gap: .3em; }
 .funding-count { display: inline-block; min-width: 4.5ch; text-align: end; font-variant-numeric: tabular-nums; }
 #funding-lettria .funding-count { min-width: 0; }
 

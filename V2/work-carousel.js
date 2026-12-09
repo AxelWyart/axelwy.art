@@ -79,7 +79,8 @@
     clearTilt();
     if (!object) return;
     hovered = object;
-    tooltip.textContent = object.querySelector('.work-object-tooltip').textContent;
+    const label = object.querySelector('.work-object-tooltip').cloneNode(true);
+    tooltip.replaceChildren(...label.childNodes);
     object.setAttribute('data-preview', '');
     previewTimer = setTimeout(() => {
       if (!reduceMotion.matches && !document.hidden) {
