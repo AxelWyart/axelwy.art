@@ -6,14 +6,13 @@
   const page = document.documentElement;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const mindsay = track.querySelector('.mindsay-flow-demo');
-  if (mindsay && !reduceMotion.matches) {
+  if (mindsay) {
     const card = mindsay.closest('.work-object');
-    const builderArtwork = mindsay.previousElementSibling;
-    const visibility = new IntersectionObserver(async ([entry]) => {
-      if (!entry.isIntersecting) return;
-      visibility.disconnect();
-      if (reduceMotion.matches) return;
+    const artwork = mindsay.previousElementSibling;
+    let sceneReady;
+    let dispose;
 
+    function loadScene() {
       const styles = document.createElement('link');
       styles.rel = 'stylesheet';
       styles.href = '/V2/mindsay-flow/scene.css';
@@ -22,48 +21,73 @@
         styles.addEventListener('error', reject, { once: true });
       });
       document.head.append(styles);
-      try {
-        const [scene] = await Promise.all([
-          import('/V2/mindsay-flow/scene.js'),
-          stylesheetReady,
-          builderArtwork.decode(),
-        ]);
-        if (!reduceMotion.matches) scene.mountMindsayFlow(mindsay);
-      } catch {
+      return Promise.all([
+        import('/V2/mindsay-flow/scene.js?v=project-hover'),
+        stylesheetReady,
+        artwork.decode(),
+      ]).catch(error => {
         styles.remove();
+        sceneReady = undefined;
+        throw error;
+      });
+    }
+
+    card.addEventListener('workpreviewstart', async () => {
+      try {
+        const [scene] = await (sceneReady ??= loadScene());
+        if (!dispose && card.hasAttribute('data-preview') && !reduceMotion.matches && !document.hidden) {
+          dispose = scene.mountMindsayFlow(mindsay);
+        }
+      } catch {
+        // The builder artwork remains visible if its walkthrough cannot load.
       }
-    }, { threshold: .6 });
-    visibility.observe(card);
+    });
+    card.addEventListener('workpreviewend', () => {
+      dispose?.();
+      dispose = undefined;
+    });
   }
 
   let gesture;
   let suppressClick = false;
   let hovered;
   let tiltFrame;
+  let previewTimer;
 
   function clearTilt() {
     cancelAnimationFrame(tiltFrame);
+    clearTimeout(previewTimer);
     if (!hovered) return;
     hovered.style.removeProperty('--pointer-pitch');
     hovered.style.removeProperty('--pointer-yaw');
     hovered.style.removeProperty('--glint-x');
-    if (!hovered.matches(':focus-visible')) hovered.removeAttribute('data-preview');
+    hovered.removeAttribute('data-preview');
+    if (!hovered.matches(':focus-visible')) hovered.removeAttribute('data-tooltip-dismissed');
+    hovered.dispatchEvent(new Event('workpreviewend'));
     hovered = undefined;
   }
 
-  track.addEventListener('pointermove', event => {
+  function updateHover(event) {
     if (event.pointerType !== 'mouse' || gesture?.dragging) return;
 
     const object = event.target.closest('.work-object');
-    if (!object) {
-      clearTilt();
-      return;
-    }
-    if (object !== hovered) {
-      clearTilt();
-      hovered = object;
-      hovered.setAttribute('data-preview', '');
-    }
+    if (object === hovered) return object;
+    clearTilt();
+    if (!object) return;
+    hovered = object;
+    object.setAttribute('data-preview', '');
+    previewTimer = setTimeout(() => {
+      if (!reduceMotion.matches && !document.hidden) {
+        object.dispatchEvent(new Event('workpreviewstart'));
+      }
+    }, 170);
+    return object;
+  }
+
+  track.addEventListener('pointerover', updateHover, { passive: true });
+  track.addEventListener('pointermove', event => {
+    const object = updateHover(event);
+    if (!object) return;
     if (reduceMotion.matches) return;
     cancelAnimationFrame(tiltFrame);
     tiltFrame = requestAnimationFrame(() => {
@@ -77,14 +101,19 @@
   }, { passive: true });
 
   track.addEventListener('pointerleave', clearTilt);
-  track.addEventListener('scroll', () => {
-    if (hovered) clearTilt();
-  }, { passive: true });
-  track.addEventListener('focusin', event => {
-    if (event.target.matches('.work-object:focus-visible')) event.target.setAttribute('data-preview', '');
+  track.addEventListener('scroll', clearTilt, { passive: true });
+  reduceMotion.addEventListener('change', clearTilt);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearTilt();
   });
   track.addEventListener('focusout', event => {
-    if (event.target !== hovered) event.target.removeAttribute('data-preview');
+    if (event.target !== hovered) event.target.removeAttribute('data-tooltip-dismissed');
+  });
+  track.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      hovered?.setAttribute('data-tooltip-dismissed', '');
+      event.target.closest('.work-object')?.setAttribute('data-tooltip-dismissed', '');
+    }
   });
 
   function fitViewport() {
@@ -148,10 +177,6 @@
     gesture.lastTime = event.timeStamp;
     gesture.lastX = event.clientX;
     track.scrollLeft = gesture.left - delta;
-    if (!reduceMotion.matches) {
-      const bank = Math.max(-2, Math.min(2, gesture.velocity * -.85));
-      track.style.setProperty('--rail-bank', bank + 'deg');
-    }
     event.preventDefault();
   });
 
@@ -161,7 +186,6 @@
     const { dragging, lastTime, velocity } = gesture;
     gesture = undefined;
     track.classList.remove('is-dragging');
-    track.style.removeProperty('--rail-bank');
     if (!dragging || event.type !== 'pointerup' || reduceMotion.matches || event.timeStamp - lastTime > 85) return;
 
     // Project the release velocity into a short coast and let native scrolling clamp to the ends.

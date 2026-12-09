@@ -7,7 +7,7 @@
 }
 
 .work-object--air-france {
-  --object-width: clamp(110px, 12.2vw, 155px);
+  --object-width: clamp(132px, 14.5vw, 185px);
   container-type: inline-size;
   margin-bottom: 4px;
 }
@@ -94,16 +94,24 @@
 .air-france-conversation {
   position: absolute;
   inset: 21.3904cqw 0 17.3797cqw;
-  background: linear-gradient(
-    #e7e8e9 0,
-    #ebecec 1.0695cqw,
-    #f1f2f3 2.139cqw,
-    #f8f8f9 3.2086cqw,
-    #fbfcfc 4.2781cqw,
-    #fff 5.8824cqw
-  );
+  background: #fff;
   border-radius: 6.4171cqw 6.4171cqw 0 0;
   overflow: clip;
+}
+
+.air-france-conversation::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 12.5cqw;
+  background: linear-gradient(
+    rgb(23 39 61 / 9%),
+    rgb(23 39 61 / 4%) 28%,
+    rgb(23 39 61 / 1%) 68%,
+    transparent
+  );
+  pointer-events: none;
 }
 
 .air-france-thread {
@@ -113,7 +121,7 @@
   overflow: hidden;
   overflow-anchor: none;
   scrollbar-width: none;
-  mask-image: linear-gradient(transparent, #000 2.4064cqw, #000 calc(100% - 2.5401cqw), transparent);
+  mask-image: linear-gradient(transparent, #000 6.5cqw, #000 calc(100% - 2.5401cqw), transparent);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -267,34 +275,37 @@
 .air-france-preview:not([data-thread-ready]) [data-later-step] { display: none; }
 .air-france-thread > [data-chat-step] { flex: none; }
 .air-france-tracking { width: 64.7059cqw; }
-.air-france-report { height: 36.8984cqw; }
-
-.air-france-report-meta,
-.air-france-report-reference {
-  position: absolute;
-  inset-inline: 4.2781cqw;
+.air-france-report {
+  display: grid;
+  height: auto;
+  gap: 1.65cqw;
+  padding: 3.75cqw 4.2781cqw;
+  background: #fff;
+  box-shadow: inset 0 0 0 .2674cqw #e3e5e8, 0 1.35cqw 3.8cqw rgb(17 33 63 / 5%);
 }
 
 .air-france-report-meta {
-  top: 3.6096cqw;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 1cqw;
+  color: #444e62;
   font-weight: 500;
 }
 
 .air-france-status.air-france-tracing {
   position: static;
-  width: 12.2995cqw;
-  margin-left: auto;
+  width: auto;
+  padding-inline: 1.7cqw;
+  border-radius: 2.4cqw;
   transform: none;
-  background: #e4edff;
+  background: #e9f0ff;
   color: #174eae;
 }
 
 .air-france-report-reference {
-  top: 10.2941cqw;
   display: grid;
-  gap: 1.0695cqw;
+  gap: 1cqw;
 }
 
 .air-france-report-reference strong {
@@ -304,13 +315,15 @@
 }
 
 .air-france-report-reference span {
+  color: var(--air-muted);
   font-size: 3.2086cqw;
   line-height: 4.2781cqw;
+  text-wrap: pretty;
 }
 
 .air-france-report-action {
-  top: auto;
-  bottom: 3.2086cqw;
+  position: static;
+  margin-top: .6cqw;
   height: 8.8235cqw;
 }
 

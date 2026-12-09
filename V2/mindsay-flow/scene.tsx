@@ -48,7 +48,8 @@ async function walkthrough(a: Act<Step>) {
 }
 
 export function mountMindsayFlow(element: HTMLElement) {
-  createRoot(element).render(
+  const root = createRoot(element)
+  root.render(
     <Stage width={832} height={592.5} initial={resting} poster={resting}
       script={walkthrough} cursor={cursor} play="once" unframed accent="#2866d2">
       {(step, rect) => {
@@ -74,4 +75,5 @@ export function mountMindsayFlow(element: HTMLElement) {
       }}
     </Stage>
   )
+  return () => root.unmount()
 }

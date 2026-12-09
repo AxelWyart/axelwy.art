@@ -4,16 +4,16 @@
 }
 
 .work-carousel-track {
-  --edge: max(28px, calc((var(--work-viewport, 100vw) - 862px) / 2));
+  --edge: max(28px, calc((var(--work-viewport, 100vw) - 930px) / 2));
   --device-ease: cubic-bezier(.22, .61, .36, 1);
   display: flex;
   align-items: flex-end;
-  gap: clamp(30px, 4.7vw, 68px);
+  gap: clamp(40px, 6.1vw, 86px);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  padding: 27px var(--edge) 46px;
-  margin: -27px 0 -32px;
+  padding: 48px var(--edge) 62px;
+  margin: -40px 0 -43px;
   list-style: none;
 }
 
@@ -61,7 +61,7 @@
   transform: perspective(760px)
     translateY(var(--lift, 0px))
     rotateX(calc(var(--pitch, 0deg) + var(--pointer-pitch, 0deg)))
-    rotateY(calc(var(--yaw, 0deg) + var(--pointer-yaw, 0deg) + var(--rail-bank, 0deg)))
+    rotateY(calc(var(--yaw, 0deg) + var(--pointer-yaw, 0deg)))
     rotateZ(var(--roll, 0deg))
     scale(var(--device-scale, 1));
   transition: transform 220ms var(--device-ease);
@@ -97,7 +97,7 @@
 }
 
 .work-object--tablet {
-  --object-width: clamp(263px, 40vw, 454px);
+  --object-width: clamp(294px, 43vw, 525px);
   --art-width: 162.8%;
   --art-left: -31%;
   --art-top: -35%;
@@ -149,7 +149,7 @@
 }
 
 .work-object--phone {
-  --object-width: clamp(101px, 10.6vw, 137px);
+  --object-width: clamp(122px, 12.6vw, 165px);
   --art-radius: 13% / 6%;
   margin-bottom: 4px;
 }
@@ -190,7 +190,7 @@
 }
 
 .work-object--widget {
-  --object-width: clamp(153px, 18vw, 218px);
+  --object-width: clamp(181px, 21vw, 259px);
   --art-ratio: 396 / 427;
   --art-radius: 12px;
   --art-width: 210.101%;
@@ -200,7 +200,11 @@
 }
 
 .work-object--widget .work-object-art {
-  box-shadow: 0 0 0 1px #8690a325, 0 2px 3px #0001, 0 16px 27px -10px #0004, 0 34px 32px -27px #0005;
+  box-shadow:
+    0 0 0 1px #8690a325,
+    0 -10px 24px -8px rgb(23 26 44 / 7%),
+    0 4px 8px -4px rgb(23 26 44 / 10%),
+    0 20px 34px -15px rgb(23 26 44 / 22%);
 }
 
 .work-object--widget .work-object-art::before {
@@ -214,7 +218,7 @@
   border-radius: 3px;
   background: #f5f6f7;
   opacity: var(--peek, 0);
-  transition: opacity 210ms ease-out;
+  transition: opacity 300ms var(--device-ease);
 }
 
 .work-object-source {
@@ -229,7 +233,7 @@
   box-shadow: 0 1px 2px #0001, 0 7px 17px #34304432;
   opacity: var(--peek, 0);
   transform: translate(var(--source-x, 0), var(--source-y, 0)) rotate(var(--source-roll, 0deg));
-  transition: opacity 160ms ease-out, transform 240ms var(--device-ease);
+  transition: opacity 220ms ease-out, transform 430ms cubic-bezier(.22, 1, .36, 1);
 }
 
 .work-object--ellie {
@@ -245,7 +249,7 @@
 }
 
 .work-object--print {
-  --object-width: clamp(133px, 16vw, 187px);
+  --object-width: clamp(155px, 18.5vw, 220px);
   --art-ratio: 4 / 3;
   --art-radius: 2px;
   margin: 0 14px 23px;
@@ -276,9 +280,9 @@
   --peek: 1;
   --screen-offset: 0%;
   --screen-zoom: 1;
-  --source-x: 12%;
-  --source-y: 145%;
-  --source-roll: 3deg;
+  --source-x: 4%;
+  --source-y: 108%;
+  --source-roll: 1.4deg;
   --display-luminance: 1.08;
   --paper-x: 21%;
   --paper-y: 14%;
@@ -287,9 +291,14 @@
 
 }
 
-.work-carousel-track:not(.is-dragging) .work-object:focus-visible {
-  --lift: -3px;
-  --device-scale: 1.012;
+.work-object-tooltip {
+  left: 50%;
+  bottom: calc(100% + 13px);
+  transform: translateX(-50%);
+}
+
+@media (max-width: 620px) {
+  .work-object--tablet { --object-width: clamp(236px, 75vw, 380px); }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -313,20 +322,6 @@
   .work-object:active .work-object-scene,
   .work-carousel-track.is-dragging .work-object-scene {
     transition-duration: 140ms;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view(inline)) {
-    .work-carousel-track > li {
-      animation: work-object-pass linear both;
-      animation-timeline: view(inline);
-    }
-
-    @keyframes work-object-pass {
-      0%, 100% { opacity: .92; scale: .98; translate: 0 4px; }
-      24%, 76% { opacity: 1; scale: 1; translate: 0; }
-    }
   }
 }
 

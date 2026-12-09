@@ -383,7 +383,7 @@ html.visual-open { overflow: hidden; }
 
 .avatar-link { display: block; border-radius: 50%; }
 .avatar-link .avatar { pointer-events: none; }
-:is(.avatar-tooltip, .client-funding-tooltip, .footer-wave-tooltip) {
+:is(.avatar-tooltip, .client-funding-tooltip, .footer-wave-tooltip, .work-object-tooltip) {
   position: absolute;
   z-index: 1;
   display: flex;
@@ -403,10 +403,10 @@ html.visual-open { overflow: hidden; }
   opacity: 0;
 }
 .avatar-tooltip { top: var(--avatar-tip-y, calc(50% - 11.5px)); left: var(--avatar-tip-x, calc(100% + 12px)); }
-:is(.avatar-link:focus-visible, .client-funding:focus-within, .footer-wave:focus-visible) > :is(.avatar-tooltip, .client-funding-tooltip, .footer-wave-tooltip) { opacity: 1; }
+:is(.avatar-link:focus-visible, .client-funding:focus-within, .footer-wave:focus-visible, .work-object:focus-visible:not([data-tooltip-dismissed]), .work-object[data-preview]:not([data-tooltip-dismissed])) > :is(.avatar-tooltip, .client-funding-tooltip, .footer-wave-tooltip, .work-object-tooltip) { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
   .avatar-link::before { content: ""; position: absolute; inset: -12px; border-radius: 50%; }
-  :is(.avatar-link, .client-funding, .footer-wave):hover > :is(.avatar-tooltip, .client-funding-tooltip, .footer-wave-tooltip) { opacity: 1; }
+  :is(.avatar-link, .client-funding, .footer-wave):hover > :is(.avatar-tooltip, .client-funding-tooltip, .footer-wave-tooltip, .work-object-tooltip) { opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .avatar-link .avatar {
@@ -414,14 +414,14 @@ html.visual-open { overflow: hidden; }
     transition: transform 420ms cubic-bezier(.24, 1.08, .42, 1);
   }
   .avatar-link:hover .avatar { transition: transform 160ms ease-out; }
-  :is(.avatar-tooltip, .client-funding-tooltip, .footer-wave-tooltip) {
+  :is(.avatar-tooltip, .client-funding-tooltip, .footer-wave-tooltip, .work-object-tooltip) {
     clip-path: inset(0 82% 0 0 round 17px);
     filter: blur(7px);
     transition: opacity 210ms var(--ease), clip-path 230ms var(--ease), filter 230ms ease-in-out;
   }
-  :is(.avatar-link:focus-visible, .client-funding:focus-within, .footer-wave:focus-visible) > :is(.avatar-tooltip, .client-funding-tooltip, .footer-wave-tooltip) { clip-path: inset(0 round 17px); filter: none; }
+  :is(.avatar-link:focus-visible, .client-funding:focus-within, .footer-wave:focus-visible, .work-object:focus-visible:not([data-tooltip-dismissed]), .work-object[data-preview]:not([data-tooltip-dismissed])) > :is(.avatar-tooltip, .client-funding-tooltip, .footer-wave-tooltip, .work-object-tooltip) { clip-path: inset(0 round 17px); filter: none; }
   @media (hover: hover) and (pointer: fine) {
-    :is(.avatar-link, .client-funding, .footer-wave):hover > :is(.avatar-tooltip, .client-funding-tooltip, .footer-wave-tooltip) { clip-path: inset(0 round 17px); filter: none; }
+    :is(.avatar-link, .client-funding, .footer-wave):hover > :is(.avatar-tooltip, .client-funding-tooltip, .footer-wave-tooltip, .work-object-tooltip) { clip-path: inset(0 round 17px); filter: none; }
   }
 }
 

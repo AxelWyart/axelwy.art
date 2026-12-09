@@ -45,11 +45,11 @@
       return;
     }
 
-    const avatarStart = avatar.getBoundingClientRect().top - thread.getBoundingClientRect().top;
+    const avatarStart = new DOMMatrixReadOnly(getComputedStyle(avatar).transform).m42;
     panel.setAttribute('data-thread-scrolling', '');
     const started = performance.now();
     const update = now => {
-      const elapsed = Math.min(1, (now - started) / 410);
+      const elapsed = Math.min(1, (now - started) / 470);
       const progress = 1 - (1 - elapsed) ** 3;
       thread.scrollTop = start + (end - start) * progress;
       positionAvatar(avatarStart, progress);
@@ -65,44 +65,23 @@
     scrollToReply(steps.report, { instant: true });
   }
 
-  positionAvatar();
-  if (reducedMotion.matches) {
-    showReportPoster();
-    return;
-  }
+  const card = panel.closest('.work-object');
+  showReportPoster();
 
-  const visibility = new IntersectionObserver(([entry]) => {
-    if (controller) {
-      if (entry.intersectionRatio < .2) controller.abort();
-    } else if (entry.intersectionRatio >= .68 && !document.hidden && !reducedMotion.matches) {
-      document.removeEventListener('visibilitychange', refreshVisibility);
-      controller = new AbortController();
-      play(controller.signal);
-    }
-  }, { threshold: [.2, .68] });
-
-  function refreshVisibility() {
-    if (document.hidden) return;
-    visibility.unobserve(panel);
-    visibility.observe(panel);
-  }
-
-  document.addEventListener('visibilitychange', refreshVisibility);
-  visibility.observe(panel);
-
-  const layout = new ResizeObserver(() => {
-    if (panel.dataset.chatPhase === 'complete') showReportPoster();
+  new ResizeObserver(() => {
+    if (!controller) showReportPoster();
     else if (!panel.hasAttribute('data-thread-scrolling')) positionAvatar();
+  }).observe(thread);
+
+  card.addEventListener('workpreviewstart', () => {
+    if (reducedMotion.matches || controller) return;
+    controller = new AbortController();
+    play(controller.signal);
   });
-  layout.observe(thread);
+  card.addEventListener('workpreviewend', () => controller?.abort());
 
   async function play(signal) {
     const animations = [];
-    const interrupt = () => {
-      if (document.hidden || reducedMotion.matches) controller.abort();
-    };
-    document.addEventListener('visibilitychange', interrupt);
-    reducedMotion.addEventListener('change', interrupt);
 
     async function pause(ms) {
       signal.throwIfAborted();
@@ -198,32 +177,43 @@
     }
 
     function presentCard(card, details) {
-      const radius = getComputedStyle(card).borderTopLeftRadius;
       makeVisible(card);
       avatarTarget = card;
       scrollToReply(card);
       animate(card, [
-        { opacity: 0, clipPath: `inset(0 0 24% round ${radius})`, translate: '0 1.15cqw' },
-        { opacity: 1, clipPath: `inset(0 round ${radius})`, translate: '0' },
-      ], { duration: 420 });
-      const delays = [50, 105, 105, 168, 205];
-      details.forEach((detail, index) => reveal(detail, { duration: 260, delay: delays[index] }));
+        { opacity: 0, transform: 'translateY(2.2cqw) scale(.99)' },
+        { opacity: 1, transform: 'none' },
+      ], { duration: 460 });
+      details.forEach((detail, index) => {
+        reveal(detail, { duration: 290, delay: 48 + index * 36 });
+      });
     }
 
     try {
       panel.dataset.chatPhase = 'intro';
-      const clearing = Object.values(steps).filter(step => step !== steps.greeting).map(step =>
-        animate(step, [{ opacity: 1 }, { opacity: 0 }], { duration: 210, fill: 'forwards' }));
-      await pause(210);
+      const priorThread = [thread, avatar].map(element => animate(element, [
+        { opacity: 1 }, { opacity: 0 },
+      ], { duration: 135, fill: 'forwards' }));
+      await pause(135);
+
       makeVisible(steps.greeting);
       panel.setAttribute('data-chat-playing', '');
-      panel.setAttribute('data-thread-ready', '');
-      clearing.forEach(animation => animation.cancel());
-      await pause(350);
+      panel.setAttribute('data-thread-scrolling', '');
+      thread.scrollTop = 0;
+      avatarTarget = steps.greeting;
+      positionAvatar();
+      // Commit the starting position while the avatar is hidden.
+      getComputedStyle(avatar).transform;
+      panel.removeAttribute('data-thread-scrolling');
+      priorThread.forEach(animation => animation.cancel());
+      [thread, avatar].forEach(element => animate(element, [
+        { opacity: 0 }, { opacity: 1 },
+      ], { duration: 240 }));
+      await pause(270);
 
       panel.dataset.chatPhase = 'composing';
       await composeMessage(steps.sent);
-      await pause(465);
+      await pause(350);
 
       panel.dataset.chatPhase = 'reply';
       await receiveMessage(steps.question);
@@ -231,7 +221,7 @@
 
       panel.dataset.chatPhase = 'flight';
       presentCard(steps.flight, flightDetails);
-      await pause(1250);
+      await pause(1100);
 
       panel.dataset.chatPhase = 'confirmation';
       const accept = steps.flight.querySelector('.air-france-flight-action');
@@ -242,7 +232,8 @@
       ], { duration: 230 });
       await pause(128);
       reveal(steps.confirmation, { from: 'translate(.9cqw, 1.55cqw) scale(.985)', duration: 365 });
-      await pause(480);
+      scrollToReply(steps.confirmation);
+      await pause(450);
 
       panel.dataset.chatPhase = 'tracking-reply';
       await receiveMessage(steps.tracking);
@@ -253,9 +244,7 @@
     } catch (error) {
       if (!signal.aborted) throw error;
     } finally {
-      visibility.disconnect();
-      document.removeEventListener('visibilitychange', interrupt);
-      reducedMotion.removeEventListener('change', interrupt);
+      controller = undefined;
       animations.forEach(animation => animation.cancel());
       panel.removeAttribute('data-chat-playing');
       panel.removeAttribute('data-composing');
