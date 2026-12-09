@@ -18,6 +18,8 @@
   --air-ink: #1f2124;
   --air-muted: #6a717c;
   --air-bubble: #e7eaee;
+  --air-composer-height: calc(17.3797cqw + var(--air-compose-growth, 0px));
+  --air-compose-transition: 220ms cubic-bezier(.22, 1, .36, 1);
   position: relative;
   aspect-ratio: 748 / 1560;
   overflow: clip;
@@ -93,7 +95,8 @@
 
 .air-france-conversation {
   position: absolute;
-  inset: 21.3904cqw 0 17.3797cqw;
+  inset: 21.3904cqw 0 var(--air-composer-height);
+  transition: bottom var(--air-compose-transition);
   background: #fff;
   border-radius: 6.4171cqw 6.4171cqw 0 0;
   overflow: clip;
@@ -350,8 +353,9 @@
 
 .air-france-mindsay {
   position: absolute;
-  top: 181.8182cqw;
+  bottom: calc(var(--air-composer-height) + 5.0802cqw);
   left: 46.7914cqw;
+  transition: bottom var(--air-compose-transition);
   width: 4.2781cqw;
   height: 4.2781cqw;
   color: #99add1;
@@ -361,7 +365,8 @@
   position: absolute;
   inset: auto 0 0;
   box-sizing: border-box;
-  height: 17.3797cqw;
+  height: var(--air-composer-height);
+  transition: height var(--air-compose-transition);
   display: flex;
   align-items: center;
   gap: 4.2781cqw;
@@ -427,6 +432,7 @@
 .air-france-send {
   position: absolute;
   right: 5.6311cqw;
+  bottom: 5.7649cqw;
   display: grid;
   place-items: center;
   width: 5.85cqw;
@@ -449,7 +455,12 @@
 .air-france-composer :is(.air-france-microphone, .air-france-menu) { transition: opacity 190ms ease; }
 
 .air-france-preview[data-composing] :is(.air-france-microphone, .air-france-menu) { opacity: 0; }
-.air-france-preview[data-composing] .air-france-draft { margin-inline-end: -7.4867cqw; }
+.air-france-preview[data-composing] .air-france-draft {
+  margin-inline-end: -7.4867cqw;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: visible;
+}
 .air-france-preview[data-composing] .air-france-send { opacity: 1; scale: 1; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -460,5 +471,8 @@
 
   .air-france-send,
   .air-france-bot-avatar,
+  .air-france-conversation,
+  .air-france-mindsay,
+  .air-france-composer,
   .air-france-composer :is(.air-france-microphone, .air-france-menu) { transition: none; }
 }

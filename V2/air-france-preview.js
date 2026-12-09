@@ -68,6 +68,13 @@
   const card = panel.closest('.work-object');
   showReportPoster();
 
+  new ResizeObserver(([entry]) => {
+    if (!panel.hasAttribute('data-composing')) return;
+    const lineHeight = parseFloat(getComputedStyle(draft).lineHeight);
+    const growth = Math.max(0, entry.contentRect.height - lineHeight);
+    panel.style.setProperty('--air-compose-growth', growth + 'px');
+  }).observe(draft);
+
   new ResizeObserver(() => {
     if (!controller) showReportPoster();
     else if (!panel.hasAttribute('data-thread-scrolling')) positionAvatar();
@@ -155,7 +162,6 @@
       for (const [index, character] of Array.from(text).entries()) {
         await pause(character === ' ' ? 42 : character === ',' ? 72 : cadence[index % cadence.length]);
         draft.textContent += character;
-        draft.scrollLeft = draft.scrollWidth;
       }
 
       await pause(190);
@@ -171,6 +177,7 @@
       reveal(message, { from: 'translate(1.05cqw, 3.8cqw) scale(.978)', duration: 385 });
       await pause(76);
       panel.removeAttribute('data-composing');
+      panel.style.removeProperty('--air-compose-growth');
       draft.textContent = placeholder;
       clearDraft.cancel();
       animate(draft, [{ opacity: 0 }, { opacity: 1 }], { duration: 185 });
@@ -248,6 +255,7 @@
       animations.forEach(animation => animation.cancel());
       panel.removeAttribute('data-chat-playing');
       panel.removeAttribute('data-composing');
+      panel.style.removeProperty('--air-compose-growth');
       panel.dataset.chatPhase = 'complete';
       panel.querySelectorAll('[data-chat-visible]').forEach(step => step.removeAttribute('data-chat-visible'));
       thinking.hidden = true;

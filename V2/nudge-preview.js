@@ -102,8 +102,10 @@
       animate(thinking, [{ opacity: 0, translate: '0 .5cqw' }, { opacity: 1, translate: '0' }], {
         duration: 225, easing: 'ease-out',
       });
+      // Let the panel uncover the track before drawing its first segment.
+      await pause(480);
       panel.style.setProperty('--nudge-progress', '.19');
-      await pause(770);
+      await pause(290);
       animate(thinking, [{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' });
       await pause(140);
 
