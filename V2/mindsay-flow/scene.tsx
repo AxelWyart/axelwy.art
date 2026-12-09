@@ -3,41 +3,33 @@ import { Stage, type StageProps } from '@stageshow/stage'
 import type { Act } from '@stageshow/act'
 import './scene.source.css'
 
-type Step = { active: '' | 'api' | 'condition' | 'answer'; trace: number }
-const resting: Step = { active: '', trace: 0 }
+type Position = { x: number; y: number }
+type Step = { phase: 'idle' | 'ready' | 'dragging' | 'placed'; position: Position }
 
-// Coordinates use the same 1440px design width as the HTML builder.
-const boxes = {
-  test: { left: 1244, top: 32, width: 75, height: 36 },
-  api: { left: 896, top: 129, width: 288, height: 219 },
-  condition: { left: 896, top: 473, width: 288, height: 112 },
-  answer: { left: 434, top: 709, width: 288, height: 112 },
-}
+// Match the builder's 1440px coordinate system. The inset is the center of the step icon.
+const pickup = { left: 145, top: 339, width: 32, height: 32 }
+const slot = { left: 896, top: 367, width: 288, height: 88 }
+const gripInset = 32
+const destination = { x: slot.left + gripInset, y: slot.top + gripInset }
+const resting: Step = { phase: 'idle', position: destination }
 
 const cursor: StageProps<Step>['cursor'] = {
-  at: { x: 1210, y: 81 }, style: 'circle', ripple: true,
+  at: { x: -40, y: 465 }, style: 'circle',
 }
 
 async function walkthrough(a: Act<Step>) {
-  a.mark('poster')
-  await a.wait(500)
-  await a.enter('test', { duration: 540 })
-  await a.click()
-  a.mark('api-check')
-  await a.set({ active: 'api', trace: 1 })
-  await a.wait(720)
-  a.mark('condition')
-  await a.set({ active: 'condition', trace: 2 })
-  await a.wait(690)
-  await a.set({ trace: 3 })
-  await a.wait(420)
-  await a.set({ active: 'answer' })
-  a.mark('reply')
-  await a.wait(1350)
-  await a.move({ x: 1210, y: 840 }, { duration: 480 })
-  await a.set(resting)
-  await a.wait(240)
-  a.mark('settled')
+  await a.wait(220)
+  await a.enter('verification', { duration: 540 })
+  await a.set({ phase: 'ready' })
+  await a.wait(260)
+
+  await a.drag(destination, (position) => {
+    a.put({ phase: 'dragging', position })
+  }, { duration: 1280 })
+
+  await a.set({ phase: 'placed', position: destination })
+  await a.wait(750)
+  await a.move({ x: 1480, y: 518 }, { duration: 650 })
 }
 
 export function mountMindsayFlow(element: HTMLElement) {
@@ -45,20 +37,38 @@ export function mountMindsayFlow(element: HTMLElement) {
   root.render(
     <Stage width={1440} height={960} initial={resting} poster={resting}
       script={walkthrough} cursor={cursor} play="once" unframed accent="#2866d2">
-      {(step) => (
-        <>
-          <svg className="mindsay-flow-trace" viewBox="0 0 1440 960" aria-hidden="true">
-            <path pathLength="1" data-on={step.trace >= 1 || undefined} d="M1040 349V473" />
-            <path pathLength="1" data-on={step.trace >= 2 || undefined} d="M1040 585V593Q1040 599 1032 599H590Q578 599 578 611V615" />
-            <path pathLength="1" data-on={step.trace >= 3 || undefined} d="M578 655V709" />
-          </svg>
-          {Object.entries(boxes).map(([name, box]) => (
-            <span className="mindsay-flow-target" data-target={name}
-              data-active={step.active === name || undefined} key={name}
-              style={box} />
-          ))}
-        </>
-      )}
+      {({ phase, position }) => {
+        const dragging = phase === 'dragging'
+        const placed = phase === 'placed'
+        const hovering = dragging && Math.abs(position.x - destination.x) < 110
+
+        return (
+          <>
+            <span className="mindsay-flow-pickup" data-target="verification" data-cursor="open"
+              data-ready={phase === 'ready' || dragging || undefined} style={pickup} />
+            <span className="mindsay-flow-slot" data-visible={dragging || undefined}
+              data-hovering={hovering || undefined} style={slot} />
+            {placed && (
+              <svg className="mindsay-flow-connection" viewBox="0 0 1440 960" aria-hidden="true">
+                <path d="M1040 349V367 M1040 455V473" />
+              </svg>
+            )}
+            {(dragging || placed) && (
+              <div className="mindsay-flow-step" data-dragging={dragging || undefined}
+                data-placed={placed || undefined}
+                style={{ left: position.x - gripInset, top: position.y - gripInset }}>
+                <div className="mindsay-flow-step-header">
+                  <svg width="32" height="32" aria-hidden="true">
+                    <use href="/V2/mindsay-flow/icons.svg#verify" />
+                  </svg>
+                  <span>Data verification</span>
+                </div>
+                <p>Verify the order details</p>
+              </div>
+            )}
+          </>
+        )
+      }}
     </Stage>
   )
   return () => root.unmount()

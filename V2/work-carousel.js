@@ -14,14 +14,14 @@
     function loadScene() {
       const styles = document.createElement('link');
       styles.rel = 'stylesheet';
-      styles.href = '/V2/mindsay-flow/scene.css?v=html-builder';
+      styles.href = '/V2/mindsay-flow/scene.css?v=drag-step';
       const stylesheetReady = new Promise((resolve, reject) => {
         styles.addEventListener('load', resolve, { once: true });
         styles.addEventListener('error', reject, { once: true });
       });
       document.head.append(styles);
       return Promise.all([
-        import('/V2/mindsay-flow/scene.js?v=html-builder'),
+        import('/V2/mindsay-flow/scene.js?v=drag-step'),
         stylesheetReady,
       ]).catch(error => {
         styles.remove();
