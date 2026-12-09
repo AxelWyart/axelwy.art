@@ -57,6 +57,7 @@
 .work-object-scene {
   isolation: isolate;
   pointer-events: none;
+  filter: drop-shadow(0 10px 12px rgb(23 26 44 / 16%));
   transform-origin: center 78%;
   transform: perspective(760px)
     translateY(var(--lift, 0px))
@@ -100,6 +101,7 @@
   --object-width: clamp(294px, 43vw, 525px);
   --art-radius: clamp(11px, 1.25vw, 18px);
   --screen-color: #f0f1f3;
+  margin-bottom: 4px;
 }
 
 .work-object--tablet .work-object-art {
@@ -108,8 +110,7 @@
   box-shadow:
     0 0 0 1px #848992,
     0 0 0 2px #4a4e56,
-    0 2px 0 2px #292c31,
-    0 15px 25px -14px #0008;
+    0 2px 0 2px #292c31;
 }
 
 .work-object--tablet .work-object-scene::before {
@@ -135,7 +136,7 @@
 .work-object--phone {
   --object-width: clamp(122px, 12.6vw, 165px);
   --art-radius: 13% / 6%;
-  margin-bottom: 4px;
+  margin-bottom: 1px;
 }
 
 .work-object--phone .work-object-scene {
@@ -145,7 +146,7 @@
   background: linear-gradient(120deg, #575b60, #15171a 9%, #272a2e 75%, #53565a 97%);
   border: 1px solid #45474d;
   border-radius: 15% / 7.25%;
-  box-shadow: inset 0 0 0 1px #ffffff38, 0 0 0 1px #202227, 0 11px 20px -9px #0008;
+  box-shadow: inset 0 0 0 1px #ffffff38, 0 0 0 1px #202227;
 }
 
 .work-object--phone .work-object-art {
@@ -157,22 +158,24 @@
   --object-width: clamp(155px, 18.5vw, 220px);
   --art-ratio: 4 / 3;
   --art-radius: 2px;
-  margin: 0 14px 23px;
+  margin-inline: 14px;
 }
 
-.work-object--print .work-object-art,
-.work-object-back-print {
-  box-shadow: 0 1px 1px #0003, 0 8px 13px -4px #0004;
+.work-object--print .work-object-scene {
+  /* Reserve the rear print's 7% offset for a 4:3 print. */
+  padding-bottom: 5.25%;
 }
 
 .work-object-back-print {
   display: block;
   position: absolute;
-  inset: 0;
+  inset: 0 auto auto 0;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: var(--art-ratio);
   border-radius: 2px;
-  transform: translate(var(--paper-x, 9%), var(--paper-y, 7%)) rotate(var(--paper-roll, 0deg));
+  transform-origin: right bottom;
+  transform: translate(var(--paper-x, 9%), 7%) rotate(var(--paper-roll, 0deg));
   transition: transform 440ms var(--device-ease);
 }
 
@@ -184,7 +187,6 @@
 .work-carousel-track:not(.is-dragging) .work-object[data-preview] {
   --display-luminance: 1.08;
   --paper-x: 21%;
-  --paper-y: 14%;
   --paper-roll: 13deg;
   --paper-front: -5%;
 

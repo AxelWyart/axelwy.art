@@ -9,7 +9,6 @@
 .work-object--air-france {
   --object-width: clamp(132px, 14.5vw, 185px);
   container-type: inline-size;
-  margin-bottom: 4px;
 }
 
 /* The dimensions below scale with the SVG's 748px-wide panel. */
@@ -25,7 +24,6 @@
   overflow: clip;
   border-radius: 8.5561cqw;
   background: linear-gradient(var(--air-navy) 13.3333%, #fff 13.3333%);
-  box-shadow: 0 1.6043cqw 8.5561cqw rgb(0 0 0 / 8%);
   font-family: "Inter Air France", Inter, system-ui, sans-serif;
   font-size: 3.7433cqw;
   line-height: 5.3476cqw;

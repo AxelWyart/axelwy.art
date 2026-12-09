@@ -15,7 +15,7 @@
 .work-object--widget {
   --object-width: clamp(181px, 21vw, 259px);
   container-type: inline-size;
-  margin-bottom: 17px;
+  margin-bottom: 1px;
 }
 
 .nudge-preview {
@@ -29,11 +29,7 @@
   overflow: clip;
   border-radius: 4.348cqw;
   background: #f8fafb;
-  box-shadow:
-    0 0 0 1px rgb(23 26 44 / 7%),
-    0 -10px 24px -8px rgb(23 26 44 / 7%),
-    0 2px 6px rgb(23 26 44 / 8%),
-    0 16px 31px -10px rgb(23 26 44 / 21%);
+  box-shadow: 0 0 0 1px rgb(23 26 44 / 7%);
   color: var(--nudge-copy);
   font-family: "Inter Nudge", Inter, system-ui, sans-serif;
   font-size: 3.804cqw;
