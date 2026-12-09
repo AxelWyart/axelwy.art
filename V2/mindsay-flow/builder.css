@@ -330,7 +330,12 @@
 .mfb-node::before { top: 0; }
 .mfb-node::after { top: 100%; }
 
-.mfb-node--api { --node-x: 791; --node-y: 32; background: #fffffff0; }
+.mfb-node--api {
+  --node-x: 791;
+  --node-y: 32;
+  height: calc(220 * var(--u));
+  background: #fffffff0;
+}
 .mfb-node--conditions { --node-x: 791; --node-y: 376; }
 .mfb-node--order { --node-x: 329; --node-y: 612; }
 .mfb-node--email { --node-x: 791; --node-y: 612; }
