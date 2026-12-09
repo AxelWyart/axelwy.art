@@ -152,7 +152,7 @@
   color: #fff;
 }
 
-.air-france-bag { width: 49.4652cqw; }
+.air-france-bag { width: max-content; }
 .air-france-confirm { width: 40.7754cqw; }
 
 .air-france-flight {
@@ -349,7 +349,7 @@
 
 .air-france-dots i:first-child { opacity: .5; transform: translateY(0.2674cqw); }
 .air-france-dots i:nth-child(2) { opacity: .7; transform: translateY(-0.5348cqw); }
-.air-france-dots i:last-child { transform: translateY(-0.2674cqw); }
+.air-france-dots i:nth-child(3) { transform: translateY(-0.2674cqw); }
 
 .air-france-mindsay {
   position: absolute;
@@ -389,6 +389,14 @@
   z-index: 1;
   top: var(--air-thinking-top);
   left: 14.9733cqw;
+  width: max-content;
+  line-height: 4.2781cqw;
+}
+
+.air-france-thinking-label {
+  margin-inline-start: .65cqw;
+  color: #525b68;
+  font-size: 2.9412cqw;
 }
 
 .air-france-thinking[hidden] { display: none; }
@@ -458,7 +466,6 @@
 .air-france-preview[data-composing] .air-france-draft {
   margin-inline-end: -7.4867cqw;
   white-space: pre-wrap;
-  overflow-wrap: anywhere;
   overflow: visible;
 }
 .air-france-preview[data-composing] .air-france-send { opacity: 1; scale: 1; }
