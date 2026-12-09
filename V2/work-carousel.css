@@ -189,53 +189,6 @@
   height: 55%;
 }
 
-.work-object--widget {
-  --object-width: clamp(181px, 21vw, 259px);
-  --art-ratio: 396 / 427;
-  --art-radius: 12px;
-  --art-width: 210.101%;
-  --art-left: -55.051%;
-  --art-top: -13.583%;
-  margin-bottom: 17px;
-}
-
-.work-object--widget .work-object-art {
-  box-shadow:
-    0 0 0 1px #8690a325,
-    0 -10px 24px -8px rgb(23 26 44 / 7%),
-    0 4px 8px -4px rgb(23 26 44 / 10%),
-    0 20px 34px -15px rgb(23 26 44 / 22%);
-}
-
-.work-object--widget .work-object-art::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  left: 5.3%;
-  bottom: 4.7%;
-  width: 85%;
-  height: 7.3%;
-  border-radius: 3px;
-  background: #f5f6f7;
-  opacity: var(--peek, 0);
-  transition: opacity 300ms var(--device-ease);
-}
-
-.work-object-source {
-  position: absolute;
-  z-index: 3;
-  left: 5.8%;
-  bottom: 4.6%;
-  width: 83.3%;
-  aspect-ratio: 330 / 29;
-  border-radius: 5px;
-  background: #f6f6f8 url("/V2/assets/visuals/nudge-carousel-widget.png") 48% 82% / 252.1% auto;
-  box-shadow: 0 1px 2px #0001, 0 7px 17px #34304432;
-  opacity: var(--peek, 0);
-  transform: translate(var(--source-x, 0), var(--source-y, 0)) rotate(var(--source-roll, 0deg));
-  transition: opacity 220ms ease-out, transform 430ms cubic-bezier(.22, 1, .36, 1);
-}
-
 .work-object--ellie {
   --art-width: 526.582%;
   --art-left: -213.924%;
@@ -280,9 +233,6 @@
   --peek: 1;
   --screen-offset: 0%;
   --screen-zoom: 1;
-  --source-x: 4%;
-  --source-y: 108%;
-  --source-roll: 1.4deg;
   --display-luminance: 1.08;
   --paper-x: 21%;
   --paper-y: 14%;
@@ -328,9 +278,7 @@
 @media (prefers-reduced-motion: reduce) {
   .work-object-scene,
   .work-object-art::after,
-  .work-object--widget .work-object-art::before,
   .work-object-art img,
-  .work-object-source,
   .work-object-back-print,
   .work-object--print .work-object-art {
     transition: none;
