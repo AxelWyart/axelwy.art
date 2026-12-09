@@ -8,23 +8,21 @@
   const mindsay = track.querySelector('.mindsay-flow-demo');
   if (mindsay) {
     const card = mindsay.closest('.work-object');
-    const artwork = mindsay.previousElementSibling;
     let sceneReady;
     let dispose;
 
     function loadScene() {
       const styles = document.createElement('link');
       styles.rel = 'stylesheet';
-      styles.href = '/V2/mindsay-flow/scene.css';
+      styles.href = '/V2/mindsay-flow/scene.css?v=html-builder';
       const stylesheetReady = new Promise((resolve, reject) => {
         styles.addEventListener('load', resolve, { once: true });
         styles.addEventListener('error', reject, { once: true });
       });
       document.head.append(styles);
       return Promise.all([
-        import('/V2/mindsay-flow/scene.js?v=project-hover'),
+        import('/V2/mindsay-flow/scene.js?v=html-builder'),
         stylesheetReady,
-        artwork.decode(),
       ]).catch(error => {
         styles.remove();
         sceneReady = undefined;
@@ -39,7 +37,7 @@
           dispose = scene.mountMindsayFlow(mindsay);
         }
       } catch {
-        // The builder artwork remains visible if its walkthrough cannot load.
+        // The builder remains visible if its walkthrough cannot load.
       }
     });
     card.addEventListener('workpreviewend', () => {

@@ -98,9 +98,6 @@
 
 .work-object--tablet {
   --object-width: clamp(294px, 43vw, 525px);
-  --art-width: 162.8%;
-  --art-left: -31%;
-  --art-top: -35%;
   --art-radius: clamp(11px, 1.25vw, 18px);
   --screen-color: #f0f1f3;
 }
@@ -131,21 +128,8 @@
 .mindsay-flow-demo {
   position: absolute;
   z-index: 1;
-  left: var(--art-left);
-  top: var(--art-top);
-  width: var(--art-width);
+  inset: 0 0 auto;
   pointer-events: none;
-}
-
-.work-object-art img.work-object-screen-preview {
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  inset: 0;
-  object-fit: cover;
-  opacity: var(--peek, 0);
-  transform: translateY(var(--screen-offset, 1.5%)) scale(var(--screen-zoom, 1.012));
-  transition: opacity 190ms ease-out, transform 240ms var(--device-ease);
 }
 
 .work-object--phone {
@@ -230,9 +214,6 @@
 }
 
 .work-carousel-track:not(.is-dragging) .work-object[data-preview] {
-  --peek: 1;
-  --screen-offset: 0%;
-  --screen-zoom: 1;
   --display-luminance: 1.08;
   --paper-x: 21%;
   --paper-y: 14%;
