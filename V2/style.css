@@ -610,18 +610,19 @@ html.visual-open { overflow: hidden; }
 [aria-labelledby="work-heading"] a.entry::after { content: ""; position: absolute; inset: -10px -12px; border-radius: 14px; }
 @media (prefers-reduced-motion: reduce) { [aria-labelledby="work-heading"] .entry { transition: none; } }
 
-/* A short, one-time entrance for page content and the case-study sheet. */
+/* Page content enters in order, while the case-study sheet uses a shorter stagger. */
 @media (prefers-reduced-motion: no-preference) {
   :where(
     .home-page > .identity > *,
-    .page > section,
+    .page > section:not(.work-carousel),
+    .home-page .work-carousel-track > li,
     .page > footer,
     .services-offers > section,
     .experience-page .experience-article > *,
     .experience-dialog.is-visible .experience-article > *
   ):not(:where(:focus-within, :target, :has(:target))) {
-    animation: portfolio-appear var(--appear-duration, 860ms)
-      cubic-bezier(.2, .6, .2, 1) var(--appear-delay, 0ms) backwards;
+    animation: portfolio-appear var(--appear-duration, 720ms) cubic-bezier(.2, .6, .2, 1)
+      calc(var(--appear-step, 115ms) * var(--appear-order, 0) + var(--appear-offset, 0ms)) backwards;
   }
 
   :where(
@@ -629,30 +630,61 @@ html.visual-open { overflow: hidden; }
     .page > section:nth-child(2),
     .services-offers > section:first-child,
     .experience-article > :nth-child(2)
-  ) { --appear-delay: 50ms; }
+  ) { --appear-order: 1; }
 
   :where(
     .identity > .intro,
     .page > section:nth-child(3),
     .services-offers > section:nth-child(2),
     .experience-article > :nth-child(3)
-  ) { --appear-delay: 100ms; }
+  ) { --appear-order: 2; }
 
   :where(
     .identity > .contact,
     .page > section:nth-child(n + 4),
-    .services-offers > section:nth-child(n + 3),
-    .experience-article > :nth-child(n + 4),
+    .services-offers > section:nth-child(3),
+    .experience-article > :nth-child(4),
     .page > footer
-  ) { --appear-delay: 150ms; }
+  ) { --appear-order: 3; }
 
-  .home-page > .work-carousel { --appear-delay: 185ms; }
-  .home-page > section[aria-labelledby="work-heading"] { --appear-delay: 235ms; }
+  :where(.services-offers > section:nth-child(4), .experience-article > :nth-child(n + 5)) {
+    --appear-order: 4;
+  }
 
-  .experience-dialog { --appear-duration: 510ms; }
+  .services-offers > section:nth-child(n + 5) { --appear-order: 5; }
+  .services-page > .services-closing { --appear-order: 6; }
+  .services-page > footer { --appear-order: 7; }
+
+  .home-page { --appear-step: 125ms; }
+  .home-page > .work-carousel {
+    --appear-order: 4;
+    --appear-duration: 560ms;
+    --appear-x: 9px;
+    --appear-y: 0px;
+  }
+
+  .work-carousel-track > li:nth-child(2) { --appear-offset: 65ms; }
+  .work-carousel-track > li:nth-child(3) { --appear-offset: 130ms; }
+  .work-carousel-track > li:nth-child(4) { --appear-offset: 195ms; }
+  .work-carousel-track > li:nth-child(5) { --appear-offset: 260ms; }
+
+  .home-page > section[aria-labelledby="work-heading"] {
+    --appear-order: 6;
+    --appear-offset: 70ms;
+  }
+
+  .home-page > .about { --appear-order: 7; }
+  .home-page > :is(.clients, section[aria-labelledby="elsewhere-heading"], footer) {
+    --appear-order: 8;
+  }
+
+  .experience-dialog {
+    --appear-duration: 510ms;
+    --appear-step: 70ms;
+  }
 }
 
 @keyframes portfolio-appear {
-  from { opacity: .14; translate: 0 5px; }
+  from { opacity: .14; translate: var(--appear-x, 0px) var(--appear-y, 5px); }
   to { opacity: 1; translate: none; }
 }
