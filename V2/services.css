@@ -9,7 +9,6 @@
   gap: 10px;
   padding-block: 24px;
   border-top: 1px solid var(--detail-line);
-  text-wrap: wrap;
 }
 .services-offer:last-child { padding-bottom: 0; }
 .services-offer-heading p { margin-top: 3px; }
