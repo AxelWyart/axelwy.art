@@ -24,7 +24,7 @@
   <link rel="icon" href="/images/avatar.png" type="image/png">
   <link rel="stylesheet" href="/V2/style.css?v=carousel-slide">
   <link rel="stylesheet" href="/V2/menu.css?v=20261107-menu-v6">
-  <link rel="stylesheet" href="/V2/services.css?v=20261206-services-defs">
+  <link rel="stylesheet" href="/V2/services.css?v=services-checklists">
   <script src="/V2/menu.js?v=20261107-menu-v6" defer></script>
   <script src="/V2/footer.js?v=20261114" defer></script>
   <script defer src="/V2/analytics.js?v=portfolio-events"></script>
@@ -33,7 +33,7 @@
     areaServed is set to Worldwide because the work is remote only; change it if you prefer a narrower area.
   -->
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"ProfessionalService","name":"Axel Wyart — Freelance AI Product Design","url":"https://www.axelwy.art/services","provider":{"@type":"Person","name":"Axel Wyart","jobTitle":"Design Director","url":"https://www.axelwy.art/","image":"https://www.axelwy.art/images/avatar.png","worksFor":{"@type":"Organization","name":"Foundever"},"address":{"@type":"PostalAddress","addressLocality":"Biarritz","addressCountry":"FR"},"sameAs":["https://twitter.com/AxelWyart","https://www.instagram.com/axelwyart/","https://www.linkedin.com/in/axelwyart/","https://github.com/AxelWyart"]},"areaServed":"Worldwide","address":{"@type":"PostalAddress","addressLocality":"Biarritz","addressCountry":"FR"},"serviceType":["Product design","Prototypes","Branding","Design systems","Advisory"]}
+  {"@context":"https://schema.org","@type":"ProfessionalService","name":"Axel Wyart — Freelance AI Product Design","url":"https://www.axelwy.art/services","provider":{"@type":"Person","name":"Axel Wyart","jobTitle":"Design Director","url":"https://www.axelwy.art/","image":"https://www.axelwy.art/images/avatar.png","worksFor":{"@type":"Organization","name":"Foundever"},"address":{"@type":"PostalAddress","addressLocality":"Biarritz","addressCountry":"FR"},"sameAs":["https://twitter.com/AxelWyart","https://www.instagram.com/axelwyart/","https://www.linkedin.com/in/axelwyart/","https://github.com/AxelWyart"]},"areaServed":"Worldwide","address":{"@type":"PostalAddress","addressLocality":"Biarritz","addressCountry":"FR"},"serviceType":["Product design","Prototypes","Brand identity","Design systems","Design advisory"]}
   </script>
 </head>
 <body>
@@ -42,61 +42,86 @@
     TODO (Axel): "seed to Series C" and "SaaS" remain in the meta description and JSON-LD from the positioning notes. Confirm if you want them visible later.
   -->
   <main class="page services-page">
-    <section class="about" aria-labelledby="services-title">
+    <section class="services-intro" aria-labelledby="services-title">
       <h1 id="services-title">Services</h1>
-      <p>I help founders design AI products people actually understand. 10+ years, remote only. A side practice alongside Foundever, a few projects at a time.</p>
+      <p class="services-lead">I help founders design AI and SaaS products that are easy to understand and ready to build.</p>
+      <p class="services-availability">Remote from Biarritz. I take on a few projects at a time alongside Foundever.</p>
     </section>
 
     <div class="services-offers">
       <section class="services-offer" aria-labelledby="offer-product">
-        <h2 class="entry-name" id="offer-product">Product design</h2>
-        <p>Web, mobile and AI products, from the first problem to screens your developers can build. Flows, interfaces and the details that make an assistant feel trustworthy.</p>
-        <ul class="services-points">
-          <li>Assistants and AI features</li>
-          <li>High-fidelity UI in Figma</li>
-          <li>Handoff to your developers</li>
-        </ul>
+        <header class="services-offer-heading">
+          <h2 id="offer-product">Product design</h2>
+          <p>For new or evolving products</p>
+        </header>
+        <div class="services-offer-details">
+          <p>Make complex workflows easier to use, from a product’s first screens to the moments when an AI assistant needs to explain itself.</p>
+          <ul class="services-points" role="list">
+            <li>User flows and interaction design</li>
+            <li>High-fidelity UI in Figma</li>
+            <li>Engineering handoff</li>
+          </ul>
+        </div>
       </section>
       <section class="services-offer" aria-labelledby="offer-prototype">
-        <h2 class="entry-name" id="offer-prototype">Prototypes</h2>
-        <p>A clickable first version of a new product idea, built fast enough to test with users or show to investors before anything gets coded.</p>
-        <ul class="services-points">
-          <li>Key screens and flows</li>
-          <li>Something you can test with users</li>
-          <li>Or show to investors</li>
-        </ul>
+        <header class="services-offer-heading">
+          <h2 id="offer-prototype">Prototypes</h2>
+          <p>For testing an idea</p>
+        </header>
+        <div class="services-offer-details">
+          <p>Put a new idea in front of users or investors before committing to a build.</p>
+          <ul class="services-points" role="list">
+            <li>Key screens and user journeys</li>
+            <li>Clickable Figma prototype</li>
+          </ul>
+        </div>
       </section>
       <section class="services-offer" aria-labelledby="offer-branding">
-        <h2 class="entry-name" id="offer-branding">Branding</h2>
-        <p>An identity for a new product or company, with the logo, type and colors to carry it through its first pages.</p>
-        <ul class="services-points">
-          <li>Logo and wordmark</li>
-          <li>Type and colors</li>
-          <li>First pages: landing, deck or social</li>
-        </ul>
+        <header class="services-offer-heading">
+          <h2 id="offer-branding">Brand identity</h2>
+          <p>For a launch or a new direction</p>
+        </header>
+        <div class="services-offer-details">
+          <p>Give your company or product a visual identity you can carry into launch.</p>
+          <ul class="services-points" role="list">
+            <li>Logo and wordmark</li>
+            <li>Typography and color palette</li>
+            <li>First applications across web, decks, or social</li>
+          </ul>
+        </div>
       </section>
       <section class="services-offer" aria-labelledby="offer-systems">
-        <h2 class="entry-name" id="offer-systems">Design systems</h2>
-        <p>A more consistent product that’s faster to build, starting with an audit of what exists and ending with patterns your team can reuse.</p>
-        <ul class="services-points">
-          <li>UI audit of your current product</li>
-          <li>Components and patterns in Figma</li>
-          <li>Guidelines your team can reuse</li>
-        </ul>
+        <header class="services-offer-heading">
+          <h2 id="offer-systems">Design systems</h2>
+          <p>For growing product teams</p>
+        </header>
+        <div class="services-offer-details">
+          <p>Bring consistency to the product with shared patterns your designers and developers can build on.</p>
+          <ul class="services-points" role="list">
+            <li>Audit of the current interface</li>
+            <li>Reusable Figma components and patterns</li>
+            <li>Usage guidelines</li>
+          </ul>
+        </div>
       </section>
       <section class="services-offer" aria-labelledby="offer-advisory">
-        <h2 class="entry-name" id="offer-advisory">Advisory</h2>
-        <p>Design leadership for founders and product teams who need senior input without a full-time hire, on a rhythm that fits the product.</p>
-        <ul class="services-points">
-          <li>Product and design reviews</li>
-          <li>AI product strategy</li>
-          <li>Hiring and growing a design team</li>
-        </ul>
+        <header class="services-offer-heading">
+          <h2 id="offer-advisory">Design advisory</h2>
+          <p>For founders and design leads</p>
+        </header>
+        <div class="services-offer-details">
+          <p>Get senior design input on what to build, where to focus, and how to grow the team behind it.</p>
+          <ul class="services-points" role="list">
+            <li>Product and design reviews</li>
+            <li>AI product strategy</li>
+            <li>Design hiring and team development</li>
+          </ul>
+        </div>
       </section>
     </div>
 
-    <section class="about services-closing" aria-label="Get in touch">
-      <p>Tell me what you’re building.</p>
+    <section class="services-closing" aria-labelledby="services-contact">
+      <h2 id="services-contact">Tell me what you’re building.</h2>
       <div class="contact">
         <a class="contact-button contact-email" href="mailto:hey@axelwy.art">Email me</a>
         <a class="contact-button contact-call" href="https://calendar.notion.so/meet/axel-2f1t285t/design" target="_blank" rel="noopener noreferrer">Book a call <span aria-hidden="true">↗</span></a>
