@@ -90,6 +90,20 @@
     }
     .services-disclosure[open] .services-offer-details { translate: none; }
   }
+
+  @supports not ((interpolate-size: allow-keywords) and selector(::details-content)) {
+    .services-disclosure[open] .services-offer-details {
+      animation: services-offer-reveal 350ms var(--ease);
+    }
+  }
+}
+
+@keyframes services-offer-reveal {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 2px;
+  }
 }
 
 @media (max-width: 767px) {
