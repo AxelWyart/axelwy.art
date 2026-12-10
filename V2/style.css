@@ -618,7 +618,6 @@ html.visual-open { overflow: hidden; }
     .home-page > .identity > *,
     .page > section:not(.work-carousel),
     .page > footer,
-    .services-offers > section,
     .experience-page .experience-article > *,
     .experience-dialog.is-visible .experience-article > *
   ):not(:where(:focus-within, :target, :has(:target))) {
@@ -629,30 +628,26 @@ html.visual-open { overflow: hidden; }
   :where(
     .identity > :is(h1, .subtitle),
     .page > section:nth-child(2),
-    .services-offers > section:first-child,
     .experience-article > :nth-child(2)
   ) { --appear-order: 1; }
 
   :where(
     .identity > .intro,
     .page > section:nth-child(3),
-    .services-offers > section:nth-child(2),
     .experience-article > :nth-child(3)
   ) { --appear-order: 2; }
 
   :where(
     .identity > .contact,
     .page > section:nth-child(n + 4),
-    .services-offers > section:nth-child(3),
     .experience-article > :nth-child(4),
     .page > footer
   ) { --appear-order: 3; }
 
-  :where(.services-offers > section:nth-child(4), .experience-article > :nth-child(n + 5)) {
+  :where(.experience-article > :nth-child(n + 5)) {
     --appear-order: 4;
   }
 
-  .services-offers > section:nth-child(n + 5) { --appear-order: 5; }
   .services-page > .services-closing { --appear-order: 6; }
   .services-page > footer { --appear-order: 7; }
 
