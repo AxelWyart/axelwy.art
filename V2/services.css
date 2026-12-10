@@ -15,6 +15,7 @@
   padding-inline-end: 4px;
   cursor: pointer;
   list-style: none;
+  -webkit-tap-highlight-color: transparent;
 }
 .services-offer-heading::-webkit-details-marker { display: none; }
 .services-offer-heading::after {
