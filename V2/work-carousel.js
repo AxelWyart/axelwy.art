@@ -5,6 +5,7 @@
   const track = carousel.querySelector('.work-carousel-track');
   const page = document.documentElement;
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobileAutoplay = matchMedia('(max-width: 620px), (hover: none) and (pointer: coarse)');
   const mindsay = track.querySelector('.mindsay-flow-demo');
   if (mindsay) {
     const card = mindsay.closest('.work-object');
@@ -56,6 +57,50 @@
   let hovered;
   let hoverFrame;
   let previewTimer;
+  let autoplayCard;
+  let autoplayTimer;
+  const visibility = new Map();
+  const minimumVisibility = .55;
+
+  function scheduleAutoplay(delay) {
+    clearTimeout(autoplayTimer);
+    autoplayTimer = setTimeout(() => {
+      autoplayCard?.dispatchEvent(new CustomEvent('workpreviewstart', { detail: { autoplay: true } }));
+    }, delay);
+  }
+
+  function syncAutoplay() {
+    let next;
+    if (mobileAutoplay.matches && !reduceMotion.matches && !document.hidden &&
+        !page.classList.contains('experience-open')) {
+      for (const [card, ratio] of visibility) {
+        if (ratio >= minimumVisibility && (!next || ratio > visibility.get(next))) next = card;
+      }
+    }
+
+    if (next === autoplayCard) return;
+    clearTimeout(autoplayTimer);
+    if (autoplayCard) {
+      autoplayCard.removeAttribute('data-preview');
+      autoplayCard.dispatchEvent(new Event('workpreviewend'));
+    }
+
+    autoplayCard = next;
+    if (autoplayCard) {
+      autoplayCard.setAttribute('data-preview', '');
+      scheduleAutoplay(400);
+    }
+  }
+
+  const autoplayObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) visibility.set(entry.target, entry.intersectionRatio);
+    syncAutoplay();
+  }, { threshold: [minimumVisibility, .75, .9, 1] });
+  track.querySelectorAll('[data-work-animated]').forEach(card => autoplayObserver.observe(card));
+
+  track.addEventListener('workpreviewcomplete', event => {
+    if (event.target === autoplayCard) scheduleAutoplay(1200);
+  });
 
   function clearTilt() {
     cancelAnimationFrame(hoverFrame);
@@ -72,7 +117,7 @@
   }
 
   function updateHover(event) {
-    if (event.pointerType !== 'mouse' || gesture?.dragging) return;
+    if (mobileAutoplay.matches || event.pointerType !== 'mouse' || gesture?.dragging) return;
 
     const object = event.target.closest('.work-object');
     if (object === hovered) return object;
@@ -123,10 +168,17 @@
 
   track.addEventListener('pointerleave', clearTilt);
   track.addEventListener('scroll', clearTilt, { passive: true });
-  reduceMotion.addEventListener('change', clearTilt);
+  for (const preference of [mobileAutoplay, reduceMotion]) {
+    preference.addEventListener('change', () => {
+      clearTilt();
+      syncAutoplay();
+    });
+  }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) clearTilt();
+    syncAutoplay();
   });
+  document.addEventListener('experience:toggle', syncAutoplay);
   track.addEventListener('focusout', event => {
     if (event.target !== hovered) event.target.removeAttribute('data-tooltip-dismissed');
   });

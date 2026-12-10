@@ -78,6 +78,7 @@
     }
 
     try {
+      resetPanel();
       panel.querySelectorAll('[data-nudge-show]').forEach(element => element.removeAttribute('data-nudge-show'));
       setPhase('ready');
       await pause(580);
@@ -150,5 +151,6 @@
       controller = undefined;
       animations.forEach(animation => animation.cancel());
     }
+    if (!signal.aborted) card.dispatchEvent(new Event('workpreviewcomplete', { bubbles: true }));
   }
 })();

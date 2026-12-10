@@ -167,6 +167,7 @@
     carousel.addEventListener('scroll', () => track('carousel_browse'), { passive: true, once: true });
     const previewed = new Set();
     carousel.addEventListener('workpreviewstart', event => {
+      if (event.detail?.autoplay) return;
       const project = event.target.dataset.analyticsProject;
       if (!project || previewed.has(project)) return;
       previewed.add(project);

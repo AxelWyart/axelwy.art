@@ -264,5 +264,6 @@
       draft.textContent = placeholder;
       showReportPoster();
     }
+    if (!signal.aborted) card.dispatchEvent(new Event('workpreviewcomplete', { bubbles: true }));
   }
 })();
