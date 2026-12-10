@@ -3,21 +3,8 @@
   padding-top: 112px;
 }
 .services-intro { gap: 12px; }
-.services-intro h1 {
-  font-size: 17px;
-  line-height: 22px;
-}
-.services-lead {
-  max-width: 470px;
-  font-size: 28px;
-  line-height: 36px;
-}
-.services-availability {
-  max-width: 390px;
-  color: var(--secondary);
-  font-size: 14px;
-  line-height: 20px;
-}
+.services-intro .intro { margin: 0; padding: 0; }
+.services-availability { max-width: 390px; }
 .services-offer {
   gap: 10px;
   padding-block: 24px;
@@ -25,20 +12,10 @@
   text-wrap: wrap;
 }
 .services-offer:last-child { padding-bottom: 0; }
-.services-offer-heading h2 {
-  font-size: 17px;
-  line-height: 22px;
-}
-.services-offer-heading p {
-  margin-top: 3px;
+.services-offer-heading p { margin-top: 3px; }
+.services-offer-details > p { max-width: 440px; }
+:is(.services-availability, .services-offer-heading p, .services-offer-details > p) {
   color: var(--secondary);
-  font-size: 13px;
-  line-height: 18px;
-}
-.services-offer-details > p {
-  max-width: 440px;
-  color: var(--secondary);
-  line-height: 22px;
 }
 .services-points {
   display: grid;
@@ -46,8 +23,6 @@
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
-  font-size: 14px;
-  line-height: 20px;
 }
 .services-points li {
   position: relative;
@@ -76,5 +51,4 @@
 }
 @media (max-width: 480px) {
   .has-site-menu > .page.services-page { --page-gap: 36px; }
-  .services-lead { font-size: 24px; line-height: 32px; }
 }
