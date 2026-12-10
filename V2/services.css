@@ -5,15 +5,31 @@
 .services-intro { gap: 12px; }
 .services-intro .intro { margin: 0; padding: 0; }
 .services-availability { max-width: 390px; }
-.services-offer {
-  gap: 10px;
-  padding-block: 24px;
-  border-top: 1px solid var(--detail-line);
+.services-offer { border-top: 1px solid var(--detail-line); }
+.services-offer-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 16px;
+  padding-block: 18px;
+  padding-inline-end: 4px;
+  cursor: pointer;
+  list-style: none;
 }
-.services-offer:last-child { padding-bottom: 0; }
-.services-offer-heading p { margin-top: 3px; }
+.services-offer-heading::-webkit-details-marker { display: none; }
+.services-offer-heading::after {
+  content: "";
+  grid-area: 1 / 2 / span 2;
+  width: 7px;
+  height: 7px;
+  border: solid var(--secondary);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+}
+.services-disclosure[open] > .services-offer-heading::after { rotate: 225deg; }
+.services-offer-details { padding-bottom: 20px; }
 .services-offer-details > p { max-width: 440px; }
-:is(.services-availability, .services-offer-heading p, .services-offer-details > p) {
+:is(.services-availability, .services-offer-fit, .services-offer-details > p) {
   color: var(--secondary);
 }
 .services-points {
@@ -44,6 +60,36 @@
   border-top: 1px solid var(--detail-line);
 }
 .services-closing .contact { margin: 0 0 0 -4px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .services-offer-heading::after { transition: rotate 300ms var(--ease); }
+
+  @supports (interpolate-size: allow-keywords) and selector(::details-content) {
+    .services-disclosure { interpolate-size: allow-keywords; }
+
+    .services-disclosure::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      filter: blur(4px);
+      transition:
+        block-size 350ms var(--ease),
+        opacity 300ms var(--ease),
+        filter 350ms var(--ease),
+        content-visibility 350ms allow-discrete;
+    }
+    .services-disclosure[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+      filter: blur(0);
+    }
+    .services-offer-details {
+      translate: 0 2px;
+      transition: translate 350ms var(--ease);
+    }
+    .services-disclosure[open] .services-offer-details { translate: none; }
+  }
+}
 
 @media (max-width: 767px) {
   .has-site-menu > .page.services-page { padding-top: 104px; }

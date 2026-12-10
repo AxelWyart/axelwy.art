@@ -24,7 +24,7 @@
   <link rel="icon" href="/images/avatar.png" type="image/png">
   <link rel="stylesheet" href="/V2/style.css?v=shared-intro-type">
   <link rel="stylesheet" href="/V2/menu.css?v=20261107-menu-v6">
-  <link rel="stylesheet" href="/V2/services.css?v=balanced-wrap">
+  <link rel="stylesheet" href="/V2/services.css?v=accordion">
   <script src="/V2/menu.js?v=20261107-menu-v6" defer></script>
   <script src="/V2/footer.js?v=20261114" defer></script>
   <script defer src="/V2/analytics.js?v=portfolio-events"></script>
@@ -50,73 +50,83 @@
 
     <div class="services-offers">
       <section class="services-offer" aria-labelledby="offer-product">
-        <header class="services-offer-heading">
-          <h2 id="offer-product">Product design</h2>
-          <p>For new or evolving products</p>
-        </header>
-        <div class="services-offer-details">
-          <p>Make complex workflows easier to use, from a product’s first screens to the moments when an AI assistant needs to explain itself.</p>
-          <ul class="services-points" role="list">
-            <li>User flows and interaction design</li>
-            <li>High-fidelity UI in Figma</li>
-            <li>Engineering handoff</li>
-          </ul>
-        </div>
+        <details class="services-disclosure" open>
+          <summary class="services-offer-heading">
+            <h2 id="offer-product">Product design</h2>
+            <span class="services-offer-fit">For new or evolving products</span>
+          </summary>
+          <div class="services-offer-details">
+            <p>Make complex workflows easier to use, from a product’s first screens to the moments when an AI assistant needs to explain itself.</p>
+            <ul class="services-points" role="list">
+              <li>User flows and interaction design</li>
+              <li>High-fidelity UI in Figma</li>
+              <li>Engineering handoff</li>
+            </ul>
+          </div>
+        </details>
       </section>
       <section class="services-offer" aria-labelledby="offer-prototype">
-        <header class="services-offer-heading">
-          <h2 id="offer-prototype">Prototypes</h2>
-          <p>For testing an idea</p>
-        </header>
-        <div class="services-offer-details">
-          <p>Put a new idea in front of users or investors before committing to a build.</p>
-          <ul class="services-points" role="list">
-            <li>Key screens and user journeys</li>
-            <li>Clickable Figma prototype</li>
-          </ul>
-        </div>
+        <details class="services-disclosure">
+          <summary class="services-offer-heading">
+            <h2 id="offer-prototype">Prototypes</h2>
+            <span class="services-offer-fit">For testing an idea</span>
+          </summary>
+          <div class="services-offer-details">
+            <p>Put a new idea in front of users or investors before committing to a build.</p>
+            <ul class="services-points" role="list">
+              <li>Key screens and user journeys</li>
+              <li>Clickable Figma prototype</li>
+            </ul>
+          </div>
+        </details>
       </section>
       <section class="services-offer" aria-labelledby="offer-branding">
-        <header class="services-offer-heading">
-          <h2 id="offer-branding">Brand identity</h2>
-          <p>For a launch or a new direction</p>
-        </header>
-        <div class="services-offer-details">
-          <p>Give your company or product a visual identity you can carry into launch.</p>
-          <ul class="services-points" role="list">
-            <li>Logo and wordmark</li>
-            <li>Typography and color palette</li>
-            <li>First applications across web, decks, or social</li>
-          </ul>
-        </div>
+        <details class="services-disclosure">
+          <summary class="services-offer-heading">
+            <h2 id="offer-branding">Brand identity</h2>
+            <span class="services-offer-fit">For a launch or a new direction</span>
+          </summary>
+          <div class="services-offer-details">
+            <p>Give your company or product a visual identity you can carry into launch.</p>
+            <ul class="services-points" role="list">
+              <li>Logo and wordmark</li>
+              <li>Typography and color palette</li>
+              <li>First applications across web, decks, or social</li>
+            </ul>
+          </div>
+        </details>
       </section>
       <section class="services-offer" aria-labelledby="offer-systems">
-        <header class="services-offer-heading">
-          <h2 id="offer-systems">Design systems</h2>
-          <p>For growing product teams</p>
-        </header>
-        <div class="services-offer-details">
-          <p>Bring consistency to the product with shared patterns your designers and developers can build on.</p>
-          <ul class="services-points" role="list">
-            <li>Audit of the current interface</li>
-            <li>Reusable Figma components and patterns</li>
-            <li>Usage guidelines</li>
-          </ul>
-        </div>
+        <details class="services-disclosure">
+          <summary class="services-offer-heading">
+            <h2 id="offer-systems">Design systems</h2>
+            <span class="services-offer-fit">For growing product teams</span>
+          </summary>
+          <div class="services-offer-details">
+            <p>Bring consistency to the product with shared patterns your designers and developers can build on.</p>
+            <ul class="services-points" role="list">
+              <li>Audit of the current interface</li>
+              <li>Reusable Figma components and patterns</li>
+              <li>Usage guidelines</li>
+            </ul>
+          </div>
+        </details>
       </section>
       <section class="services-offer" aria-labelledby="offer-advisory">
-        <header class="services-offer-heading">
-          <h2 id="offer-advisory">Design advisory</h2>
-          <p>For founders and design leads</p>
-        </header>
-        <div class="services-offer-details">
-          <p>Get senior design input on what to build, where to focus, and how to grow the team behind it.</p>
-          <ul class="services-points" role="list">
-            <li>Product and design reviews</li>
-            <li>AI product strategy</li>
-            <li>Design hiring and team development</li>
-          </ul>
-        </div>
+        <details class="services-disclosure">
+          <summary class="services-offer-heading">
+            <h2 id="offer-advisory">Design advisory</h2>
+            <span class="services-offer-fit">For founders and design leads</span>
+          </summary>
+          <div class="services-offer-details">
+            <p>Get senior design input on what to build, where to focus, and how to grow the team behind it.</p>
+            <ul class="services-points" role="list">
+              <li>Product and design reviews</li>
+              <li>AI product strategy</li>
+              <li>Design hiring and team development</li>
+            </ul>
+          </div>
+        </details>
       </section>
     </div>
 
