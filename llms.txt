@@ -14,13 +14,13 @@ Previously, he built the design practice at Mindsay and led product design at La
 
 - [Home](https://www.axelwy.art/): Current role, career history, selected clients, and contact links.
 - [About](https://www.axelwy.art/about): Approach to design leadership and craft, career highlights, and life in Biarritz.
-- [Services](https://www.axelwy.art/services): Remote freelance product design alongside a full-time role at Foundever. Services: Product design, Prototypes, Branding, Design systems, and Advisory.
+- [Services](https://www.axelwy.art/services): Remote freelance product design alongside a full-time role at Foundever. Services: Product design, Prototypes, Brand identity, Design systems, and Design advisory. The product design section links to examples of conversational AI and in-app assistance.
 
 ## Selected Case Studies
 
-- [Nudge](https://www.axelwy.art/work/nudge): Co-founder and designer, 2023–2024. Product concept, in-product AI assistant, conversation interactions, and waitlist page. Nudge is sunset.
-- [Laiye](https://www.axelwy.art/work/laiye): Head of Product Design, 2022–2024. AI and automation products, conversational widget, and website design.
-- [Mindsay](https://www.axelwy.art/work/mindsay): Head of Design, 2018–2022. Building the design function, conversation workflow builder, platform interfaces and components, icon system, conversational interfaces, and marketing website. Mindsay was acquired by Laiye in 2022.
+- [Nudge](https://www.axelwy.art/work/nudge): Co-founder and designer, 2023–2024. In-app AI assistant for getting help without leaving the task, with source links, answer feedback, and a waitlist page. Nudge is sunset.
+- [Laiye](https://www.axelwy.art/work/laiye): Head of Product Design, 2022–2024. AI and automation platform architecture, navigation, home experience, and website design.
+- [Mindsay](https://www.axelwy.art/work/mindsay): Head of Design, 2018–2022. Building the design function, visual workflow builder with API calls and conditional branches, customer support chat interfaces, and marketing website. Mindsay was acquired by Laiye in 2022.
 - [Blank](https://www.axelwy.art/work/blank): Interaction Designer, 2015–2018. Pops moving photo prints, a connected mirror for Malakoff Humanis, and the Redbull Dakar interactive experience.
 - [Independent](https://www.axelwy.art/work/independent): Freelance Designer, 2011–now. Ellie brand, marketing and product; Sneci visual identity; Opensee website; and a connected-object exploration.
 
