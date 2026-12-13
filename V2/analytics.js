@@ -55,11 +55,41 @@
     ad_user_data: 'denied',
     ad_personalization: 'denied'
   });
+  // GA4 attributes the session from these keys on page_location. Everything else stays off the hit.
+  const campaignKeys = new Set([
+    'utm_id',
+    'utm_source',
+    'utm_medium',
+    'utm_campaign',
+    'utm_source_platform',
+    'utm_term',
+    'utm_content',
+    'utm_creative_format',
+    'utm_marketing_tactic',
+    'gclid',
+    'gclsrc',
+    'dclid',
+    'gbraid',
+    'wbraid',
+    'gad_source',
+    'srsltid'
+  ]);
+
+  function campaignLocation() {
+    const kept = new URLSearchParams();
+    for (const [key, value] of new URL(location.href).searchParams) {
+      const name = key.toLowerCase();
+      if (value && campaignKeys.has(name) && !kept.has(name)) kept.append(name, value);
+    }
+    const query = kept.toString();
+    return location.origin + location.pathname + (query ? '?' + query : '');
+  }
+
   window.gtag('js', new Date());
   window.gtag('config', measurementId, {
     allow_google_signals: false,
     allow_ad_personalization_signals: false,
-    page_location: location.origin + location.pathname
+    page_location: campaignLocation()
   });
 
   // Preview interactions stay inspectable in the local queue without reaching GA4.
