@@ -118,12 +118,13 @@ section { display: flex; flex-direction: column; gap: 20px; }
   60%, to { background-position: 0% 0; }
 }
 .about { font-size: 15px; line-height: 24px; }
-.about p { color: var(--secondary); font-size: 20px; font-weight: 400; line-height: 28px; }
+.about p, .elsewhere-list a, .testimonial blockquote { font-size: 20px; line-height: 28px; font-weight: 400; }
+.about p { color: var(--secondary); }
 .about-more { align-self: flex-start; margin-top: 8px; }
 .about-link { color: var(--text); text-decoration: underline; text-decoration-color: #00000040; text-underline-offset: 3px; }
 .clients-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 24px; list-style: none; margin: 0; padding: 0; }
 .elsewhere-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-.elsewhere-list a { font-size: 20px; line-height: 28px; font-weight: 400; color: var(--text); text-decoration: none; }
+.elsewhere-list a { color: var(--text); text-decoration: none; }
 .elsewhere-handle { color: var(--secondary); transition: color 200ms var(--ease); }
 .client-logo { display: grid; place-items: center; min-height: 56px; padding: 8px; border-radius: 8px; color: var(--secondary); transition: color 160ms ease; }
 a.client-logo, span.client-logo { color: var(--text); }
@@ -571,13 +572,13 @@ html.visual-open { overflow: hidden; }
 
 
 .testimonials {
-  width: min(100%, 440px);
-  margin: 20px auto 0;
+  width: min(100%, 480px);
+  margin: 28px auto 0;
   text-align: center;
   font-size: 15px;
   line-height: 22px;
 }
-.testimonials-quotes { display: grid; }
+.testimonials-quotes { display: grid; align-items: center; }
 .testimonial { grid-area: 1 / 1; min-width: 0; margin: 0; }
 .testimonial blockquote { margin: 0; }
 .testimonial figcaption { margin-top: 12px; color: var(--secondary); }
@@ -586,50 +587,20 @@ html.visual-open { overflow: hidden; }
 .testimonials:not([data-ready]) .testimonial:not([data-current]) { display: none; }
 .testimonials[data-ready] .testimonial:not([data-current]) { opacity: 0; visibility: hidden; }
 
-.testimonials-controls:not([hidden]) {
-  display: flex;
-  justify-content: center;
-  gap: 2px;
-  margin-top: 10px;
-}
-.testimonials-controls button {
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-}
-.testimonials-controls button:hover { background: var(--fill-hover); }
-.testimonial-dot::before {
-  content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--secondary);
-  opacity: .46;
-}
-.testimonial-dot[aria-current]::before { background: var(--text); opacity: 1; }
-.testimonials-playback::before {
-  content: "";
-  width: 6px;
-  height: 8px;
-  border-inline: 1px solid var(--secondary);
-}
-.testimonials-playback[data-paused]::before {
-  width: 0;
-  height: 0;
-  border: solid transparent;
-  border-width: 4px 0 4px 6px;
-  border-inline-start-color: var(--secondary);
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .testimonials[data-ready] .testimonial { transition: opacity 300ms var(--ease), visibility 0s; }
-  .testimonials[data-ready] .testimonial:not([data-current]) { transition-delay: 0s, 300ms; }
+  .testimonials[data-ready] .testimonial {
+    filter: blur(2px);
+    transform: translateY(6px);
+  }
+  .testimonials[data-ready] .testimonial[data-current] {
+    filter: none;
+    transform: none;
+    transition: opacity 520ms var(--ease) 140ms, filter 520ms var(--ease) 140ms, transform 520ms var(--ease) 140ms;
+  }
+  .testimonials[data-ready] .testimonial[data-leaving] {
+    transform: translateY(-5px);
+    transition: opacity 300ms ease, filter 300ms ease, transform 300ms var(--ease), visibility 0s 300ms;
+  }
 }
 
 .client-funding { position: relative; }

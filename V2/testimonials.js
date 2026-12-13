@@ -2,49 +2,37 @@
   const testimonials = document.querySelector('.testimonials');
   if (!testimonials) return;
 
-  const quotes = testimonials.querySelector('.testimonials-quotes');
-  const slides = [...quotes.querySelectorAll('.testimonial')];
-  const controls = testimonials.querySelector('.testimonials-controls');
-  const dots = [...controls.querySelectorAll('.testimonial-dot')];
-  const playback = controls.querySelector('.testimonials-playback');
+  const slides = [...testimonials.querySelectorAll('.testimonial')];
+  if (slides.length < 2) return;
+
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
-  let playing = !reducedMotion.matches;
   let inView = false;
   let hovered = false;
   let timer;
 
-  function schedule() {
-    clearTimeout(timer);
-    if (!playing || !inView || hovered || document.hidden) return;
-    timer = setTimeout(() => {
-      show((active + 1) % slides.length);
-      schedule();
-    }, 8500);
-  }
-
-  function show(index) {
+  function show(index, leaving = null) {
     active = index;
     slides.forEach((slide, i) => {
       slide.inert = i !== index;
       slide.toggleAttribute('data-current', i === index);
-      if (i === index) dots[i].setAttribute('aria-current', 'true');
-      else dots[i].removeAttribute('aria-current');
+      slide.toggleAttribute('data-leaving', i === leaving);
     });
   }
 
-  function setPlaying(next) {
-    playing = next;
-    playback.toggleAttribute('data-paused', !playing);
-    playback.setAttribute('aria-label', playing ? 'Pause testimonials' : 'Play testimonials');
-    quotes.setAttribute('aria-live', playing ? 'off' : 'polite');
-    schedule();
+  function schedule() {
+    clearTimeout(timer);
+    if (reducedMotion.matches || !inView || hovered || document.hidden ||
+        testimonials.contains(document.activeElement)) return;
+
+    timer = setTimeout(() => {
+      show((active + 1) % slides.length, active);
+      schedule();
+    }, 10000);
   }
 
   show(active);
-  setPlaying(playing);
   testimonials.setAttribute('data-ready', '');
-  controls.hidden = false;
 
   new IntersectionObserver(([entry]) => {
     inView = entry.intersectionRatio >= .5;
@@ -61,17 +49,8 @@
     hovered = false;
     schedule();
   });
-  testimonials.addEventListener('focusin', event => {
-    if (event.target.matches(':focus-visible')) setPlaying(false);
-  });
-
-  playback.addEventListener('click', () => setPlaying(!playing));
-  dots.forEach((dot, index) => dot.addEventListener('click', () => {
-    setPlaying(false);
-    show(index);
-  }));
+  testimonials.addEventListener('focusin', schedule);
+  testimonials.addEventListener('focusout', () => queueMicrotask(schedule));
   document.addEventListener('visibilitychange', schedule);
-  reducedMotion.addEventListener('change', () => {
-    if (reducedMotion.matches) setPlaying(false);
-  });
+  reducedMotion.addEventListener('change', schedule);
 })();
