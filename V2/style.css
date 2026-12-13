@@ -570,6 +570,68 @@ html.visual-open { overflow: hidden; }
 
 
 
+.testimonials {
+  width: min(100%, 440px);
+  margin: 20px auto 0;
+  text-align: center;
+  font-size: 15px;
+  line-height: 22px;
+}
+.testimonials-quotes { display: grid; }
+.testimonial { grid-area: 1 / 1; min-width: 0; margin: 0; }
+.testimonial blockquote { margin: 0; }
+.testimonial figcaption { margin-top: 12px; color: var(--secondary); }
+.testimonial figcaption a:hover { color: var(--text); }
+.testimonial figcaption span { display: block; }
+.testimonials:not([data-ready]) .testimonial:not([data-current]) { display: none; }
+.testimonials[data-ready] .testimonial:not([data-current]) { opacity: 0; visibility: hidden; }
+
+.testimonials-controls:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 10px;
+}
+.testimonials-controls button {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.testimonials-controls button:hover { background: var(--fill-hover); }
+.testimonial-dot::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--secondary);
+  opacity: .46;
+}
+.testimonial-dot[aria-current]::before { background: var(--text); opacity: 1; }
+.testimonials-playback::before {
+  content: "";
+  width: 6px;
+  height: 8px;
+  border-inline: 1px solid var(--secondary);
+}
+.testimonials-playback[data-paused]::before {
+  width: 0;
+  height: 0;
+  border: solid transparent;
+  border-width: 4px 0 4px 6px;
+  border-inline-start-color: var(--secondary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .testimonials[data-ready] .testimonial { transition: opacity 300ms var(--ease), visibility 0s; }
+  .testimonials[data-ready] .testimonial:not([data-current]) { transition-delay: 0s, 300ms; }
+}
+
 .client-funding { position: relative; }
 .client-funding-tooltip { bottom: calc(100% + 3px); left: 50%; transform: translateX(-50%); }
 .client-funding[data-pointer] .client-funding-tooltip {
